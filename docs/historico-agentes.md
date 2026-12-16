@@ -5,3 +5,8 @@
 - Metodologia centralizada e instruções de projeto adicionadas.
 - Nenhuma alteração funcional do aplicativo nesta etapa.
 - Próximo passo sugerido: auditoria dos módulos atuais e seleção de uma aula piloto para testar as quatro partes e o componente de palavras interativas, reaproveitando áudio e escrita existentes.
+
+## 16/12/2026 — refinamento após auditoria
+- Auditoria estática da base: 53 lições, 11 módulos, 440 entradas de glossário; identificadas lacunas na metodologia e duplicação da função grade.
+- Usuário priorizou módulo dedicado a partículas e construções, com aplicação transversal nas aulas, comunicação cotidiana/profissional desde o início e vocabulário de peças, defeitos, reparo, pedidos, testes e encaminhamento.
+- Metodologia atualizada para v1.1; nenhuma alteração funcional nesta etapa. Próximo passo: corrigir fundamentos e preparar aula piloto com as novas prioridades.

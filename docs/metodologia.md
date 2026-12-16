@@ -1,5 +1,5 @@
 # Metodologia oficial — Caderno de Hanzi
-Versão 1.0 · 16/12/2026
+Versão 1.1 · 16/12/2026
 
 ## Objetivo
 Conversação natural em mandarim padrão para brasileiros iniciantes (Hanzi simplificado, PT-BR), vida cotidiana e ambiente de trabalho. Não pressupor leitura de caracteres. Ensinar a perguntar, compreender várias respostas e responder; introduzir escrita gradualmente. Diferenciar registros formal, informal e profissional.
@@ -9,6 +9,29 @@ Conversação natural em mandarim padrão para brasileiros iniciantes (Hanzi sim
 2. **Gramática 2**: 3–5 palavras-alvo adicionais ou de revisão, conectar com a primeira parte; ensinar estruturas e partículas antes de cobrar. Meta: 6–10 palavras trabalhadas por aula, não necessariamente todas novas.
 3. **Escrita**: selecionar caracteres das palavras da aula (inicialmente 2–3, ajustar pela complexidade). Mostrar ordem, direção e número dos traços; animação, tentativa guiada com dedo/mouse e tentativa sem guia quando couber. Usar dados verificados e feedback sobre traços.
 4. **Prática com diálogo**: minihistória coerente entre exatamente dois personagens, com falas naturais e vocabulário aprendido/revisado. Ouvir a conversa; interpretar A, depois B; praticar todas as falas de A e B. Se o tempo for curto, reduzir falas, não eliminar papéis. Planejar áudio e alternativa manual quando microfone/reconhecimento indisponível. Não prometer julgamento de pronúncia sem avaliação demonstrada.
+
+## Partículas e construção de frases — eixo transversal e módulo próprio
+- Criar um módulo de referência e prática intitulado **Partículas e construção de frases**, disponível desde o início. Não substituir nem renumerar os módulos existentes sem plano de migração.
+- Introduzir uma ou duas unidades gramaticais por aula, quando pertinentes ao objetivo comunicativo, contabilizando-as entre as 3–5 palavras-alvo de cada Gramática. Reutilizá-las depois em novas situações, sem sobrecarregar o aluno com listas ou repetir mecanicamente a mesma saudação.
+- Distinguir partículas de pronomes, advérbios, preposições/converbos, conjunções e verbos auxiliares; todos podem ajudar a construir frases, mas não são todos partículas.
+- Progressão sugerida: perguntas e retomadas (吗, 呢), posse (的), localização (在), negação (不, 没), conexão (和, 也, 但是, 或者/还是), necessidade e permissão (需要, 要, 可以, 请), aspecto e mudança (了, 过, 着), movimento/destino/finalidade (给, 去, 到, 为了), complementos e estruturas mais avançadas (得, 地, 把, 被). Validar função, registro, contexto, pinyin e diferenças de uso antes de publicar; não apresentar 了, 过 e 着 como tempos verbais equivalentes aos do português.
+- Ensinar afirmativa/pergunta/negação/resposta e contraste de significado. Cada entrada de referência deve ter função, posição na frase, exemplos contextualizados, áudio, e acesso ao padrão de exibição interativa.
+- O módulo de referência não será pré-requisito obrigatório para todas as aulas: ensinar cada construção em contexto antes de cobrá-la; vincular a explicação ao módulo de consulta e revisar conforme o progresso real do estudante.
+
+## Comunicação cotidiana e industrial desde as primeiras aulas
+O estudante deve aprender atos comunicativos, não frases decoradas. Alternar cenários do cotidiano e do trabalho desde o início, com vocabulário reutilizável. Prioridades de conteúdo:
+| Bloco | Objetivos comunicativos |
+|---|---|
+| Cortesia e contato | Pedir licença para passar/interromper, pedir permissão, pedir ajuda, agradecer, desculpar-se, iniciar e encerrar conversa. |
+| Informações | Perguntar o nome de uma coisa, peça ou máquina; o que significa; onde está, quem é responsável, quando, quanto e quantas peças; pedir que repitam ou esclareçam. |
+| Necessidade e solicitações | Dizer o que eu, minha equipe ou meu/minha chefe precisamos; perguntar se alguém precisa de algo; solicitar quantidade, modelo e prazo; informar finalidade (teste, inspeção, amostra). |
+| Qualidade e defeitos | Perguntar se uma peça tem problema ou defeito, descrevê-lo, distinguir conforme/não conforme, perguntar se precisa de inspeção ou reparo. |
+| Fluxo e encaminhamento | Dizer para onde enviar, levar ou encaminhar peças, a quem entregar, pedir autorização/confirmação, indicar laboratório, produção, manutenção ou ferramentaria, informar status de teste. |
+| Vocabulário industrial | Peças e conjuntos, moldes, máquinas, injetoras, estamparia, montagem, qualidade, inspeção, manutenção, troca de molde, auditoria, turno e registros. Validar nomes técnicos com contexto; não presumir traduções específicas da fábrica. |
+- Usar padrões produtivos com substituições (quem + precisa + de quê; peça + tem problema?; quantidade + peça + para que; enviar + peça + destino), perguntas e respostas variadas, sem exigir memorização literal.
+- A aula piloto deve combinar solicitação de ajuda/licença/informação com pelo menos uma construção gramatical reutilizável e um diálogo de dois personagens em contexto profissional. Sequência posterior: nome/localização de peças, necessidade e quantidade para teste, defeito/reparo, encaminhamento e confirmação. Preservar o ID da aula existente quando adaptada.
+- A duração e os quatro formatos de exercícios por Gramática continuam obrigatórios. A revisão deve incluir partículas e estruturas em frases diferentes e alternar pergunta/resposta, afirmação/negação e situações do cotidiano/trabalho.
+- Conteúdos aprovados pedagogicamente ainda exigem revisão linguística, validação de termos técnicos e testes de áudio/escrita antes de implementação/publicação.
 
 ## Exibição do idioma (regra transversal)
 - Segmentar por palavras/unidades linguísticas, inclusive partículas ou caracteres que sejam palavras por si sós.
@@ -36,6 +59,8 @@ Checklist:
 - [ ] Cada Gramática tem 3–5 palavras-alvo, quatro formatos e gabaritos.
 - [ ] Todos os textos chineses interativos por palavra, pinyin abaixo, tradução contextual e composição.
 - [ ] Frases naturais, vocabulário ensinado, progressão e registro corretos.
+- [ ] Partículas e construções introduzidas em contexto, com referência ao módulo e revisão em situações variadas.
+- [ ] Comunicação cotidiana e industrial inserida desde o início, com objetivos comunicativos úteis.
 - [ ] Áudio verificado contra texto, especialmente nos itens verdadeiro/falso.
 - [ ] Escrita com dados validados de ordem/direção.
 - [ ] História de dois personagens e prática de ambos os papéis.
