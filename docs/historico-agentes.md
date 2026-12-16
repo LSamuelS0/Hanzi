@@ -10,3 +10,8 @@
 - Auditoria estática da base: 53 lições, 11 módulos, 440 entradas de glossário; identificadas lacunas na metodologia e duplicação da função grade.
 - Usuário priorizou módulo dedicado a partículas e construções, com aplicação transversal nas aulas, comunicação cotidiana/profissional desde o início e vocabulário de peças, defeitos, reparo, pedidos, testes e encaminhamento.
 - Metodologia atualizada para v1.1; nenhuma alteração funcional nesta etapa. Próximo passo: corrigir fundamentos e preparar aula piloto com as novas prioridades.
+
+## 16/12/2026 — meta curricular de 1.800 palavras
+- Usuário estabeleceu 1.800 palavras para a primeira grande versão e quantidade de lições flexível por módulo.
+- Coordenador consolidou plano de 18 módulos (11 existentes, referência de partículas e 6 especializados/adicionais), 300 lições de conteúdo estimadas mais complementares e 4 marcos de progressão. Cotas indicativas, não rígidas.
+- Metodologia v1.2 e plano curricular registrados; nenhuma alteração funcional. Próximo passo: correções fundamentais, aula piloto e inventário lexical para expansão por lotes.

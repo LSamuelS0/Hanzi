@@ -1,8 +1,11 @@
 # Metodologia oficial — Caderno de Hanzi
-Versão 1.1 · 16/12/2026
+Versão 1.2 · 16/12/2026
 
 ## Objetivo
 Conversação natural em mandarim padrão para brasileiros iniciantes (Hanzi simplificado, PT-BR), vida cotidiana e ambiente de trabalho. Não pressupor leitura de caracteres. Ensinar a perguntar, compreender várias respostas e responder; introduzir escrita gradualmente. Diferenciar registros formal, informal e profissional.
+
+## Meta curricular inicial
+A primeira grande versão deverá ensinar 1.800 palavras/unidades lexicais distintas acumuladas, aproveitando o acervo existente após revisão. O número de lições por módulo é flexível. Planejamento inicial: cerca de 300 lições de conteúdo (média de 6 novas e 2 revisadas), mais práticas complementares, sem transformar essa estimativa em limite. Consultar [Plano curricular de 1.800 palavras](plano-curricular-1800.md) para distribuição, marcos, contagem lexical, progressão e critérios de validação.
 
 ## Quatro partes obrigatórias (2–5 min cada, média; 8–20 min total)
 1. **Gramática 1**: 3–5 palavras-alvo combináveis e uma estrutura comunicativa. Mostrar exemplos no contexto e praticar.
