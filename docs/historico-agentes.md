@@ -24,3 +24,6 @@
 - Roteiro de 20 objetivos, piloto ID 54 — Pedir ajuda e agradecer, duas Gramáticas, escrita e diálogo de dois papéis.
 - Corrigida colisão de funções grade e comparação por identidade de objetos na navegação entre etapas; integração preserva IDs legados.
 - Build, verificações sintáticas e testes de dados/estrutura aprovados. Testes visuais, áudio real, escrita interativa e progresso em dispositivo permanecem pendentes; sem publicação em main.
+
+## 2026-12-16 — Correção da prática oral
+Auditoria dos especialistas de linguística e técnica; integração pelo coordenador: separar transcrição lexical da análise tonal local, eliminar notas e penalidades não confiáveis, tratar sandhi e qualidade do sinal de forma conservadora, disponibilizar prática por fala no diálogo piloto. Ver [auditoria de áudio](auditoria-audio.md). Testes sintéticos e simulados não substituem validação com voz real no celular. Alterações restritas à branch piloto.

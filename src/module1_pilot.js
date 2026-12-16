@@ -91,8 +91,19 @@ function renderPilot(s){
   }
   if(s.pilot==="dialogue"){
     const labels={listen:"Ouça a conversa inteira",A:"Você é Lucas — fale as falas de A",B:"Você é Li — fale as falas de B",both:"Agora fale todas as falas"};
-    root.innerHTML='<div class="stepcard"><div class="kicker">'+labels[s.mode]+'</div><p class="muted">'+esc(d.context)+'</p>'+d.dialogue.map(line=>'<div class="pilot-dialog '+(s.mode===line.role||s.mode==="both"?"mine":"")+'"><b>'+esc(line.name)+' · '+line.role+'</b>'+pilotPhraseCard(pilotPhrase(l,line.phrase),line.phrase)+(s.mode===line.role||s.mode==="both"?'<div class="small">Sua vez: fale em voz alta.</div>':'')+'</div>').join("")+(s.mode==="listen"?'<button class="play" data-dialog-all>▶ Ouvir diálogo completo</button>':"")+pilotStatus()+'<div class="small">Prática oral autoguiada; o aplicativo não verifica se a frase foi pronunciada corretamente.</div></div>';
-    pilotBind(root,l);const all=root.querySelector("[data-dialog-all]");if(all)all.onclick=async()=>{const session=SS;for(const line of d.dialogue){if(SS!==session||SS.steps[SS.i]!==s)break;const ok=await pilotAudio(pilotText(pilotPhrase(l,line.phrase)),all);if(!ok)break;}};barState("","",s.mode==="listen"?"Praticar papel A":s.mode==="A"?"Pratiquei A":s.mode==="B"?"Pratiquei B":"Pratiquei os dois papéis",nextStep);return;
+    root.innerHTML='<div class="stepcard"><div class="kicker">'+labels[s.mode]+'</div><p class="muted">'+esc(d.context)+'</p>'+d.dialogue.map(line=>'<div class="pilot-dialog '+(s.mode===line.role||s.mode==="both"?"mine":"")+'"><b>'+esc(line.name)+' · '+line.role+'</b>'+pilotPhraseCard(pilotPhrase(l,line.phrase),line.phrase)+(s.mode===line.role||s.mode==="both"?'<div class="small">Sua vez: fale em voz alta.</div><button class="play sm" data-dialog-practice="'+esc(line.phrase)+'">🎙 Praticar esta fala</button>':'')+'</div>').join("")+(s.mode==="listen"?'<button class="play" data-dialog-all>▶ Ouvir diálogo completo</button>':"")+pilotStatus()+'<div id="pilotSpeechPanel"></div><div class="small">Pratique os dois papéis. A gravação e a verificação das palavras são opcionais e não impedem o avanço.</div></div>';
+    pilotBind(root,l);
+    root.querySelectorAll("[data-dialog-practice]").forEach(b=>b.onclick=()=>{
+      cancelRec();stopAll();const p=pilotPhrase(l,b.dataset.dialogPractice),panel=$("pilotSpeechPanel");
+      const t=makeTarget({k:"sent",h:pilotText(p),p:p.p,m:p.pt});
+      panel.innerHTML='<div class="panel"><h3>Pratique esta fala</h3>'+pilotLine(p)+'<div class="small">'+esc(p.pt)+'</div><div id="pilotMic">'+micHtml()+'</div><div id="pilotSpeechResult"></div></div>';
+      MIC={root:$("pilotMic"),t,onResult:(tt,you)=>{
+        $("pilotSpeechResult").innerHTML=speechAssessmentHtml(tt,you)+'<button class="play" id="pilotMine">▶ Minha voz</button>';
+        $("pilotMine").onclick=playMine;
+      }};
+      bindMic($("pilotMic"));panel.scrollIntoView({block:"center",behavior:"smooth"});
+    });
+    const all=root.querySelector("[data-dialog-all]");if(all)all.onclick=async()=>{const session=SS;for(const line of d.dialogue){if(SS!==session||SS.steps[SS.i]!==s)break;const ok=await pilotAudio(pilotText(pilotPhrase(l,line.phrase)),all);if(!ok)break;}};barState("","",s.mode==="listen"?"Praticar papel A":s.mode==="A"?"Pratiquei A":s.mode==="B"?"Pratiquei B":"Pratiquei os dois papéis",nextStep);return;
   }
 }
 function pilotConsult(i){

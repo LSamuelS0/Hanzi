@@ -3392,7 +3392,7 @@ const items=()=>{const base=[...VOCAB().map(w=>({id:"w:"+w.h,k:"w",...w})),...SE
 let AUDIO={};let audioReady=fetch("audio.json").then(r=>r.json()).then(j=>{AUDIO=j;}).catch(()=>{});
 let STROKES={};const strokesReady=fetch("strokes.json").then(r=>r.json()).then(j=>{STROKES=j;}).catch(()=>{});
 let curAudio=null;
-function stopAll(){try{curAudio&&curAudio.pause();}catch(e){}try{speechSynthesis.cancel();}catch(e){}}
+function stopAll(){cancelSpeechRecognition();try{curAudio&&curAudio.pause();}catch(e){}try{speechSynthesis.cancel();}catch(e){}}
 function playClip(key,rate){return new Promise(res=>{const b=AUDIO[key];if(!b){res(false);return;}
   try{const a=new Audio("data:audio/mpeg;base64,"+b);curAudio=a;if(rate){a.playbackRate=rate;try{a.preservesPitch=true;a.webkitPreservesPitch=true;}catch(_){}}a.onended=()=>res(true);a.onerror=()=>res(false);a.play().catch(()=>res(false));}catch(e){res(false);}});}
 async function playSeq(keys){stopAll();for(const k of keys){const ok=await playClip(k);if(!ok)return false;}return true;}
@@ -3672,7 +3672,7 @@ const PLAIN={"ā":"a","á":"a","ǎ":"a","à":"a","ē":"e","é":"e","ě":"e","è"
 /* divide o pinyin em sílabas e devolve o tom de cada uma (5 = neutro) */
 function pinyinTones(p){
   const out=[];
-  for(const tok of p.split(/[\s,.!?;:，。！？'’\-…()（）\/]+/).filter(Boolean)){
+  for(const tok of String(p||"").toLowerCase().normalize("NFC").split(/[\s,.!?;:，。！？'’\-…()（）\/]+/).filter(Boolean)){
     const raw=[...tok];const norm=raw.map(c=>(PLAIN[c]||c).toLowerCase()).join("");
     if(!/^[a-z]+$/.test(norm))return null;
     const n=norm.length,best=Array(n+1).fill(null);best[0]=[];
@@ -3718,21 +3718,21 @@ function boost(x){
   return y;}
 /* altura da voz quadro a quadro (método YIN), 10 ms por quadro */
 function pitchTrack(x,sr=16000){
-  x=boost(S.noiseFilter===true?voiceFilter(x):x);
-  const W=640,H=160,minT=Math.floor(sr/420),maxT=Math.floor(sr/70),frames=[];
+  x=S.noiseFilter===true?voiceFilter(x):x;
+  if(sr===16000){const reduced=new Float32Array(Math.floor(x.length/2));for(let i=0;i<reduced.length;i++)reduced[i]=(x[2*i]+x[2*i+1])/2;x=reduced;sr=8000;}
+  const W=Math.round(sr*.04),H=Math.round(sr*.01),minT=Math.floor(sr/550),maxT=Math.floor(sr/55),frames=[];
   let maxR=0;const rms=[];
   for(let s=0;s+W<=x.length;s+=H){let e=0;for(let i=0;i<W;i++)e+=x[s+i]*x[s+i];const r=Math.sqrt(e/W);rms.push(r);if(r>maxR)maxR=r;}
   const srt=[...rms].sort((a,b)=>a-b),noise=srt[Math.floor(srt.length*0.1)]||0;
-  const thr=Math.max(noise*1.8,maxR*0.05,0.0008);const d=new Float32Array(maxT+1);
+  const thr=Math.max(Math.min(noise*1.8,maxR*0.25),maxR*0.04,0.0008);const d=new Float32Array(maxT+1);
   for(let f=0;f<rms.length;f++){
     if(rms[f]<thr){frames.push(null);continue;}
     const s=f*H,half=W-maxT;
-    for(let t=minT;t<=maxT;t++){let sum=0;for(let i=0;i<half;i++){const v=x[s+i]-x[s+i+t];sum+=v*v;}d[t]=sum;}
+    for(let t=1;t<=maxT;t++){let sum=0;for(let i=0;i<half;i++){const v=x[s+i]-x[s+i+t];sum+=v*v;}d[t]=sum;}
     let run=0,best=-1,bestV=1;
-    for(let t=minT;t<=maxT;t++){run+=d[t];const c=d[t]*(t-minT+1)/(run||1);
-      if(c<0.2){let tt=t;while(tt+1<=maxT&&d[tt+1]<d[tt])tt++;best=tt;bestV=c;break;}
-      if(c<bestV){bestV=c;best=t;}}
-    if(best<0||bestV>0.45){frames.push(null);continue;}
+    for(let t=1;t<=maxT;t++){run+=d[t];d[t]=run?d[t]*t/run:1;}
+    for(let t=minT;t<=maxT;t++){const c=d[t];if(c<0.2){let tt=t;while(tt+1<=maxT&&d[tt+1]<d[tt])tt++;best=tt;bestV=d[tt];break;}if(c<bestV){bestV=c;best=t;}}
+    if(best<0||bestV>0.25){frames.push(null);continue;}
     frames.push(sr/best);
   }
   // remove saltos de oitava e suaviza
@@ -3764,7 +3764,7 @@ function classify(pts,ref,single){
   if(!single&&mean<-1.5)return 3;
   return 1;
 }
-async function analyze(samples){const st=pitchTrack(samples);return {st,ref:median(st),dur:st.length/100,voiced:st.filter(v=>v!=null).length};}
+async function analyze(samples){const st=pitchTrack(samples);return {st,ref:median(st),dur:st.length/100,voiced:st.filter(v=>v!=null).length,clipped:samples.filter(v=>Math.abs(v)>=0.99).length>samples.length*.02};}
 function contourPoints(an,runs,n){ // reamostra cada sílaba em n pontos, normalizado pela voz da pessoa
   return runs.map(([a,b])=>{const seg=an.st.slice(a,b);const out=[];for(let i=0;i<n;i++){const v=seg[Math.floor(i*seg.length/n)];out.push(v==null?null:v-an.ref);}return out;});
 }
@@ -3785,23 +3785,23 @@ function nativeKeysFor(t){
   const keys=[];for(const [w,a] of t.seg){if(!/[一-鿿]/.test(w))continue;const k=wordKeys(w);if(!k)return null;keys.push(...k);}return keys;
 }
 async function newTarget(preset){
-  await audioReady;
+  cancelRec();await audioReady;
   let t;
-  if(preset&&preset.h){t={...preset,tones:pinyinTones(preset.p)||[],chars:hanChars(preset.h)};if(t.tones.length!==t.chars.length)t.tones=t.chars.map(()=>5);}
+  if(preset&&preset.h){t=makeTarget(preset);}
   else if(fkMode==="syl"){const b=pick(C.bases),tn=1+Math.floor(Math.random()*4);t={k:"syl",key:b+tn,h:mark(b,tn),p:mark(b,tn),m:`tom ${tn}`,tones:[tn],chars:[mark(b,tn)]};}
   else if(fkMode==="word"){const w=pick(VOCAB().filter(w=>w.a!==false&&wordKeys(w.h)&&pinyinTones(w.p)&&pinyinTones(w.p).length===hanChars(w.h).length));
     t={k:"word",h:w.h,p:w.p,m:w.m,tones:pinyinTones(w.p),chars:hanChars(w.h)};}
   else{const ok=SENTS.filter(s=>{const tt=pinyinTones(s.p);return tt&&tt.length===hanChars(s.h).length;});const s=pick(ok);
     t={k:"sent",h:s.h,p:s.p,m:s.m,seg:s.seg,tones:pinyinTones(s.p),chars:hanChars(s.h)};}
-  fkCur=t;fkNative=null;$("fkResult").hidden=true;$("fkMode").hidden=!!(PL&&preset);
+  fkCur=t;fkNative=null;const as=$("micDefault").querySelector("[data-asr-status]");if(as)as.textContent="";$("fkResult").hidden=true;$("fkMode").hidden=!!(PL&&preset);
   const keys=nativeKeysFor(t);
   $("fkTarget").innerHTML=`${t.k==="syl"?`<div class="big-syl">${esc(t.h)}</div>`:hanBox(t.h)}<div class="pin">${esc(t.p)}</div><div>${esc(t.m)}</div>
     <div class="sylrow" style="justify-content:center">${t.chars.map((c,i)=>`<span class="syl"><span class="hz" style="font-size:${t.k==="syl"?16:22}px">${esc(c)}</span>${toneChipInner(t.tones[i],spokenTones(t.tones)[i])}</span>`).join("")}</div>
     ${t.tones.some((x,i)=>x===3&&t.tones[i+1]===3)?`<div class="small sandnote">Dois 3º tons seguidos: o primeiro é falado como 2º tom (sobe). Ex.: 你好 (nǐ hǎo) soa “ní hǎo”.</div>`:""}
     <div class="row" style="justify-content:center">${t.k==="sent"?"":`<button class="play" id="fkPlay">▶ Ouvir nativo</button>`}<button class="play" id="fkNext">Outra</button></div>
     ${t.k==="sent"?`<div class="row" style="justify-content:center" id="fkListen">${listenBtns()}</div>`:""}
-    ${t.k==="sent"&&!keys?`<div class="small">Esta frase tem palavras sem gravação nativa; a comparação usa só os tons esperados.</div>`:""}
-    ${t.k==="sent"&&keys?`<div class="small">A referência é a frase montada com gravações nativas de cada palavra.</div>`:""}`;
+    ${t.k==="sent"&&!keys?`<div class="small">Esta frase tem palavras sem gravação nativa; ouça o modelo disponível.</div>`:""}
+    ${t.k==="sent"&&keys?`<div class="small">O áudio pode ser montado com gravações de palavras; a avaliação não usa essa montagem como referência tonal.</div>`:""}`;
   if($("fkPlay"))$("fkPlay").onclick=()=>keys?playSeq(keys):saySentence(t.h);
   if($("fkListen"))bindListen($("fkListen"),t.h);
   $("fkNext").onclick=()=>fkGoNext();
@@ -3810,13 +3810,13 @@ async function newTarget(preset){
       <button class="back" id="plBack">← Lição ${li+1}</button><span class="small">Frase ${PL.i+1} de ${n}</span></div>`);
     $("fkNext").textContent=PL.i+1<n?"Próxima frase →":"Terminar";
     $("plBack").onclick=()=>{const k=PL.lessonI;PL=null;goTab("trilha");openLesson(k,"speak");};}
-  const nat=await nativeAnalysis(t);if(fkCur===t)fkNative=nat;
+
 }
 async function nativeAnalysis(t){const keys=nativeKeysFor(t);if(!keys)return null;
   try{const parts=[];for(const k of keys){parts.push(await decode16k(b64ToBuf(AUDIO[k])));parts.push(new Float32Array(1200));}
     const len=parts.reduce((a,p)=>a+p.length,0),all=new Float32Array(len);let o=0;for(const p of parts){all.set(p,o);o+=p.length;}
     return await analyze(all);}catch(e){return null;}}
-function makeTarget(o){const t={...o,tones:pinyinTones(o.p)||[],chars:hanChars(o.h)};if(t.tones.length!==t.chars.length)t.tones=t.chars.map(()=>5);
+function makeTarget(o){const t={...o,tones:pinyinTones(o.p)||[],chars:hanChars(o.h)};if(t.tones.length!==t.chars.length)t.tones=t.chars.map(()=>null);
   if(t.k==="sent"&&!t.seg)t.seg=segOf(t.h).map(w=>[w,AUDIO["w:"+w]?1:0]);return t;}
 function fkGoNext(){
   if(PL){if(PL.i+1<PL.list.length){PL.i++;newTarget(PL.list[PL.i]);}else{const k=PL.lessonI;PL=null;goTab("trilha");openLesson(k,"speak");}}
@@ -3827,10 +3827,10 @@ function goTab(v){closePop();document.querySelectorAll("section[id^='v-']").forE
   document.querySelectorAll("nav.tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.v===NAVOF[v]));
   stopAll();listenGen++;cancelRec();window.scrollTo(0,0);
   if(v==="tons"&&!tq)newTone();if(v==="falar"&&!fkCur)newTarget();if(v==="escrever")renderEscrever();if(v==="cartoes")renderFcHome();if(v==="conversa")renderCvHome();if(v==="hoje"&&!session)renderToday();
-  if(v!=="falar"||(MIC&&MIC.onSamples))MIC=null;}
+  MIC=null;}
 const TN={1:"1º tom",2:"2º tom",3:"3º tom",4:"4º tom",5:"neutro"};
-function toneChipInner(w,s){return toneSvgSmall(w)+(s!==w?`<small class="sandhi" title="Na fala, este 3º tom vira 2º tom porque vem antes de outro 3º tom">na fala: ${toneSvgSmall(s,true)}</small>`:"");}
-function toneSvgSmall(t,mini){if(mini)return t===5?"neutro":`<svg viewBox="0 0 56 40" width="18" height="13" aria-hidden="true" style="vertical-align:middle"><path d="${CONTOUR[t]}" fill="none" stroke="var(--t${t})" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;if(t===5)return `<small>neutro</small>`;return `<svg viewBox="0 0 56 40" width="34" height="24" aria-hidden="true"><path d="${CONTOUR[t]}" fill="none" stroke="var(--t${t})" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;}
+function toneChipInner(w,s){return toneSvgSmall(w)+(s!==w?`<small class="sandhi" title="Possível mudança tonal na fala">na fala: ${toneSvgSmall(s,true)}</small>`:"");}
+function toneSvgSmall(t,mini){if(t==null)return "<small>tom não disponível</small>";if(mini)return t===5?"neutro":`<svg viewBox="0 0 56 40" width="18" height="13" aria-hidden="true" style="vertical-align:middle"><path d="${CONTOUR[t]}" fill="none" stroke="var(--t${t})" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;if(t===5)return `<small>neutro</small>`;return `<svg viewBox="0 0 56 40" width="34" height="24" aria-hidden="true"><path d="${CONTOUR[t]}" fill="none" stroke="var(--t${t})" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;}
 
 /* gravação: botão de microfone (toque para gravar/enviar, ou segure e solte) */
 let rec=null,recChunks=[],recStream=null,recStart=0,pressAt=0,recTimer=null,recAC=null,starting=false;
@@ -3843,23 +3843,25 @@ function bindMic(root){const b=root.querySelector('[data-m="btn"]');
   b.addEventListener("pointerup",()=>{if(recOn&&Date.now()-pressAt>600)stopRec();});
   b.addEventListener("contextmenu",e=>e.preventDefault());
   b.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();recOn?stopRec():startRec();}});
-  const f=root.querySelector('[data-m="file"]');if(f)f.onchange=e=>{const x=e.target.files[0];if(x)handleRecording(x);e.target.value="";};}
+  const f=root.querySelector('[data-m="file"]');if(f)f.onchange=e=>{const x=e.target.files[0];if(x)handleRecording(x);e.target.value="";};bindSpeechRecognition(root);}
 function micHtml(){return `<div class="micwrap"><button data-m="btn" class="mic" aria-label="Gravar minha voz"><svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg></button>
   <div class="level"><i data-m="level"></i></div><div class="rectime" data-m="time">${IDLE_TXT}</div></div>
   <div class="small" data-m="msg" style="text-align:center"></div>
   <div data-m="fb" class="note" hidden style="font-size:13px;line-height:1.5;background:var(--bg);border-radius:10px;padding:10px;text-align:left"><b>O microfone não foi liberado nesta tela.</b> <span data-m="why"></span>
   <label class="btn" style="margin-top:8px;display:flex;justify-content:center;align-items:center;color:var(--ink);font-size:14px;cursor:pointer">📁 Enviar uma gravação<input type="file" data-m="file" accept="audio/*" capture hidden></label></div>`;}
 function inClaude(){try{return window.self!==window.top;}catch(e){return true;}}
-let pcm=[],pcmRate=48000,proc=null,recSrc=null,recOn=false,peak=0;
+let pcm=[],pcmRate=48000,proc=null,recSrc=null,recOn=false,peak=0,recGeneration=0;
 async function startRec(){
-  if(starting||recOn)return;starting=true;stopAll();
+  if(starting||recOn)return;cancelSpeechRecognition();const gen=++recGeneration;starting=true;stopAll();
   try{
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("unsupported");
     const nf=S.noiseFilter===true;
-    const ac={echoCancellation:nf,noiseSuppression:nf,autoGainControl:true};if(S.micId)ac.deviceId={exact:S.micId};
+    const ac={echoCancellation:nf,noiseSuppression:nf,autoGainControl:false};if(S.micId)ac.deviceId={exact:S.micId};
     try{recStream=await navigator.mediaDevices.getUserMedia({audio:ac});}catch(err){if(S.micId){delete ac.deviceId;S.micId="";save();recStream=await navigator.mediaDevices.getUserMedia({audio:ac});}else throw err;}
+    if(gen!==recGeneration){recStream?.getTracks().forEach(t=>t.stop());recStream=null;return;}
     M("fb").hidden=true;
     recAC=new (window.AudioContext||window.webkitAudioContext)();if(recAC.state==="suspended")await recAC.resume();
+    if(gen!==recGeneration){cleanupRec(false);return;}
     pcmRate=recAC.sampleRate;pcm=[];peak=0;
     recSrc=recAC.createMediaStreamSource(recStream);
     proc=recAC.createScriptProcessor(4096,1,1);
@@ -3872,6 +3874,7 @@ async function startRec(){
       const s=(Date.now()-recStart)/1000;M("time").textContent=`● ${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")} · toque para enviar`;
       if(s>=20)stopRec();},80);
   }catch(e){
+    if(gen!==recGeneration){cleanupRec(false);return;}
     cleanupRec();M("fb").hidden=false;
     M("why").textContent=inClaude()?
       "Dentro do Claude, as páginas não podem usar o microfone. Abra a versão do app no navegador (Chrome ou Safari) para gravar direto por aqui. Enquanto isso, dá para enviar uma gravação feita no celular:":
@@ -3880,12 +3883,12 @@ async function startRec(){
   }finally{starting=false;}
 }
 let lastLvl=0;
-function cancelRec(){if(recOn){pcm=[];cleanupRec();}}
+function cancelRec(){recGeneration++;cancelSpeechRecognition();if(recOn){pcm=[];cleanupRec();}}
 function stopRec(){if(!recOn)return;recOn=false;const dur=Date.now()-recStart,rate=pcmRate,chunks=pcm,pk=peak;pcm=[];cleanupRec();
   if(dur<400){M("msg").textContent="Gravação muito curta. Toque e fale a frase inteira.";return;}
   const n=chunks.reduce((a,c)=>a+c.length,0),all=new Float32Array(n);let o=0;for(const c of chunks){all.set(c,o);o+=c.length;}
   const smp=resampleTo16k(all,rate);
-  if(pk<0.003){M("msg").textContent="O microfone não captou som. Confira se ele não está mudo, aproxime o celular da boca ou escolha outro microfone em Ajustes.";return;}
+  if(pk<0.0008){M("msg").textContent="O microfone não captou som. Confira se ele não está mudo, aproxime o celular da boca ou escolha outro microfone em Ajustes.";return;}
   handleSamples(smp);}
 function resampleTo16k(x,sr){if(sr===16000)return x;const r=sr/16000,out=new Float32Array(Math.floor(x.length/r));
   for(let i=0;i<out.length;i++){const a=Math.floor(i*r),b=Math.min(x.length,Math.floor((i+1)*r));let s=0;for(let k=a;k<b;k++)s+=x[k];out[i]=s/Math.max(1,b-a);}return out;}
@@ -3893,97 +3896,123 @@ function wavBlob(x){const b=new ArrayBuffer(44+x.length*2),v=new DataView(b);con
   w(0,"RIFF");v.setUint32(4,36+x.length*2,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
   v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,x.length*2,true);
   for(let i=0;i<x.length;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,x[i]))*0x7fff,true);return new Blob([b],{type:"audio/wav"});}
-function cleanupRec(){recOn=false;clearInterval(recTimer);recTimer=null;
+function cleanupRec(update=true){recOn=false;clearInterval(recTimer);recTimer=null;
   try{proc&&proc.disconnect();recSrc&&recSrc.disconnect();}catch(e){}proc=null;recSrc=null;
   try{recStream&&recStream.getTracks().forEach(t=>t.stop());}catch(e){}recStream=null;
-  try{recAC&&recAC.close();}catch(e){}recAC=null;M("btn").classList.remove("recording");M("level").style.width="0";
-  M("time").innerHTML=IDLE_TXT;}
+  try{recAC&&recAC.close();}catch(e){}recAC=null;if(update&&M("btn")){M("btn").classList.remove("recording");M("level").style.width="0";M("time").innerHTML=IDLE_TXT;}}
+/* Avaliação formativa: a curva F0 não identifica fonemas nem garante pronúncia. */
+function strictToneRuns(st,n){
+  if(!n)return null;
+  const runs=[];let a=-1,last=-1;
+  for(let i=0;i<st.length;i++)if(st[i]!=null){
+    if(a<0||i-last>3){if(a>=0&&last-a+1>=8)runs.push([a,last+1]);a=i;}last=i;
+  }
+  if(a>=0&&last-a+1>=8)runs.push([a,last+1]);
+  if(runs.length!==n)return null;
+  return runs.every(([a,b])=>st.slice(a,b).filter(v=>v!=null).length>=8&&(b-a)<=st.length)?runs:null;
+}
+function toneEvidence(pts,ref,expected,single){
+  const p=pts.filter(v=>v!=null);if(p.length<8)return "inconclusive";
+  const q=Math.max(2,Math.floor(p.length/4)),s=median(p.slice(0,q)),e=median(p.slice(-q));
+  const mid=median(p.slice(q,-q)),delta=e-s,dip=Math.min(s,e)-mid;
+  const rise=delta>=2.5,fall=delta<=-2.5,level=Math.max(s,e,mid)-Math.min(s,e,mid)<=1.5;
+  if(expected===1&&level)return single||s>=ref-1?"compatible":"inconclusive";
+  if(expected===2&&rise)return "compatible";
+  if(expected===3&&(dip>=1.3||(!single&&Math.min(mid,e)<=ref-1.3&&!rise)))return "compatible";
+  if(expected===4&&fall)return "compatible";
+  if(expected===3||(!rise&&!fall))return "inconclusive";
+  if((expected===2&&fall)||(expected===4&&rise)||(expected===1&&(rise||fall)))return "review";
+  return "inconclusive";
+}
+function scoreSpeech(t,you){
+  const N=t.chars.length,exp=spokenTones(t.tones),runs=you.voiced>=8&&!you.clipped?strictToneRuns(you.st,N):null;
+  const res=t.chars.map((c,i)=>{
+    const w=t.tones[i],e=exp[i];let status=e===5?"neutral":"inconclusive";
+    if(runs&&e>=1&&e<=4){
+      const options=[e];
+      // Sandhi de terceiro tom depende do agrupamento; aceitar a forma lexical também.
+      if(w!==e)options.push(w);
+      if(c==="一"&&t.tones[i+1]>=1&&t.tones[i+1]<=4)options.push(t.tones[i+1]===4?2:4);
+      if(c==="不"&&t.tones[i+1]===4)options.push(2);
+      const states=options.map(v=>toneEvidence(you.st.slice(...runs[i]),you.ref,v,N===1));
+      status=states.includes("compatible")?"compatible":states.every(v=>v==="review")?"review":"inconclusive";
+    }
+    return {c,w,e,status};
+  });
+  return {res,silent:you.voiced<8,aligned:!!runs,clipped:!!you.clipped};
+}
+function speechAssessmentHtml(t,you){
+  const sc=scoreSpeech(t,you),labels={compatible:"curva compatível",review:"compare e tente novamente",inconclusive:"inconclusivo",neutral:"neutro · sem nota"};
+  const msg=sc.silent?"Não houve voz suficiente para analisar.":sc.clipped?"O áudio ficou saturado. Tente afastar um pouco o microfone.":!sc.aligned?"Não consegui separar as sílabas com segurança. Isso não significa que você errou.":sc.res.some(r=>r.status==="review")?"Algumas curvas parecem diferentes. Ouça o modelo e compare sem se preocupar com nota.":"Compare sua voz com o modelo. A curva tonal é uma indicação, não uma confirmação da pronúncia.";
+  const chips=sc.res.map(r=>'<span class="syl '+(r.status==="compatible"?"ok":"skip")+'"><span class="hz">'+esc(r.c)+'</span>'+toneChipInner(r.w,r.e)+'<small>'+labels[r.status]+'</small></span>').join("");
+  return '<div class="notebox"><b>Melodia da voz</b><p>'+msg+'</p><div class="sylrow">'+chips+'</div><div class="small">Esta análise não reconhece palavras nem avalia o tom neutro. Você pode continuar mesmo sem resultado.</div></div>';
+}
+function normalizeSpeech(s){return String(s||"").normalize("NFKC").replace(/[\s\p{P}\p{S}]/gu,"").toLowerCase();}
+function transcriptMatches(expected,actual){const e=normalizeSpeech(expected);return !!e&&e===normalizeSpeech(actual);}
+var speechRecognitionActive=null;
+function cancelSpeechRecognition(){
+  const x=speechRecognitionActive;if(!x)return;speechRecognitionActive=null;clearTimeout(x.timer);
+  try{x.rec.abort();}catch(e){}x.button.disabled=false;x.status.textContent="Verificação cancelada.";
+}
+function bindSpeechRecognition(root){
+  if(root.id==="cvMic"||root.querySelector("[data-asr]"))return;
+  root.insertAdjacentHTML("beforeend",'<div class="notebox" data-asr><b>Verificar palavras</b><div class="small">Reconhecimento do navegador em mandarim; pode enviar a voz ao serviço do navegador. Não armazenamos a transcrição. É uma tentativa separada da gravação local.</div><label class="small"><input type="checkbox" data-consent> Aceito usar o reconhecimento do navegador.</label><div class="row"><button class="play" data-recognize disabled>🎙 Verificar frase</button></div><div class="small" data-asr-status role="status" aria-live="polite"></div></div>');
+  const consent=root.querySelector("[data-consent]"),button=root.querySelector("[data-recognize]"),status=root.querySelector("[data-asr-status]");
+  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Recognition){consent.disabled=true;status.textContent="Reconhecimento indisponível neste navegador. Continue com a gravação local.";return;}
+  consent.onchange=()=>{if(!consent.checked&&speechRecognitionActive?.button===button)cancelSpeechRecognition();button.disabled=!consent.checked;};
+  button.onclick=()=>{
+    if(!consent.checked)return;
+    const t=MIC?.root===root?MIC.t:root.id==="micDefault"?fkCur:null;
+    if(!t||t.k==="syl"){status.textContent="Use a verificação em palavras ou frases, não sílabas isoladas.";return;}
+    if(recOn||starting){status.textContent="Encerre a gravação local antes de verificar as palavras.";return;}
+    cancelSpeechRecognition();stopAll();try{mineSrc?.stop();}catch(e){}
+    let rec;try{rec=new Recognition();}catch(e){status.textContent="Reconhecimento indisponível.";return;}
+    const x={rec,button,status,t,timer:null};speechRecognitionActive=x;button.disabled=true;status.textContent="Fale a frase completa em mandarim agora.";
+    const finish=msg=>{if(speechRecognitionActive!==x)return;speechRecognitionActive=null;clearTimeout(x.timer);button.disabled=!consent.checked;status.textContent=msg;};
+    rec.lang="zh-CN";rec.interimResults=false;rec.continuous=false;rec.maxAlternatives=3;
+    rec.onresult=e=>{if(speechRecognitionActive!==x)return;const row=e.results[e.resultIndex||0];if(!row||row.isFinal===false)return;
+      const actual=row[0]?.transcript||"";const matched=transcriptMatches(t.h,actual);
+      finish(actual?"O navegador entendeu: "+actual+" — "+(matched?"o texto corresponde à frase esperada. Isso não confirma os tons.":"texto não confirmado; tente novamente ou continue. O reconhecimento pode falhar."):"Sem transcrição confiável. Continue normalmente.");
+      try{rec.stop();}catch(err){}
+    };
+    rec.onerror=()=>finish("Reconhecimento indisponível ou inconclusivo. Você pode continuar e usar a gravação local.");
+    rec.onend=()=>finish("Não foi possível confirmar as palavras. Você pode continuar.");
+    x.timer=setTimeout(()=>{finish("Tempo de reconhecimento encerrado. Tente novamente ou continue.");try{rec.abort();}catch(e){}},15000);
+    try{rec.start();}catch(e){finish("Não foi possível iniciar o reconhecimento. Continue com a gravação local.");}
+  };
+}
+
 bindMic(document.getElementById("micDefault"));
 
 async function handleSamples(smp){
   if(MIC&&MIC.onSamples){M("msg").textContent="";MIC.onSamples(smp);return;}
-  const t=MIC?MIC.t:fkCur;if(!t)return;
+  const gen=recGeneration,t=MIC?MIC.t:fkCur;if(!t)return;
   if(lastRecUrl)URL.revokeObjectURL(lastRecUrl);lastRecUrl=URL.createObjectURL(wavBlob(smp));lastRecSamples=smp;
   M("msg").textContent="Analisando sua pronúncia…";
   const you=await analyze(smp);
+  if(gen!==recGeneration)return;
   if(MIC){M("msg").textContent="";MIC.onResult(t,you);return;}
   M("msg").textContent="Pronto! Veja o resultado abaixo. Grave de novo quantas vezes quiser.";
   renderResult(t,you);}
 async function handleRecording(blob){
-  if(MIC&&MIC.onFile){MIC.onFile(blob);return;}
-  const t=MIC?MIC.t:fkCur;if(!t)return;
+  cancelRec();  if(MIC&&MIC.onFile){MIC.onFile(blob);return;}
+  const gen=recGeneration,t=MIC?MIC.t:fkCur;if(!t)return;
   M("msg").textContent="Analisando sua pronúncia…";
   if(lastRecUrl)URL.revokeObjectURL(lastRecUrl);lastRecUrl=URL.createObjectURL(blob);
   let you;
-  try{const smp=await decode16k(await blob.arrayBuffer());lastRecSamples=smp;you=await analyze(smp);}
-  catch(e){M("msg").textContent="Não consegui ler esse arquivo de áudio. Tente gravar de novo (formatos comuns: m4a, mp3, ogg, webm, wav).";return;}
+  try{const smp=await decode16k(await blob.arrayBuffer());if(gen!==recGeneration)return;lastRecSamples=smp;you=await analyze(smp);}
+  catch(e){if(gen!==recGeneration)return;M("msg").textContent="Não consegui ler esse arquivo de áudio. Tente gravar de novo (formatos comuns: m4a, mp3, ogg, webm, wav).";return;}
+  if(gen!==recGeneration)return;
   if(MIC){M("msg").textContent="";MIC.onResult(t,you);return;}
   M("msg").textContent="Pronto! Veja o resultado abaixo. Grave de novo quantas vezes quiser.";
   renderResult(t,you);
 }
-function scoreSpeech(t,you,nat){
-  const N=t.tones.length,exp=spokenTones(t.tones);
-  if(you.voiced<5)return {silent:true};
-  const fkNative=nat;
-  const runsY=segment(you.st,N),runsN=fkNative?segment(fkNative.st,N):null;
-  const single=N===1;let judged=0,right=0;const res=[];
-  for(let i=0;i<N;i++){
-    let got=null;if(runsY){got=classify(you.st.slice(runsY[i][0],runsY[i][1]),you.ref,single);}
-    const e=exp[i];const skip=e===5||got==null;const ok=!skip&&(got===e||(t.tones[i]!==e&&got===t.tones[i]));if(!skip){judged++;if(ok)right++;}
-    res.push({c:t.chars[i],e,w:t.tones[i],got,ok,skip});
-  }
-  // semelhança da melodia com o nativo
-  let sim=null;
-  if(runsY&&runsN){const A=contourPoints(you,runsY,12).flat(),B=contourPoints(fkNative,runsN,12).flat();let d=0,n=0;
-    for(let i=0;i<A.length;i++)if(A[i]!=null&&B[i]!=null){d+=Math.abs(A[i]-B[i]);n++;}
-    if(n>5)sim=Math.max(0,Math.min(100,Math.round(100-(d/n)*11)));}
-  const toneScore=judged?Math.round(right/judged*100):null;
-  const main=sim!=null&&toneScore!=null?Math.round(toneScore*0.6+sim*0.4):(toneScore??sim??0);
-  // dicas
-  const TIP={1:"Tom 1: voz alta e reta do começo ao fim, como cantar uma nota longa.",
-    2:"Tom 2: comece na altura do meio e suba, como quem pergunta “Hã?”.",
-    3:"Tom 3: leve a voz bem para o grave. No meio da frase ele fica só baixo, sem subir no final.",
-    4:"Tom 4: comece alto e caia rápido e firme, como dizer “Não!” com convicção."};
-  const NAME={1:"reto e alto",2:"subindo",3:"grave / descendo e subindo",4:"caindo"};
-  const tips=[];const wrongTones=new Set();
-  res.forEach(r=>{if(!r.skip&&!r.ok){tips.push(`<b>${esc(r.c)}</b>: você fez um tom ${NAME[r.got]}, o esperado era ${NAME[r.e]}.`);wrongTones.add(r.e);}});
-  wrongTones.forEach(t=>tips.push(TIP[t]));
-  if(!runsY)tips.push("Não consegui separar as sílabas da sua fala. Fale de forma clara, sem pausas longas no meio, e grave de novo.");
-  if(fkNative){const rate=you.voiced/Math.max(1,fkNative.voiced);
-    if(rate>1.7)tips.push("Você falou bem mais devagar que o nativo. Tente emendar as sílabas, num ritmo mais corrido.");
-    if(rate<0.55)tips.push("Você falou mais rápido que o nativo. Vá um pouco mais devagar para cada tom aparecer bem.");}
-  if(t.tones.some((x,i)=>x===3&&t.tones[i+1]===3))tips.push("Atenção: quando dois tons 3 aparecem juntos, o primeiro vira tom 2 (ex.: 你好 = ní hǎo).");
-  if(!tips.length)tips.push("Muito bom! Sua melodia está parecida com a do nativo. Tente agora sem olhar o texto, só de memória.");
-  return {N,res,runsY,runsN,sim,toneScore,main,tips,right,judged};
-}
-function logSpeech(t,sc){S.speak=S.speak||{};S.speak[t.h]=Math.max(S.speak[t.h]||0,sc.main);S.log.unshift({id:"f",h:t.h,m:`Pronúncia: ${sc.main} pontos`,ok:sc.main>=70,t:Date.now()});S.log=S.log.slice(0,200);
-  sc.res.forEach(r=>{if(!r.skip&&r.e<5){S.tones[r.e][1]++;if(r.ok)S.tones[r.e][0]++;}});save();}
-function sylChips(sc){return `<div class="sylrow" style="justify-content:center">${sc.res.map(r=>`<span class="syl ${r.skip?"skip":r.ok?"ok":"no"}"><span class="hz">${esc(r.c)}</span>${toneChipInner(r.w??r.e,r.e)}<small>${r.skip?(r.e===5?"neutro":"não ouvi"):r.ok?"certo":"você: tom "+r.got}</small></span>`).join("")}</div>`;}
 function renderResult(t,you){
   const box=$("fkResult");box.hidden=false;
-  const sc=scoreSpeech(t,you,fkNative);
-  if(sc.silent){box.innerHTML=`<h2>Não deu para ouvir sua voz</h2><p class="muted">A gravação ficou muito baixa ou curta. Fale mais perto do celular, num lugar silencioso, e tente de novo.</p>`;return;}
-  const {N,res,runsY,runsN,sim,toneScore,main,tips,right,judged}=sc;
-  // gráfico
-  const W=340,Hh=150,pad=16;const yMap=v=>Hh/2-v*6;
-  const lines=(an,runs)=>runs?contourPoints(an,runs,24).map((seg,i)=>{let d="",pen=false;seg.forEach((v,j)=>{if(v==null){pen=false;return;}const x=pad+(i+j/23)*(W-2*pad)/N;const y=Math.max(4,Math.min(Hh-4,yMap(v)));d+=(pen?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)+" ";pen=true;});return d;}).join(""):"";
-  const grid=[...Array(N+1)].map((_,i)=>{const x=pad+i*(W-2*pad)/N;return `<line x1="${x}" y1="0" x2="${x}" y2="${Hh}" stroke="var(--line)" stroke-dasharray="3 3"/>`;}).join("")+
-    t.chars.map((c,i)=>`<text x="${pad+(i+.5)*(W-2*pad)/N}" y="${Hh+16}" text-anchor="middle" font-size="13" fill="var(--muted)" font-family="var(--f-han)">${esc(c)}</text>`).join("");
-  box.innerHTML=`<div style="display:flex;align-items:center;gap:16px"><div class="score" style="color:var(--${main>=75?"good":main>=50?"warn":"bad"})">${main}</div>
-      <div class="muted">${toneScore!=null?`Tons certos: ${right} de ${judged}`:""}${sim!=null?`<br>Melodia parecida com o nativo: ${sim}%`:""}</div></div>
-    <div class="chart"><svg viewBox="0 0 ${W} ${Hh+22}" role="img" aria-label="Curva da sua voz comparada com a do nativo">
-      <line x1="0" y1="${Hh/2}" x2="${W}" y2="${Hh/2}" stroke="var(--line)"/>${grid}
-      ${runsN?`<path d="${lines(fkNative,runsN)}" fill="none" stroke="var(--jade)" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round"/>`:""}
-      ${runsY?`<path d="${lines(you,runsY)}" fill="none" stroke="var(--seal)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`:""}
-    </svg></div>
-    <div class="legend">${runsN?`<span><i style="background:var(--jade)"></i>Nativo</span>`:""}<span><i style="background:var(--seal)"></i>Você</span><span>Alto ↑ / Grave ↓</span></div>
-    <div class="sylrow">${res.map(r=>`<span class="syl ${r.skip?"skip":r.ok?"ok":"no"}"><span class="hz">${esc(r.c)}</span>${toneSvgSmall(r.e)}<small>${r.skip?(r.e===5?"neutro":"não ouvi"):r.ok?"certo":"você: tom "+r.got}</small></span>`).join("")}</div>
-    <h3>O que melhorar</h3><ul class="tips">${tips.map(x=>`<li>${x}</li>`).join("")}</ul>
-    <div class="row"><button class="play" id="fkMine">▶ Minha gravação</button><button class="play" id="fkNat2">▶ Nativo</button><button class="play" id="fkRetry">🎙 Gravar de novo</button><button class="play" id="fkAgain">${PL?"Próxima frase →":"Outra"}</button></div>`;
-  $("fkMine").onclick=playMine;
-  $("fkNat2").onclick=()=>{const k=nativeKeysFor(t);k?playSeq(k):saySentence(t.h);};
+  box.innerHTML=speechAssessmentHtml(t,you)+`<div class="row"><button class="play" id="fkMine">▶ Minha gravação</button><button class="play" id="fkNat2">▶ Modelo</button><button class="play" id="fkRetry">🎙 Gravar de novo</button><button class="play" id="fkAgain">${PL?"Próxima frase →":"Outra"}</button></div>`;
+  $("fkMine").onclick=playMine;$("fkNat2").onclick=()=>{const k=nativeKeysFor(t);k?playSeq(k):saySentence(t.h);};
   $("fkAgain").onclick=fkGoNext;$("fkRetry").onclick=()=>{window.scrollTo(0,0);startRec();};
-  logSpeech(t,sc);renderRecent();renderStats();renderTAcc();
   box.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
@@ -4227,14 +4256,13 @@ function openFalar(list,i,lessonI){
   goTab("falar");newTarget(PL.list[PL.i]);
 }
 function renderSpeak(l){
-  const sp=S.speak||{};const list=lessonTargets(l);
-  const doneN=list.filter(x=>(sp[x.h]||0)>=70).length;
+  const list=lessonTargets(l);
   $("lsBody").innerHTML=`<div class="panel"><h2>Fale as frases da lição</h2>
-    <p class="muted">Ouça o nativo, grave repetindo e veja onde seus tons ficaram diferentes. Meta: 70 pontos em cada frase. ${doneN} de ${list.length} frases já atingiram a meta.</p>
+    <p class="muted">Ouça o modelo, grave sua voz e compare a melodia. Verifique as palavras separadamente, sem nota obrigatória.</p>
     <div class="row"><button class="btn primary" id="spAll">🎙 Praticar todas em sequência</button></div></div>
     <div class="panel">${list.map((x,k)=>`<div class="rec" style="grid-template-columns:1fr auto auto">
       <div style="min-width:0"><div class="han" style="font-size:20px">${esc(x.h)}</div><div class="m" style="font-size:13px;color:var(--muted)">${esc(x.m)}</div></div>
-      <span class="pill ${(sp[x.h]||0)>=70?"l2":sp[x.h]!=null?"l1":""}">${sp[x.h]!=null?sp[x.h]+" pts":"não feito"}</span>
+
       <button class="play" data-k="${k}">🎙</button></div>`).join("")}</div>`;
   $("spAll").onclick=()=>openFalar(list,0,LS.i);
   $("lsBody").querySelectorAll(".play[data-k]").forEach(b=>b.onclick=()=>openFalar(list,+b.dataset.k,LS.i));
@@ -4342,8 +4370,19 @@ function renderPilot(s){
   }
   if(s.pilot==="dialogue"){
     const labels={listen:"Ouça a conversa inteira",A:"Você é Lucas — fale as falas de A",B:"Você é Li — fale as falas de B",both:"Agora fale todas as falas"};
-    root.innerHTML='<div class="stepcard"><div class="kicker">'+labels[s.mode]+'</div><p class="muted">'+esc(d.context)+'</p>'+d.dialogue.map(line=>'<div class="pilot-dialog '+(s.mode===line.role||s.mode==="both"?"mine":"")+'"><b>'+esc(line.name)+' · '+line.role+'</b>'+pilotPhraseCard(pilotPhrase(l,line.phrase),line.phrase)+(s.mode===line.role||s.mode==="both"?'<div class="small">Sua vez: fale em voz alta.</div>':'')+'</div>').join("")+(s.mode==="listen"?'<button class="play" data-dialog-all>▶ Ouvir diálogo completo</button>':"")+pilotStatus()+'<div class="small">Prática oral autoguiada; o aplicativo não verifica se a frase foi pronunciada corretamente.</div></div>';
-    pilotBind(root,l);const all=root.querySelector("[data-dialog-all]");if(all)all.onclick=async()=>{const session=SS;for(const line of d.dialogue){if(SS!==session||SS.steps[SS.i]!==s)break;const ok=await pilotAudio(pilotText(pilotPhrase(l,line.phrase)),all);if(!ok)break;}};barState("","",s.mode==="listen"?"Praticar papel A":s.mode==="A"?"Pratiquei A":s.mode==="B"?"Pratiquei B":"Pratiquei os dois papéis",nextStep);return;
+    root.innerHTML='<div class="stepcard"><div class="kicker">'+labels[s.mode]+'</div><p class="muted">'+esc(d.context)+'</p>'+d.dialogue.map(line=>'<div class="pilot-dialog '+(s.mode===line.role||s.mode==="both"?"mine":"")+'"><b>'+esc(line.name)+' · '+line.role+'</b>'+pilotPhraseCard(pilotPhrase(l,line.phrase),line.phrase)+(s.mode===line.role||s.mode==="both"?'<div class="small">Sua vez: fale em voz alta.</div><button class="play sm" data-dialog-practice="'+esc(line.phrase)+'">🎙 Praticar esta fala</button>':'')+'</div>').join("")+(s.mode==="listen"?'<button class="play" data-dialog-all>▶ Ouvir diálogo completo</button>':"")+pilotStatus()+'<div id="pilotSpeechPanel"></div><div class="small">Pratique os dois papéis. A gravação e a verificação das palavras são opcionais e não impedem o avanço.</div></div>';
+    pilotBind(root,l);
+    root.querySelectorAll("[data-dialog-practice]").forEach(b=>b.onclick=()=>{
+      cancelRec();stopAll();const p=pilotPhrase(l,b.dataset.dialogPractice),panel=$("pilotSpeechPanel");
+      const t=makeTarget({k:"sent",h:pilotText(p),p:p.p,m:p.pt});
+      panel.innerHTML='<div class="panel"><h3>Pratique esta fala</h3>'+pilotLine(p)+'<div class="small">'+esc(p.pt)+'</div><div id="pilotMic">'+micHtml()+'</div><div id="pilotSpeechResult"></div></div>';
+      MIC={root:$("pilotMic"),t,onResult:(tt,you)=>{
+        $("pilotSpeechResult").innerHTML=speechAssessmentHtml(tt,you)+'<button class="play" id="pilotMine">▶ Minha voz</button>';
+        $("pilotMine").onclick=playMine;
+      }};
+      bindMic($("pilotMic"));panel.scrollIntoView({block:"center",behavior:"smooth"});
+    });
+    const all=root.querySelector("[data-dialog-all]");if(all)all.onclick=async()=>{const session=SS;for(const line of d.dialogue){if(SS!==session||SS.steps[SS.i]!==s)break;const ok=await pilotAudio(pilotText(pilotPhrase(l,line.phrase)),all);if(!ok)break;}};barState("","",s.mode==="listen"?"Praticar papel A":s.mode==="A"?"Pratiquei A":s.mode==="B"?"Pratiquei B":"Pratiquei os dois papéis",nextStep);return;
   }
 }
 function pilotConsult(i){
@@ -4543,7 +4582,7 @@ function buildSteps(l,u){
 
 /* ---------- sessão ---------- */
 let SS=null;
-function startUnit(li,uk){CUR_NEW=new Set(LESSONS[li].new);
+function startUnit(li,uk){cancelRec();MIC=null;CUR_NEW=new Set(LESSONS[li].new);
   const l=LESSONS[li],u=unitsOf(l).find(x=>x.k===uk);const steps=buildSteps(l,u);
   SS={li,l,u,steps,i:0,ok:0,scored:steps.filter(s=>s.q&&s.q!=="speak"&&s.q!=="write").length,xp:0,start:Date.now(),spoke:[]};
   $("trilhaHome").hidden=true;$("lessonView").hidden=true;$("sessionView").hidden=false;document.body.classList.add("insession");
@@ -4565,7 +4604,7 @@ function exitSession(){try{barRO&&barRO.disconnect();}catch(e){}document.body.st
   if(LP!=null)openLessonPage(LP);else renderMap();}
 function barState(kind,html,label,fn){setTimeout(padForBar,0);const fb=$("sesFb"),bar=$("sesBar"),go=$("sesGo");
   bar.className="sesbar"+(kind?" "+kind:"");fb.hidden=!html;fb.innerHTML=html||"";go.textContent=label;go.disabled=!fn;go.onclick=fn||null;}
-function nextStep(){closePop();stopAll();listenGen++;MIC=null;SS.i++;renderStep();window.scrollTo(0,0);}
+function nextStep(){closePop();stopAll();listenGen++;cancelRec();MIC=null;SS.i++;renderStep();window.scrollTo(0,0);}
 function distract(l,h,n){const pool=poolFor(l).filter(x=>x!==h&&GL[x][1]!==GL[h][1]);let out=shuffle(pool).slice(0,n);
   if(out.length<n)out=out.concat(shuffle(Object.keys(GL).filter(x=>x!==h&&!out.includes(x))).slice(0,n-out.length));return out;}
 function ansInfo(s){if(s.h)return `<button class="hzi wbtn" data-w="${esc(s.h)}">${esc(s.h)}</button> <span class="pyi">${esc(GL[s.h][0])}</span> · ${esc(GL[s.h][1])}`;
@@ -4662,19 +4701,14 @@ function renderSpeakStep(s){
     <div id="spMic" style="width:100%">${micHtml()}</div><div id="spRes" style="width:100%"></div></div>`;
   if(t.k==="sent")bindListen($("spL"),t.h);else $("spW").onclick=()=>sayWord(t.h);
   const ctx={root:$("spMic"),t,native:null,onResult:(tt,you)=>{
-    const sc=scoreSpeech(tt,you,ctx.native);
-    if(sc.silent){$("spRes").innerHTML=`<div class="notebox">Não deu para ouvir sua voz. Fale mais perto do celular e tente de novo.</div>`;return;}
-    logSpeech(tt,sc);SS.spoke.push(sc.main);if(sc.main>=70)SS.xp+=10;
-    const col=sc.main>=75?"good":sc.main>=50?"warn":"bad";
-    $("spRes").innerHTML=`<div class="spscore"><span class="score" style="color:var(--${col})">${sc.main}</span><span class="muted">${sc.main>=75?"Ótima pronúncia!":sc.main>=50?"Bom, dá para melhorar.":"Vamos tentar de novo?"}</span></div>
-      ${sylChips(sc)}<ul class="tips">${sc.tips.slice(0,2).map(x=>`<li>${x}</li>`).join("")}</ul>
-      <div class="row" style="justify-content:center"><button class="play sm" id="spMine">▶ Minha voz</button><button class="play sm" id="spNat">▶ Nativo</button></div>`;
+    if(you.voiced>=8&&!ctx.practiced){ctx.practiced=true;SS.speechPracticed=(SS.speechPracticed||0)+1;}
+    $("spRes").innerHTML=speechAssessmentHtml(tt,you)+'<div class="row"><button class="play sm" id="spMine">▶ Minha voz</button><button class="play sm" id="spNat">▶ Modelo</button></div>';
     $("spMine").onclick=playMine;
     $("spNat").onclick=()=>t.k==="sent"?saySentence(t.h):sayWord(t.h);
-    barState(sc.main>=70?"good":"", "", "Continuar",nextStep);padForBar();keepAboveBar($("spRes"));
+    barState("","","Continuar",nextStep);padForBar();keepAboveBar($("spRes"));
   }};
   MIC=ctx;bindMic($("spMic"));
-  nativeAnalysis(t).then(n=>{ctx.native=n;});
+
   if(t.k==="sent")saySentence(t.h);else sayWord(t.h);
   barState("","","Pular por agora",nextStep);
 }
@@ -4800,7 +4834,7 @@ function gradeFc(ch,g){
   showFc();window.scrollTo(0,0);
 }
 function finishUnit(){
-  const {l,u}=SS;MIC=null;
+  const {l,u}=SS;cancelRec();MIC=null;
   const score=SS.scored?Math.round(SS.ok/SS.scored*100):(SS.spoke.length?Math.round(SS.spoke.reduce((a,b)=>a+b,0)/SS.spoke.length):null);
   const prev=uState(l,u)||{};const pass=u.kind!=="t"||score>=70;
   S.units[l.id]=S.units[l.id]||{};
@@ -4819,7 +4853,7 @@ function finishUnit(){
     <div class="bigring" style="--p:${score??100}"><span>${score==null?"✓":score+"%"}</span></div>
     <h2>${!pass?"Quase lá!":(u.kind==="t"||u.kind==="pd")?(lessonFirst?"Lição concluída!":"Teste concluído!"):"Etapa concluída!"}</h2>
     <p class="muted">${!pass?"Você precisa de 70% no teste para liberar a próxima lição. Revise as etapas e tente de novo.":(u.kind==="t"||u.kind==="pd")&&lessonFirst?"A próxima lição foi liberada e as palavras desta entraram na sua revisão diária.":u.kind==="s"?"Continue praticando a fala sempre que puder.":u.kind==="w"?"Volte para treinar a escrita em Praticar → Escrever hanzi sempre que quiser.":"Bom trabalho! Siga para a próxima etapa."}</p>
-    <div class="fstats"><span>${SS.scored?`<b>${SS.ok}/${SS.scored}</b>certas de primeira`:u.kind==="w"?`<b>${SS.spoke.length}</b>hanzi escritos`:u.kind==="pd"?`<b>2</b>papéis praticados`:`<b>${SS.spoke.length}</b>gravações`}</span><span><b>+${SS.xp}</b>XP</span><span><b>${mins}</b>min</span></div></div>`;
+    <div class="fstats"><span>${SS.scored?`<b>${SS.ok}/${SS.scored}</b>certas de primeira`:u.kind==="w"?`<b>${SS.spoke.length}</b>hanzi escritos`:u.kind==="pd"?`<b>2</b>papéis praticados`:`<b>${SS.speechPracticed||0}</b>gravações`}</span><span><b>+${SS.xp}</b>XP</span><span><b>${mins}</b>min</span></div></div>`;
   const goNext=()=>{SS=null;document.body.classList.remove("insession");document.body.style.paddingBottom="";
     if(!pass){startUnit(li,u.k);return;}
     if(nu)startUnit(li,nu.k);else if(nextL){openLessonPage(li+1);}else renderMap();};
@@ -4847,7 +4881,7 @@ async function initAccounts(){
   }catch(e){setAccStatus("Não consegui carregar o login. Confira a internet e abra o app de novo.");renderAccBtn();}
 }
 function refreshAll(){
-  if(SS){SS=null;MIC=null;document.body.classList.remove("insession");}
+  if(SS){cancelRec();SS=null;MIC=null;document.body.classList.remove("insession");}
   mapScrolled=false;
   try{renderStats();renderRecent();renderTAcc();renderWords();renderToday();}catch(e){}
   if(!$("v-trilha").hidden)renderMap();
@@ -4961,7 +4995,7 @@ $("accBtn").onclick=openAcct;
 
 /* ---------- abas ---------- */
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{const v=b.dataset.v;
-  if(SS){SS=null;MIC=null;document.body.classList.remove("insession");document.body.style.paddingBottom="";}
+  if(SS){cancelRec();SS=null;MIC=null;document.body.classList.remove("insession");document.body.style.paddingBottom="";}
   goTab(v);if(v==="trilha")renderMap();});
 /* ---------- Conversa com o professor (IA) ----------
    Turno a turno: o aluno fala ou escreve, o servidor (Cloudflare Worker + Gemini)
