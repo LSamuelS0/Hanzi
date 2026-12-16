@@ -1,5 +1,5 @@
 # Plano curricular — meta de 1.800 palavras
-Versão 1.0 · 16/12/2026
+Versão 1.1 · 16/12/2026
 
 ## Escopo aprovado
 Objetivo da primeira grande versão: 1.800 palavras/unidades lexicais distintas, acumuladas (não 1.800 adicionais), para conversação cotidiana e comunicação profissional, sobretudo indústria e qualidade. O número de lições e módulos é flexível; adicionar quantas forem necessárias para a qualidade do ensino. Esta meta é curricular, não garantia de aprovação em HSK nem equivalência de proficiência.
@@ -33,6 +33,31 @@ Cada palavra tem um módulo proprietário para contagem e pode ser reutilizada e
 | M17 — Manutenção, setup e fluxo de peças | 78 | 13 | Reparo, troca de molde, encaminhamento à manutenção/ferramentaria, logística interna, responsabilidade, status e prazo. |
 | M18 — Cidade, deslocamentos e serviços | 60 | 10 | Localização, transporte, trajetos, serviços e situações de viagem. |
 | **Total** | **1800** | **300 + práticas complementares** | |
+
+## Eixo profissional: fabricação e funcionamento de lavadoras de roupas
+Contexto informado pelo usuário: trabalha na Midea em Pouso Alegre (MG), com lavadoras de roupas de 12 a 19 kg. Usar essa faixa de capacidade em exemplos realistas, sem presumir que todas as capacidades intermediárias sejam modelos produzidos, nem divulgar códigos, especificações internas ou informações confidenciais. O objetivo é comunicação em mandarim em situações do setor, não ensinar procedimentos operacionais.
+
+Integrar lavadoras aos módulos profissionais existentes (M11, M13–M17), aos módulos de números/medidas (M4), tempo (M5/M9) e ao módulo de partículas (M12); não criar contagem adicional de palavras fora da meta de 1.800.
+
+| Área | Conteúdos comunicativos e vocabulário a selecionar |
+|---|---|
+| Produto e identificação | Lavadora, capacidade nominal em kg, modelo, versão, cor, peça, conjunto, código, quantidade e comparação entre capacidades de 12 a 19 kg. |
+| Componentes | Cesto interno, tanque/cuba, gabinete e chapa do gabinete, tampa, painel, motor, mangueiras, bomba, válvulas, filtro, suspensão, vedação, fixadores e conjuntos de balanceamento; nomes e aplicabilidade devem ser confirmados por produto. Incluir variantes de cestos e peças quando pertinentes, sem presumir nomenclatura padronizada. |
+| Fabricação | Vocabulário e comunicação referentes a injeção plástica, estamparia, preparação de peças, montagem, inspeção/testes, embalagem e encaminhamento. São categorias gerais de estudo, não afirmações sobre o fluxo real da fábrica. |
+| Funcionamento/ciclo | Entrada de água, lavagem, enxágue, drenagem, centrifugação, fim do ciclo; modo/programa, tempo, nível de água, carga e ruído. A sequência e recursos variam por modelo e programa. Usar somente exemplos de funcionamento genérico e confirmar características específicas. |
+| Controle de qualidade | Perguntar se há defeito; descrever riscos, trincas, deformação, rebarba, desalinhamento, vazamento, ruído e vibração; verificar conformidade, condição, peça correta e necessidade de reparo. |
+| Laboratório e testes | Solicitar amostras por capacidade/modelo, identificar peça e finalidade do teste, encaminhar para laboratório, perguntar status/resultado, relatar aprovado/reprovado, medição e necessidade de nova verificação. |
+| Manutenção e fluxo | Perguntar se precisa de manutenção/reparo, informar qual peça/máquina apresenta problema, para onde levar, a quem entregar, confirmar quantidade, status e prazo. |
+
+Situações de diálogo a desenvolver em progressão:
+- Perguntar qual é a capacidade da lavadora e qual é o nome da peça; responder com modelo/capacidade e localização.
+- Pedir licença, pedir ajuda e solicitar amostras de uma lavadora para teste; confirmar quantidade, capacidade e finalidade.
+- Informar que a chefia precisa de peças, solicitar encaminhamento ao laboratório e confirmar quem vai recebê-las.
+- Perguntar se a peça apresenta defeito, qual o defeito, se necessita de reparo e qual será a tratativa.
+- Perguntar em qual etapa do ciclo ocorreu o problema (lavagem, enxágue, drenagem, centrifugação) e informar observações/resultados.
+- Conversar sobre produção, montagem, inspeção e manutenção; relatar acontecimentos e status sem inferir procedimentos de segurança.
+
+Usar contextos de lavadoras desde as primeiras aulas de comunicação profissional e aprofundar ao longo dos quatro marcos. O especialista profissional deve validar a terminologia em mandarim com documentação pública confiável e/ou falantes familiarizados com o setor, distinguindo termos genéricos de nomenclatura local; não publicar traduções técnicas incertas. Priorizar as peças e situações efetivamente encontradas pelo usuário após confirmação.
 
 ## Estrutura e carga
 - Média planejada por aula: 6 palavras novas + 2 revisadas (8 alvos); cada Gramática 1/2 trabalha 3–5 palavras, entre novas e revisadas, e os quatro formatos obrigatórios (identificação, escuta, montagem e verdadeiro/falso áudio-texto).

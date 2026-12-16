@@ -1,5 +1,5 @@
 # Metodologia oficial — Caderno de Hanzi
-Versão 1.2 · 16/12/2026
+Versão 1.3 · 16/12/2026
 
 ## Objetivo
 Conversação natural em mandarim padrão para brasileiros iniciantes (Hanzi simplificado, PT-BR), vida cotidiana e ambiente de trabalho. Não pressupor leitura de caracteres. Ensinar a perguntar, compreender várias respostas e responder; introduzir escrita gradualmente. Diferenciar registros formal, informal e profissional.
@@ -53,6 +53,9 @@ O estudante deve aprender atos comunicativos, não frases decoradas. Alternar ce
 | Verdadeiro ou falso | Ouvir frase e comparar com texto mostrado; verificar correspondência exata de sentido/conteúdo, incluindo negação, pessoa, verbo, objeto ou informação pertinente. Equilibrar respostas verdadeiras e falsas. |
 
 Feedback em português explica acerto/erro, com Hanzi e pinyin no padrão acima. Não repetir excessivamente 你好 ou 你好吗; combinar vocabulário em frases variadas, revisar mais onde houver erros. Ajustar número e complexidade de questões para duração proposta, não deixar formato ausente. Alternar contextos e usar revisão espaçada.
+
+## Contexto profissional prioritário — lavadoras de roupas
+A trilha profissional deve contemplar o contexto de trabalho informado pelo usuário: fabricação de lavadoras de 12 a 19 kg na Midea em Pouso Alegre (MG). Incluir produto e capacidades, peças e conjuntos, etapas gerais da fabricação (injeção, estamparia, montagem, inspeção e testes), etapas funcionais do ciclo de lavagem (entrada de água, lavagem, enxágue, drenagem e centrifugação), qualidade, defeitos, solicitações de amostras, laboratório, reparo e encaminhamento. Inserir esse vocabulário desde as primeiras aulas e aprofundar nos módulos especializados, mantendo a meta de 1.800 palavras e as quatro partes por aula. Consultar o [eixo profissional no plano curricular](plano-curricular-1800.md#eixo-profissional-fabricação-e-funcionamento-de-lavadoras-de-roupas). Não presumir etapas internas, características de modelos ou nomes técnicos sem confirmação; usar exemplos para comunicação, não para instrução operacional de segurança.
 
 ## Produção e aprovação
 Cada aula deve registrar ID estável, objetivo comunicativo, pré-requisitos, palavras novas/revisadas, estruturas, exemplos segmentados com pinyin/tradução e decomposição, exercícios com gabaritos e feedback, referências a áudio e traços, diálogo A/B, tempos estimados e revisão linguística. Aproveitar estrutura de dados existente; qualquer novo esquema exige plano de migração. Conteúdo técnico incerto deve ser sinalizado, não publicado como certeza. Referências de pronúncia e escrita devem ser verificáveis. Não declarar que áudio, traços ou reconhecimento funcionam sem teste.

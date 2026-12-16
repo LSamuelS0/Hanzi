@@ -15,3 +15,7 @@
 - Usuário estabeleceu 1.800 palavras para a primeira grande versão e quantidade de lições flexível por módulo.
 - Coordenador consolidou plano de 18 módulos (11 existentes, referência de partículas e 6 especializados/adicionais), 300 lições de conteúdo estimadas mais complementares e 4 marcos de progressão. Cotas indicativas, não rígidas.
 - Metodologia v1.2 e plano curricular registrados; nenhuma alteração funcional. Próximo passo: correções fundamentais, aula piloto e inventário lexical para expansão por lotes.
+
+## 16/12/2026 — eixo de lavadoras de roupas
+- Usuário informou contexto de trabalho na Midea, Pouso Alegre (MG), com lavadoras de 12 a 19 kg.
+- Integrado eixo de produto, componentes, fabricação, funcionamento/ciclo, qualidade, testes e encaminhamento aos módulos existentes; meta de 1.800 e cotas mantidas. Metodologia v1.3; plano curricular v1.1. Terminologia e processos específicos dependem de validação. Apenas documentação alterada, não conteúdo funcional do app.
