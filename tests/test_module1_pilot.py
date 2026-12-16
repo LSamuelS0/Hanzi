@@ -3,7 +3,7 @@ import json, sys, unittest
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from integrate_module1 import integrate_module1
+from integrate_module1 import integrate_module1, load_lessons
 
 class Pilot(unittest.TestCase):
     def setUp(self):
@@ -13,7 +13,7 @@ class Pilot(unittest.TestCase):
         self.l = self.c["lessons"][0]
         self.d = self.l["pilot"]
     def test_ids(self):
-        self.assertEqual([l["id"] for l in self.c["lessons"]][1:], self.oldids)
+        self.assertEqual([l["id"] for l in self.c["lessons"]][len(load_lessons()):], self.oldids)
         self.assertEqual(self.l["id"],54)
         self.assertEqual(self.c["modules"][0]["ids"][0],54)
     def test_blocks(self):

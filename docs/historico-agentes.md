@@ -27,3 +27,9 @@
 
 ## 2026-12-16 — Correção da prática oral
 Auditoria dos especialistas de linguística e técnica; integração pelo coordenador: separar transcrição lexical da análise tonal local, eliminar notas e penalidades não confiáveis, tratar sandhi e qualidade do sinal de forma conservadora, disponibilizar prática por fala no diálogo piloto. Ver [auditoria de áudio](auditoria-audio.md). Testes sintéticos e simulados não substituem validação com voz real no celular. Alterações restritas à branch piloto.
+
+## 2026-12-16 — sequência inicial M1 (IDs 55–57)
+- Currículo, linguística e técnica criaram as aulas de apresentação pessoal, licença para passar e nome/sobrenome formal; o coordenador revisou e integrou. Cada uma tem duas Gramáticas com quatro tipos de exercícios, 2–3 caracteres de escrita e diálogo A/B com verificação oral opcional.
+- O integrador agora aceita vários arquivos de aulas, mantendo os IDs legados. Nomes de exemplo não entram na contagem lexical; palavras de revisão não contam como novas no planejamento. A consulta de palavras usa a definição da aula atual; explicações gramaticais também usam hanzi/pinyin interativos.
+- Planejada introdução adicional de números, capacidade de lavadoras e grandezas elétricas antes de aprofundamento profissional. Não é conteúdo de aula implementado neste lote.
+- Permanecem pendentes testes com voz/microfone real e uso mobile; tempos são estimados. Não houve merge na main.

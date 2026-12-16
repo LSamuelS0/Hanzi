@@ -437,7 +437,7 @@ header h1{font-size:18px;white-space:nowrap;min-width:0}
 .pilot-line{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;width:100%}
 .pilot-token{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 10px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer;min-width:44px;text-align:center}
 .pilot-token span{font-size:28px;line-height:1.2}.pilot-token small{font-size:13px;color:var(--jade)}
-.pilot-punct{font-size:24px}.pilot-phrase{padding:12px 0;border-bottom:1px solid var(--line);width:100%}
+.pilot-rule .pilot-token{display:inline-flex;vertical-align:middle;padding:2px 5px;min-width:0;margin:2px;font-size:14px}.pilot-rule .pilot-token span{font-size:19px}.pilot-rule .pilot-token small{font-size:11px}.pilot-punct{font-size:24px}.pilot-phrase{padding:12px 0;border-bottom:1px solid var(--line);width:100%}
 .pilot-phrase .row{justify-content:center;margin:8px 0}.pilot-translation{text-align:center;color:var(--ink)}
 .pilot-options{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}.pilot-option{display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:8px;max-width:100%}
 .pilot-dialog{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px}.pilot-dialog.mine{border-color:var(--jade)}.pilot-dialog .pilot-phrase{border:0}
@@ -1273,19 +1273,20 @@ function wordScene(w,min){const x=C.wimg&&C.wimg[w];if(!x||+x[2]<(min||3))return
 let POP=null;
 function wordParts(w){return [...w].filter(c=>/[\u4e00-\u9fff]/.test(c));}
 function openPop(w,anchor,contextPy){
-  const info=(anchor?.classList.contains("pilot-token")&&C.pilotLexicon?.[w])||wInfo(w),cs=wordParts(w);if(!cs.length)return;
+  const onPilot=anchor?.classList.contains("pilot-token"),pilot=onPilot?activePilot():null,parts=pilot?.parts?.[w]||C.pilotParts?.[w];
+  const info=(onPilot&&(pilotInfo(w)))||wInfo(w),cs=wordParts(w);if(!cs.length)return;
   const py=contextPy|| (info?info[0]:cs.map(c=>C.cpy[c]||"").join(" ")),mean=info&&info[1]?info[1]:"Significado contextual ainda não cadastrado.";
-  const note=(anchor?.classList.contains("pilot-token")&&C.pilotLexicon?.[w]?.[2])||GL[w]?.[2]||"";
+  const note=(onPilot&&info?.[2])||GL[w]?.[2]||"";
   let el=$("wpop");if(!el){el=document.createElement("div");el.id="wpop";el.className="wpop";el.setAttribute("role","dialog");document.body.appendChild(el);}
   el.innerHTML=`<div class="wpt"><div><div class="whz">${esc(w)}</div><div class="wpy">${esc(py)}</div></div>
       <div class="wbtns"><button class="wib" id="wpSay" aria-label="Ouvir">🔊</button><button class="wib" id="wpWrite" aria-label="Ver como se escreve">✍️</button><button class="wib" id="wpX" aria-label="Fechar">✕</button></div></div>
     <div class="wmean">${esc(mean)}</div>
-    ${C.pilotParts?.[w]?`<div class="wparts">${C.pilotParts[w].map(([c,p,m])=>`<div class="wpart"><b>${esc(c)}</b><small>${esc(p)}</small><em>${esc(m)}</em></div>`).join("")}</div>`:""}
+    ${parts?`<div class="wparts">${parts.map(([c,p,m])=>`<div class="wpart"><b>${esc(c)}</b><small>${esc(p)}</small><em>${esc(m)}</em></div>`).join("")}</div>`:""}
     <div id="wpDraw" class="wpdraw" hidden></div>
     <button class="wexp" id="wpExp" aria-expanded="false">Explicação <span>›</span></button>
     <div id="wpMore" class="wmore" hidden>
       ${note?`<p>${esc(note)}</p>`:""}
-      ${cs.length>1&&!C.pilotParts?.[w]?`<div class="wparts">${cs.map((c,i)=>`${i?'<span class="fplus">+</span>':''}<button class="wpart" data-w="${c}"><b>${c}</b><small>${esc(C.cpy[c]||"")}</small><em>${esc(charMean(c))}</em></button>`).join("")}<span class="fplus">=</span><span class="wpeq">${esc(info&&info[1]?shortM(w):"")}</span></div>`:""}
+      ${cs.length>1&&!parts?`<div class="wparts">${cs.map((c,i)=>`${i?'<span class="fplus">+</span>':''}<button class="wpart" data-w="${c}"><b>${c}</b><small>${esc(C.cpy[c]||"")}</small><em>${esc(charMean(c))}</em></button>`).join("")}<span class="fplus">=</span><span class="wpeq">${esc(info&&info[1]?shortM(w):"")}</span></div>`:""}
       ${cs.map(c=>C.story[c]?`<p class="wstory"><b class="hzi">${c}</b> ${esc(C.story[c])}</p>`:"").join("")}
     </div>`;
   el.hidden=false;POP={w,anchor};placePop();

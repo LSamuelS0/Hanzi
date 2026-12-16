@@ -6,7 +6,32 @@ function pilotToken(w,py){
   return '<button type="button" class="pilot-token" data-w="'+esc(w)+'" data-py="'+esc(py)+'"><span>'+esc(w)+'</span><small>'+esc(py)+'</small></button>';
 }
 function pilotLine(p){return '<div class="pilot-line">'+p.tokens.map(([w,py])=>pilotToken(w,py)).join("")+'</div>';}
-function pilotWord(w){return pilotToken(w,C.pilotLexicon[w][0]);}
+function activePilot(){
+  if(typeof SS!=="undefined"&&SS?.l?.pilot)return SS.l.pilot;
+  if(typeof LS!=="undefined"&&LS&&typeof LESSONS!=="undefined")return LESSONS[LS.i]?.pilot||null;
+  return null;
+}
+function pilotInfo(w){
+  const d=activePilot(),direct=d?.words[w]||C.pilotLexicon[w];if(direct)return direct;
+  if(w.length===1&&d){for(const entries of Object.values(d.parts))for(const [c,py,m] of entries)if(c===w)return [py,m,"Significado do caractere individual."];}
+  return null;
+}
+function pilotRule(l,rule){
+  const vocab=[...new Set([...Object.keys(l.pilot.words),...Object.keys(C.pilotLexicon||{})])].sort((a,b)=>b.length-a.length);
+  return rule.split(/([\u4e00-\u9fff]+)/g).map(part=>{
+    if(!/^[\u4e00-\u9fff]+$/.test(part))return esc(part);
+    let out="",pos=0;
+    while(pos<part.length){const w=vocab.find(x=>part.startsWith(x,pos))||part[pos];out+=pilotToken(w,l.pilot.words[w]?.[0]||C.pilotLexicon?.[w]?.[0]||C.cpy?.[w]||"");pos+=w.length;}
+    return out;
+  }).join("");
+}
+function pilotWord(w){return pilotToken(w,pilotInfo(w)?.[0]||C.cpy?.[w]||"");}
+function pilotOption(l,op){
+  const words=Array.isArray(op)?op:[op];
+  const phrase=Object.values(l.pilot.phrases).find(p=>p.tokens.filter(([w,py])=>py).map(([w])=>w).join("")===words.join(""));
+  const tokens=phrase?.tokens.filter(([w,py])=>py);
+  return tokens&&tokens.length===words.length&&tokens.every(([w],i)=>w===words[i])?tokens.map(([w,py])=>pilotToken(w,py)).join(""):words.map(pilotWord).join("");
+}
 function pilotPhraseCard(p,key){
   return '<div class="pilot-phrase">'+pilotLine(p)+'<div class="row"><button class="play sm" data-pa="'+esc(key)+'">▶ Ouvir</button><button class="play sm" data-pt>Tradução</button></div><div class="pilot-translation" hidden>'+esc(p.pt)+'</div></div>';
 }
@@ -60,18 +85,18 @@ function renderPilot(s){
   const l=SS.l,root=$("sesBody"),d=l.pilot;
   if(s.pilot==="learn"){
     const b=d.blocks[s.block];
-    root.innerHTML='<div class="stepcard"><div class="kicker">Aprenda as palavras e experimente as frases</div><div class="pilot-line">'+b.words.map(pilotWord).join("")+'</div><div class="notebox">'+esc(b.rule)+'</div>'+b.examples.map(k=>pilotPhraseCard(pilotPhrase(l,k),k)).join("")+pilotStatus()+'</div>';
+    root.innerHTML='<div class="stepcard"><div class="kicker">Aprenda as palavras e experimente as frases</div><div class="pilot-line">'+b.words.map(pilotWord).join("")+'</div><div class="notebox pilot-rule">'+pilotRule(l,b.rule)+'</div>'+b.examples.map(k=>pilotPhraseCard(pilotPhrase(l,k),k)).join("")+pilotStatus()+'</div>';
     pilotBind(root,l);barState("","","Praticar",nextStep);return;
   }
   if(s.pilot==="identify"){
     const q=s.data;
     root.innerHTML='<div class="stepcard"><div class="kicker">Identifique a palavra</div>'+pilotWord(q.word)+'<div class="opts one">'+q.options.map(x=>'<button class="opt" data-pchoice>'+esc(x)+'</button>').join("")+'</div></div>';
-    pilotOptions(root,q.options,q.correct,C.pilotLexicon[q.word][1]);return;
+    pilotOptions(root,q.options,q.correct,pilotInfo(q.word)[1]);return;
   }
   if(s.pilot==="listen"){
     const q=s.data,sound=q.audioWord||pilotText(pilotPhrase(l,q.audioPhrase));
-    root.innerHTML='<div class="stepcard"><div class="kicker">Ouça e selecione o que foi falado</div><button class="play" data-play>▶ Ouvir</button>'+pilotStatus()+'<div class="pilot-options">'+q.options.map((op,i)=>'<div class="pilot-option"><div class="pilot-line">'+(Array.isArray(op)?op:[op]).map(w=>w==="不"?pilotToken(w,"bú"):pilotWord(w)).join("")+'</div><button class="opt" data-pchoice>Selecionar '+(i+1)+'</button></div>').join("")+'</div><button class="btn" data-skip hidden>Áudio indisponível — seguir sem avaliar</button></div>';
-    pilotOptions(root,q.options,q.correct,q.audioWord?C.pilotLexicon[q.audioWord][1]:pilotPhrase(l,q.audioPhrase).pt);pilotBlockAudio(root,sound);return;
+    root.innerHTML='<div class="stepcard"><div class="kicker">Ouça e selecione o que foi falado</div><button class="play" data-play>▶ Ouvir</button>'+pilotStatus()+'<div class="pilot-options">'+q.options.map((op,i)=>'<div class="pilot-option"><div class="pilot-line">'+pilotOption(l,op)+'</div><button class="opt" data-pchoice>Selecionar '+(i+1)+'</button></div>').join("")+'</div><button class="btn" data-skip hidden>Áudio indisponível — seguir sem avaliar</button></div>';
+    pilotOptions(root,q.options,q.correct,q.audioWord?pilotInfo(q.audioWord)[1]:pilotPhrase(l,q.audioPhrase).pt);pilotBlockAudio(root,sound);return;
   }
   if(s.pilot==="build"){
     const p=pilotPhrase(l,s.data),tokens=p.tokens.filter(([w])=>!PUNCT.test(w)),order=shuffle(tokens.map((_,i)=>i)),chosen=[];
@@ -80,7 +105,7 @@ function renderPilot(s){
     function sync(){ $("pbChosen").innerHTML=chosen.map((i,j)=>'<div>'+pilotToken(...tokens[i])+'<button class="play sm" data-prm="'+j+'">Remover</button></div>').join("");
       root.querySelectorAll("[data-prm]").forEach(b=>b.onclick=()=>{if(done)return;chosen.splice(+b.dataset.prm,1);sync();});
       root.querySelectorAll("[data-padd]").forEach(b=>b.disabled=done||chosen.includes(+b.dataset.padd));
-      barState("","","Conferir",chosen.length===tokens.length?()=>{done=true;root.querySelectorAll("[data-prm],[data-padd]").forEach(b=>b.disabled=true);const answer=chosen.map(i=>tokens[i][0]).join("");pilotGrade(answer===tokens.map(t=>t[0]).join(""),p.p+" — "+p.pt);}:null);
+      barState("","","Conferir",chosen.length===tokens.length?()=>{done=true;root.querySelectorAll("[data-prm],[data-padd]").forEach(b=>b.disabled=true);const answer=chosen.map(i=>tokens[i][0]).join("");pilotGrade(answer===tokens.map(t=>t[0]).join("")||(p.alternatives||[]).some(a=>a.join("")===answer),p.p+" — "+p.pt);}:null);
     }
     root.querySelectorAll("[data-padd]").forEach(b=>b.onclick=()=>{if(!done){chosen.push(+b.dataset.padd);sync();}});sync();return;
   }
@@ -90,7 +115,7 @@ function renderPilot(s){
     pilotOptions(root,[true,false],q.correct?0:1,"Áudio: "+a.p+" — "+a.pt+" | Texto: "+p.p+" — "+p.pt);pilotBlockAudio(root,pilotText(a));return;
   }
   if(s.pilot==="dialogue"){
-    const labels={listen:"Ouça a conversa inteira",A:"Você é Lucas — fale as falas de A",B:"Você é Li — fale as falas de B",both:"Agora fale todas as falas"};
+    const name=role=>d.dialogue.find(x=>x.role===role)?.name||role;const labels={listen:"Ouça a conversa inteira",A:"Você é "+name("A")+" — fale as falas de A",B:"Você é "+name("B")+" — fale as falas de B",both:"Agora fale todas as falas"};
     root.innerHTML='<div class="stepcard"><div class="kicker">'+labels[s.mode]+'</div><p class="muted">'+esc(d.context)+'</p>'+d.dialogue.map(line=>'<div class="pilot-dialog '+(s.mode===line.role||s.mode==="both"?"mine":"")+'"><b>'+esc(line.name)+' · '+line.role+'</b>'+pilotPhraseCard(pilotPhrase(l,line.phrase),line.phrase)+(s.mode===line.role||s.mode==="both"?'<div class="small">Sua vez: fale em voz alta.</div><button class="play sm" data-dialog-practice="'+esc(line.phrase)+'">🎙 Praticar esta fala</button>':'')+'</div>').join("")+(s.mode==="listen"?'<button class="play" data-dialog-all>▶ Ouvir diálogo completo</button>':"")+pilotStatus()+'<div id="pilotSpeechPanel"></div><div class="small">Pratique os dois papéis. A gravação e a verificação das palavras são opcionais e não impedem o avanço.</div></div>';
     pilotBind(root,l);
     root.querySelectorAll("[data-dialog-practice]").forEach(b=>b.onclick=()=>{
@@ -108,6 +133,6 @@ function renderPilot(s){
 }
 function pilotConsult(i){
   const l=LESSONS[i],v=$("lessonView");LP=i;LS={i};stopAll();$("trilhaHome").hidden=true;$("sessionView").hidden=true;v.hidden=false;window.scrollTo(0,0);
-  v.innerHTML='<button class="back" id="cBack">← Voltar à lição</button><div class="panel"><h2>'+esc(l.t)+'</h2><p>'+esc(l.goal)+'</p>'+l.pilot.blocks.map((b,i)=>'<h3>Gramática '+(i+1)+'</h3><div class="pilot-line">'+b.words.map(pilotWord).join("")+'</div><div class="notebox">'+esc(b.rule)+'</div>'+b.examples.map(k=>pilotPhraseCard(pilotPhrase(l,k),k)).join("")).join("")+'</div>';
+  v.innerHTML='<button class="back" id="cBack">← Voltar à lição</button><div class="panel"><h2>'+esc(l.t)+'</h2><p>'+esc(l.goal)+'</p>'+l.pilot.blocks.map((b,i)=>'<h3>Gramática '+(i+1)+'</h3><div class="pilot-line">'+b.words.map(pilotWord).join("")+'</div><div class="notebox pilot-rule">'+pilotRule(l,b.rule)+'</div>'+b.examples.map(k=>pilotPhraseCard(pilotPhrase(l,k),k)).join("")).join("")+'</div>';
   $("cBack").onclick=()=>openLessonPage(i);pilotBind(v,l);
 }

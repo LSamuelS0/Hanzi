@@ -1,0 +1,67 @@
+{
+  "id": 55,
+  "title": "Apresentar-se e conhecer um colega",
+  "goal": "Dizer o próprio nome, perguntar o nome de um colega e identificar sua função na equipe.",
+  "context": "Na fábrica de lavadoras, Lucas conhece Li Ming, um engenheiro da equipe. Os dois se apresentam e conversam pela primeira vez.",
+  "words": {
+    "我": ["wǒ", "eu / me", "Pronome de quem fala."],
+    "你": ["nǐ", "você", "Pronome para conversar com um colega."],
+    "叫": ["jiào", "chamar-se / chamar", "Pessoa + 叫 + nome é uma forma cotidiana de dizer como alguém se chama."],
+    "卢卡斯": ["Lúkǎsī", "Lucas", "Transcrição fonética de um nome estrangeiro. Os caracteres não formam uma tradução literal do nome."],
+    "李明": ["Lǐ Míng", "Li Ming", "Nome chinês ilustrativo: 李 é o sobrenome; 明 é o nome."],
+    "什么": ["shénme", "o quê / qual", "Em uma pergunta, ocupa o lugar da informação que queremos saber."],
+    "名字": ["míngzi", "nome", "Em 什么名字, significa qual nome. A segunda sílaba costuma ter tom neutro."],
+    "是": ["shì", "ser", "Liga uma pessoa a uma identidade, profissão ou categoria."],
+    "工程师": ["gōngchéngshī", "engenheiro(a)", "Profissão usada no exemplo fictício, sem pressupor a função de uma pessoa real."],
+    "吗": ["ma", "partícula de pergunta", "Transforma uma afirmação em pergunta de sim ou não quando é colocada no final."]
+  },
+  "newWords": ["叫", "什么", "名字", "是", "工程师"],
+  "reviewWords": ["我", "你", "吗"],
+  "contextWords": ["卢卡斯", "李明"],
+  "parts": {
+    "卢卡斯": [["卢", "lú", "caractere empregado aqui pela sonoridade; também é sobrenome"], ["卡", "kǎ", "caractere empregado aqui pela sonoridade; isoladamente pode significar cartão"], ["斯", "sī", "caractere empregado aqui pela sonoridade"]],
+    "李明": [["李", "lǐ", "sobrenome Li; também pode significar ameixeira"], ["明", "míng", "claro / luminoso; usado aqui como nome próprio"]],
+    "什么": [["什", "shén", "integra a expressão interrogativa 什么; aqui lê-se shén"], ["么", "me", "elemento de tom neutro que integra a expressão interrogativa"]],
+    "名字": [["名", "míng", "nome / denominação"], ["字", "zì", "caractere escrito (zi, tom neutro em 名字)"]],
+    "工程师": [["工", "gōng", "trabalho / atividade industrial"], ["程", "chéng", "processo / percurso; 工程 significa engenharia / projeto"], ["师", "shī", "profissional especializado / mestre"]]
+  },
+  "characters": ["名", "字", "工"],
+  "phrases": {
+    "lucasName": {"tokens": [["我", "wǒ"], ["叫", "jiào"], ["卢卡斯", "Lúkǎsī"], ["。", ""]], "p": "Wǒ jiào Lúkǎsī.", "pt": "Meu nome é Lucas."},
+    "liName": {"tokens": [["我", "wǒ"], ["叫", "jiào"], ["李明", "Lǐ Míng"], ["。", ""]], "p": "Wǒ jiào Lǐ Míng.", "pt": "Meu nome é Li Ming."},
+    "confirmName": {"tokens": [["你", "nǐ"], ["叫", "jiào"], ["李明", "Lǐ Míng"], ["。", ""]], "p": "Nǐ jiào Lǐ Míng.", "pt": "Seu nome é Li Ming."},
+    "askName": {"tokens": [["你", "nǐ"], ["叫", "jiào"], ["什么", "shénme"], ["名字", "míngzi"], ["？", ""]], "p": "Nǐ jiào shénme míngzi?", "pt": "Como você se chama?"},
+    "askRole": {"tokens": [["你", "nǐ"], ["是", "shì"], ["工程师", "gōngchéngshī"], ["吗", "ma"], ["？", ""]], "p": "Nǐ shì gōngchéngshī ma?", "pt": "Você é engenheiro(a)?"},
+    "liRole": {"tokens": [["我", "wǒ"], ["是", "shì"], ["工程师", "gōngchéngshī"], ["。", ""]], "p": "Wǒ shì gōngchéngshī.", "pt": "Sou engenheiro(a)."},
+    "otherRole": {"tokens": [["你", "nǐ"], ["是", "shì"], ["工程师", "gōngchéngshī"], ["。", ""]], "p": "Nǐ shì gōngchéngshī.", "pt": "Você é engenheiro(a)."},
+    "yesRole": {"tokens": [["是", "shì"], ["，", ""], ["我", "wǒ"], ["是", "shì"], ["工程师", "gōngchéngshī"], ["。", ""]], "p": "Shì, wǒ shì gōngchéngshī.", "pt": "Sim, sou engenheiro."}
+  },
+  "blocks": [
+    {
+      "words": ["我", "你", "叫", "卢卡斯", "李明"],
+      "rule": "Para se apresentar, diga 我 + 叫 + seu nome. Use 你 para falar sobre o colega. Os nomes Lucas e Li Ming são exemplos de contexto; não são palavras da meta lexical.",
+      "examples": ["lucasName", "liName", "confirmName"],
+      "identify": {"word": "叫", "options": ["chamar-se", "você", "eu"], "correct": 0},
+      "listen": {"audioPhrase": "liName", "options": [["我", "叫", "卢卡斯"], ["我", "叫", "李明"], ["你", "叫", "李明"]], "correct": 1},
+      "build": "lucasName",
+      "compare": [{"audio": "lucasName", "text": "lucasName", "correct": true}, {"audio": "confirmName", "text": "liName", "correct": false}]
+    },
+    {
+      "words": ["什么", "名字", "是", "工程师", "吗"],
+      "rule": "Em 你叫什么名字, 什么 pergunta qual é o nome: não se acrescenta 吗 a essa pergunta aberta. Para confirmar uma profissão, use pessoa + 是 + profissão + 吗.",
+      "examples": ["askName", "askRole", "liRole", "yesRole"],
+      "identify": {"word": "工程师", "options": ["nome", "engenheiro(a)", "qual"], "correct": 1},
+      "listen": {"audioPhrase": "askRole", "options": [["你", "叫", "什么", "名字"], ["你", "是", "工程师", "吗"], ["我", "是", "工程师"]], "correct": 1},
+      "build": "askName",
+      "compare": [{"audio": "askRole", "text": "askRole", "correct": true}, {"audio": "liRole", "text": "otherRole", "correct": false}]
+    }
+  ],
+  "dialogue": [
+    {"role": "A", "name": "Lucas", "phrase": "askName"},
+    {"role": "B", "name": "Li", "phrase": "liName"},
+    {"role": "B", "name": "Li", "phrase": "askName"},
+    {"role": "A", "name": "Lucas", "phrase": "lucasName"},
+    {"role": "A", "name": "Lucas", "phrase": "askRole"},
+    {"role": "B", "name": "Li", "phrase": "yesRole"}
+  ]
+}
