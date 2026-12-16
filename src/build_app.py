@@ -3,8 +3,10 @@
 # Gera hanzi.html (versão sem login, para o Claude) e o index.html publicado.
 # A pasta de saída é ../ (raiz do repositório) ou pwa/ se existir ao lado.
 import json, re, shutil, os
+from integrate_module1 import integrate_module1
 OUT = 'pwa' if os.path.isdir('pwa') else '..'
-t = open('app.tpl.html').read(); c = json.load(open('ctest.json'))
+t = open('app.tpl.html').read(); c = integrate_module1(json.load(open('ctest.json')))
+t = t.replace('/*MODULE1_PILOT*/', open('module1_pilot.js', encoding='utf-8').read())
 hw = open('hanzi-writer.js').read().replace('</script', '<\\/script')
 h = t.replace('/*CONTENT*/null', json.dumps(c, ensure_ascii=False, separators=(',', ':'))).replace('/*HANZIWRITER*/', hw)
 open('hanzi.html', 'w').write(h)

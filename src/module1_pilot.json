@@ -1,0 +1,39 @@
+{
+  "id": 54,
+  "title": "Pedir ajuda e agradecer",
+  "goal": "Pedir ajuda a um colega de trabalho com educação, compreender a resposta e agradecer.",
+  "context": "No setor de lavadoras, Lucas precisa de ajuda. Ele conversa com Li, um colega chinês.",
+  "words": {
+    "我": ["wǒ","eu / me","Quem fala."], "你":["nǐ","você","Tratamento habitual entre colegas."],
+    "请":["qǐng","por favor","Antes de um pedido, torna-o mais educado."],
+    "帮":["bāng","ajudar","Pode preceder a pessoa que recebe ajuda."],
+    "谢谢":["xièxie","obrigado(a)","A segunda sílaba tem tom neutro."],
+    "您":["nín","o senhor / a senhora","Tratamento respeitoso."],
+    "可以":["kěyǐ","poder / ser possível","Expressa possibilidade ou permissão."],
+    "吗":["ma","partícula de pergunta","No final de uma afirmação, forma pergunta de sim ou não."],
+    "不":["bù","não","Antes de quarto tom, costuma ser pronunciado bú."],
+    "客气":["kèqi","fazer cerimônia / ser cerimonioso","Em 不客气, a expressão equivale a de nada."]
+  },
+  "parts": {
+    "谢谢":[["谢","xiè","agradecer"],["谢","xiè","agradecer (xie, tom neutro na palavra)"]],
+    "可以":[["可","kě","poder / permitir"],["以","yǐ","usar / por meio de; integra a palavra"]],
+    "客气":[["客","kè","hóspede / convidado"],["气","qì","sopro / ânimo (qi, tom neutro na palavra)"]]
+  },
+  "characters": ["我","你"],
+  "phrases": {
+    "request":{"tokens":[["请","qǐng"],["帮","bāng"],["我","wǒ"],["。",""]],"p":"Qǐng bāng wǒ.","pt":"Por favor, me ajude."},
+    "help":{"tokens":[["我","wǒ"],["帮","bāng"],["你","nǐ"],["。",""]],"p":"Wǒ bāng nǐ.","pt":"Eu te ajudo."},
+    "reverse":{"tokens":[["你","nǐ"],["帮","bāng"],["我","wǒ"],["。",""]],"p":"Nǐ bāng wǒ.","pt":"Você me ajuda."},
+    "thanks":{"tokens":[["谢谢","xièxie"],["！",""]],"p":"Xièxie!","pt":"Obrigado(a)!"},
+    "ask":{"tokens":[["您","nín"],["可以","kěyǐ"],["帮","bāng"],["我","wǒ"],["吗","ma"],["？",""]],"p":"Nín kěyǐ bāng wǒ ma?","pt":"O senhor / a senhora pode me ajudar?"},
+    "offer":{"tokens":[["我","wǒ"],["可以","kěyǐ"],["帮","bāng"],["您","nín"],["吗","ma"],["？",""]],"p":"Wǒ kěyǐ bāng nín ma?","pt":"Posso ajudá-lo(a)?"},
+    "yes":{"tokens":[["可以","kěyǐ"],["，",""],["我","wǒ"],["帮","bāng"],["你","nǐ"],["。",""]],"p":"Kěyǐ, wǒ bāng nǐ.","pt":"Claro, eu te ajudo."},
+    "welcome":{"tokens":[["不","bú"],["客气","kèqi"],["。",""]],"p":"Bú kèqi.","pt":"De nada."},
+    "can":{"tokens":[["可以","kěyǐ"],["。",""]],"p":"Kěyǐ.","pt":"Pode / claro."}
+  },
+  "blocks":[
+    {"words":["我","你","请","帮","谢谢"],"rule":"Pessoa + ação + pessoa. 请 no início torna o pedido educado. 我 e 你 mudam quem ajuda e quem recebe ajuda.","examples":["request","help","thanks"],"identify":{"word":"帮","options":["ajudar","agradecer","você"],"correct":0},"listen":{"audioWord":"谢谢","options":["请","谢谢","帮"],"correct":1},"build":"request","compare":[{"audio":"request","text":"request","correct":true},{"audio":"help","text":"reverse","correct":false}]},
+    {"words":["您","可以","吗","不","客气"],"rule":"Pode-se acrescentar 吗 ao final de uma afirmação para fazer uma pergunta de sim ou não. 可以 indica possibilidade ou permissão. 不客气 é uma resposta convencional de agradecimento.","examples":["ask","can","welcome","offer"],"identify":{"word":"吗","options":["negação","partícula de pergunta","ajudar"],"correct":1},"listen":{"audioPhrase":"welcome","options":[["谢谢"],["不","客气"],["可以"]],"correct":1},"build":"ask","compare":[{"audio":"ask","text":"ask","correct":true},{"audio":"offer","text":"ask","correct":false}]}
+  ],
+  "dialogue":[{"role":"A","name":"Lucas","phrase":"ask"},{"role":"B","name":"Li","phrase":"yes"},{"role":"A","name":"Lucas","phrase":"thanks"},{"role":"B","name":"Li","phrase":"welcome"}]
+}

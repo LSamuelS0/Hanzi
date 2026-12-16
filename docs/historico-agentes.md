@@ -19,3 +19,8 @@
 ## 16/12/2026 — eixo de lavadoras de roupas
 - Usuário informou contexto de trabalho na Midea, Pouso Alegre (MG), com lavadoras de 12 a 19 kg.
 - Integrado eixo de produto, componentes, fabricação, funcionamento/ciclo, qualidade, testes e encaminhamento aos módulos existentes; meta de 1.800 e cotas mantidas. Metodologia v1.3; plano curricular v1.1. Terminologia e processos específicos dependem de validação. Apenas documentação alterada, não conteúdo funcional do app.
+
+## 16/12/2026 — primeiro incremento Módulo 1 (branch de desenvolvimento)
+- Roteiro de 20 objetivos, piloto ID 54 — Pedir ajuda e agradecer, duas Gramáticas, escrita e diálogo de dois papéis.
+- Corrigida colisão de funções grade e comparação por identidade de objetos na navegação entre etapas; integração preserva IDs legados.
+- Build, verificações sintáticas e testes de dados/estrutura aprovados. Testes visuais, áudio real, escrita interativa e progresso em dispositivo permanecem pendentes; sem publicação em main.

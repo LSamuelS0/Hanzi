@@ -433,6 +433,14 @@ header h1{font-size:18px;white-space:nowrap;min-width:0}
 .typing span{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:cvdot 1s infinite}
 .typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
 @keyframes cvdot{0%,100%{opacity:.25}50%{opacity:1}}
+.tok:not(.p)>small{order:2}
+.pilot-line{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;width:100%}
+.pilot-token{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 10px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer;min-width:44px;text-align:center}
+.pilot-token span{font-size:28px;line-height:1.2}.pilot-token small{font-size:13px;color:var(--jade)}
+.pilot-punct{font-size:24px}.pilot-phrase{padding:12px 0;border-bottom:1px solid var(--line);width:100%}
+.pilot-phrase .row{justify-content:center;margin:8px 0}.pilot-translation{text-align:center;color:var(--ink)}
+.pilot-options{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}.pilot-option{display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:8px;max-width:100%}
+.pilot-dialog{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px}.pilot-dialog.mine{border-color:var(--jade)}.pilot-dialog .pilot-phrase{border:0}
 </style>
 
 <div class="app">
@@ -723,7 +731,7 @@ document.addEventListener("visibilitychange",()=>{lastTick=Date.now();});
 
 /* ---------- repetição espaçada ---------- */
 const INTERVALS=[0,1,2,4,7,15,30,60]; // dias por nível
-function grade(it,ok){
+function gradeReview(it,ok){
   const r=S.srs[it.id]||{lv:0,due:0,n:0,miss:0};
   if(ok){r.lv=Math.min(r.lv+1,INTERVALS.length-1);r.due=Date.now()+INTERVALS[r.lv]*DAY-3600000;}
   else{r.lv=1;r.miss++;r.due=Date.now();}
@@ -786,7 +794,7 @@ function askQ(it){
       [...oc.children].forEach((x,i)=>{if(opts[i].id===it.id)x.classList.add("right");});
       if(!ok)b.classList.add("wrong");
       if(mode==="pt2zh")[...oc.children].forEach((x,i)=>x.insertAdjacentHTML("beforeend",`<span class="optm">${esc(opts[i].p||"")} · ${esc(opts[i].m||"")}</span>`));
-      grade(it,ok);if(ok)session.ok++;else session.q.push({it,again:true});
+      gradeReview(it,ok);if(ok)session.ok++;else session.q.push({it,again:true});
       $("rvFb").innerHTML=`<span style="color:var(--${ok?"good":"bad"})">${ok?"Certo!":"Quase."}</span> ${it.k==="s"&&segOf(it.h).every(w=>!/[\u4e00-\u9fff]/.test(w)||wInfo(w))?richLine(segOf(it.h)):`<button class="hzi wbtn" data-w="${esc(it.h)}">${esc(it.h)}</button>`} · <span style="color:var(--jade)">${esc(it.p)}</span><br>${esc(it.m)}`;
       $("rvNext").hidden=false;showNext("rvNext");if(mode==="pt2zh")playItem(it);
       if(session.q[session.i].isNew){const k=dayKey();S.newIntro[k]=(S.newIntro[k]||0)+1;save();}
@@ -1317,19 +1325,20 @@ function wordScene(w,min){const x=C.wimg&&C.wimg[w];if(!x||+x[2]<(min||3))return
 /* ---------- balão de palavra: toque em qualquer hanzi ---------- */
 let POP=null;
 function wordParts(w){return [...w].filter(c=>/[\u4e00-\u9fff]/.test(c));}
-function openPop(w,anchor){
-  const info=wInfo(w),cs=wordParts(w);if(!cs.length)return;
-  const py=info?info[0]:cs.map(c=>C.cpy[c]||"").join(" "),mean=info&&info[1]?info[1]:cs.map(charMean).join(" + ");
-  const note=GL[w]&&GL[w][2]?GL[w][2]:"";
+function openPop(w,anchor,contextPy){
+  const info=(anchor?.classList.contains("pilot-token")&&C.pilotLexicon?.[w])||wInfo(w),cs=wordParts(w);if(!cs.length)return;
+  const py=contextPy|| (info?info[0]:cs.map(c=>C.cpy[c]||"").join(" ")),mean=info&&info[1]?info[1]:"Significado contextual ainda não cadastrado.";
+  const note=(anchor?.classList.contains("pilot-token")&&C.pilotLexicon?.[w]?.[2])||GL[w]?.[2]||"";
   let el=$("wpop");if(!el){el=document.createElement("div");el.id="wpop";el.className="wpop";el.setAttribute("role","dialog");document.body.appendChild(el);}
-  el.innerHTML=`<div class="wpt"><div><div class="wpy">${esc(py)}</div><div class="whz">${esc(w)}</div></div>
+  el.innerHTML=`<div class="wpt"><div><div class="whz">${esc(w)}</div><div class="wpy">${esc(py)}</div></div>
       <div class="wbtns"><button class="wib" id="wpSay" aria-label="Ouvir">🔊</button><button class="wib" id="wpWrite" aria-label="Ver como se escreve">✍️</button><button class="wib" id="wpX" aria-label="Fechar">✕</button></div></div>
     <div class="wmean">${esc(mean)}</div>
+    ${C.pilotParts?.[w]?`<div class="wparts">${C.pilotParts[w].map(([c,p,m])=>`<div class="wpart"><b>${esc(c)}</b><small>${esc(p)}</small><em>${esc(m)}</em></div>`).join("")}</div>`:""}
     <div id="wpDraw" class="wpdraw" hidden></div>
     <button class="wexp" id="wpExp" aria-expanded="false">Explicação <span>›</span></button>
     <div id="wpMore" class="wmore" hidden>
       ${note?`<p>${esc(note)}</p>`:""}
-      ${cs.length>1?`<div class="wparts">${cs.map((c,i)=>`${i?'<span class="fplus">+</span>':''}<button class="wpart" data-w="${c}"><b>${c}</b><small>${esc(C.cpy[c]||"")}</small><em>${esc(charMean(c))}</em></button>`).join("")}<span class="fplus">=</span><span class="wpeq">${esc(info&&info[1]?shortM(w):"")}</span></div>`:""}
+      ${cs.length>1&&!C.pilotParts?.[w]?`<div class="wparts">${cs.map((c,i)=>`${i?'<span class="fplus">+</span>':''}<button class="wpart" data-w="${c}"><b>${c}</b><small>${esc(C.cpy[c]||"")}</small><em>${esc(charMean(c))}</em></button>`).join("")}<span class="fplus">=</span><span class="wpeq">${esc(info&&info[1]?shortM(w):"")}</span></div>`:""}
       ${cs.map(c=>C.story[c]?`<p class="wstory"><b class="hzi">${c}</b> ${esc(C.story[c])}</p>`:"").join("")}
     </div>`;
   el.hidden=false;POP={w,anchor};placePop();
@@ -1354,7 +1363,7 @@ document.addEventListener("click",e=>{
   const t=e.target.closest("[data-w]");
   if(t&&!t.closest(".nopop")){e.stopPropagation();e.preventDefault();
     if(t.closest("#wpop")){openPop(t.dataset.w,POP?POP.anchor:t);return;}
-    if(POP&&POP.anchor===t){closePop();return;}openPop(t.dataset.w,t);return;}
+    if(POP&&POP.anchor===t){closePop();return;}openPop(t.dataset.w,t,t.dataset.py);return;}
   if(POP&&!e.target.closest("#wpop"))closePop();},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop();if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".tapw[data-w]")){e.preventDefault();openPop(e.target.dataset.w,e.target);}});
 addEventListener("scroll",()=>{if(POP)closePop();},{passive:true});
@@ -1500,7 +1509,7 @@ function exResult(q,ok,info){
 function finishEx(){
   const e=EX,l=e.l,score=Math.round(e.ok/e.total*100),passed=score>=70;
   const st=S.lessons[l.id]||{best:0,tries:0,done:false};
-  st.tries++;st.best=Math.max(st.best,score);st.last=Date.now();const firstPass=passed&&!st.done;if(passed)st.done=true;S.lessons[l.id]=st;
+  st.tries++;st.best=Math.max(st.best,score??0);st.last=Date.now();const firstPass=passed&&!st.done;if(passed)st.done=true;S.lessons[l.id]=st;
   if(firstPass){lessonItems(l).forEach(it=>{if(!S.srs[it.id])S.srs[it.id]={lv:1,due:Date.now()+DAY-3600000,n:1,miss:0,last:Date.now()};});}
   save();renderStats();renderRecent();
   const nextI=LS.i+1<LESSONS.length?LS.i+1:null;
@@ -1542,7 +1551,9 @@ const lessonDone=l=>!!(S.lessons[l.id]&&S.lessons[l.id].done);
 const nonp=ph=>ph[0].filter(t=>!PUNCT.test(t));
 if(!S.units)S.units={};if(S.xp==null)S.xp=0;if(!S.goal)S.goal=15;
 
+/*MODULE1_PILOT*/
 function unitsOf(l){
+  if(l.pilot)return pilotUnits(l);
   const w=l.new,out=[];
   const g=w.filter(x=>GRAMMAR.includes(x)||/^\((partícula|classificador)/.test(GL[x][1]));
   const v=w.filter(x=>!g.includes(x));
@@ -1559,6 +1570,7 @@ function lessonChars(l){const seen=new Set(LESSONS.slice(0,LESSONS.indexOf(l)).f
   const fresh=all.filter(c=>!seen.has(c));return (fresh.length?fresh:all).slice(0,8);}
 const STROKES_OK=c=>/[\u4e00-\u9fff]/.test(c);
 function unitSub(l,u){
+  if(l.pilot)return u.kind==="pg"?u.words.length+" palavras · 2–5 min":u.kind==="w"?u.chars.length+" caracteres · 2–5 min":"Ouça e pratique os dois papéis · 2–5 min";
   if(u.kind==="w")return `${u.chars.length} caracteres: ${u.chars.map(c=>`${c} (${C.cpy[c]||""})`).join(" · ")}`;
   if(u.words)return u.words.map(w=>`${w} (${GL[w][0]})`).join(" · ");
   if(u.kind==="f")return `${l.ph.length} frases para ouvir, entender e montar`;
@@ -1637,7 +1649,7 @@ function openLessonPage(i){
   LP=i;LS=null;stopAll();const l=LESSONS[i],us=unitsOf(l);
   $("trilhaHome").hidden=true;$("sessionView").hidden=true;const v=$("lessonView");v.hidden=false;window.scrollTo(0,0);
   const dn=us.filter(u=>uState(l,u)&&uState(l,u).done).length;
-  const mins=Math.round(l.new.length*0.6+l.ph.length*1.3+3);
+  const mins=l.pilot?"8–20":Math.round(l.new.length*0.6+l.ph.length*1.3+3);
   const nextU=us.findIndex((u,k)=>uOpen(l,us,k)&&!(uState(l,u)&&uState(l,u).done));
   v.innerHTML=`<button class="back" id="lpBack">← Mapa</button>
     <div class="lhero" style="--nc:var(--c${lvIdx(l)%7+1})">
@@ -1662,7 +1674,7 @@ function openLessonPage(i){
 }
 
 /* ---------- material de consulta (página de leitura) ---------- */
-function openConsulta(i){CUR_NEW=new Set(LESSONS[i].new);
+function openConsulta(i){if(LESSONS[i].pilot)return pilotConsult(i);CUR_NEW=new Set(LESSONS[i].new);
   LP=i;LS={i};LS_I=i;stopAll();const l=LESSONS[i],gps=C.gp[l.id]||[];
   $("trilhaHome").hidden=true;$("sessionView").hidden=true;const v=$("lessonView");v.hidden=false;window.scrollTo(0,0);
   v.innerHTML=`<button class="back" id="cBack">← Voltar à lição</button>
@@ -1689,10 +1701,11 @@ function openConsulta(i){CUR_NEW=new Set(LESSONS[i].new);
 }
 /* ---------- montagem dos passos ---------- */
 function poolFor(l){return [...new Set(upTo(l).flatMap(x=>x.new))];}
-function knownUntil(l,u){const us=unitsOf(l),k=us.indexOf(u);const s=new Set(upTo(l).slice(0,-1).flatMap(x=>x.new));us.slice(0,k+1).forEach(x=>(x.words||[]).forEach(w=>s.add(w)));return s;}
+function knownUntil(l,u){const us=unitsOf(l),k=us.findIndex(x=>x.k===u.k);const s=new Set(upTo(l).slice(0,-1).flatMap(x=>x.new));us.slice(0,k+1).forEach(x=>(x.words||[]).forEach(w=>s.add(w)));return s;}
 function canSpeakWord(h){const t=pinyinTones(GL[h][0]);return t&&t.length===hanChars(h).length;}
 function fillQ(ph,pref){const c=ph[0].map((t,i)=>[t,i]).filter(([t])=>!PUNCT.test(t));const g=c.filter(([t])=>pref?t===pref:GRAMMAR.includes(t));const [,idx]=pick(g.length?g:c);return {q:"fill",ph,idx};}
 function buildSteps(l,u){
+  if(l.pilot)return pilotSteps(l,u);
   const st=[];
   if(u.kind==="v"||u.kind==="g"){
     const ws=u.words;
@@ -1757,9 +1770,9 @@ function distract(l,h,n){const pool=poolFor(l).filter(x=>x!==h&&GL[x][1]!==GL[h]
   if(out.length<n)out=out.concat(shuffle(Object.keys(GL).filter(x=>x!==h&&!out.includes(x))).slice(0,n-out.length));return out;}
 function ansInfo(s){if(s.h)return `<button class="hzi wbtn" data-w="${esc(s.h)}">${esc(s.h)}</button> <span class="pyi">${esc(GL[s.h][0])}</span> · ${esc(GL[s.h][1])}`;
   return `${richLine(s.ph[0])}<span class="pyi">${esc(s.ph[1])}</span><br><span class="ftext">${esc(formulaText(s.ph[0],s.ph[2]))}</span><div class="small">Toque numa palavra para ver o significado.</div>`;}
-function grade(s,ok){
+function gradeUnit(s,ok){
   if(!s.retry){if(ok){SS.ok++;SS.xp+=10;}else SS.steps.push({...s,retry:true});}
-  else if(!ok)SS.steps.push({...s,retry:true});
+  
   S.log.unshift({id:"l"+SS.l.id,h:s.h||s.ph[0].join(""),m:`${SS.u.t} · ${SS.l.t}`,ok,t:Date.now()});S.log=S.log.slice(0,200);save();
   const play=s.ph?`<button class="play sm" id="fbPlay">▶ Ouvir</button>`:`<button class="play sm" id="fbPlay">▶</button>`;
   barState(ok?"good":"bad",`<div class="fbt">${ok?"Muito bem!":"Resposta certa:"}</div><div class="fbi">${ansInfo(s)}</div>${play}`,"Continuar",nextStep);
@@ -1771,6 +1784,7 @@ function renderStep(){
   const total=SS.steps.length;$("sesProg").style.width=(SS.i/total*100)+"%";$("sesN").textContent=`${Math.min(SS.i+1,total)}/${total}`;
   if(!s){finishUnit();return;}
   barState("","", "Continuar",null);
+  if(s.pilot){renderPilot(s);return;}
   if(s.learn==="w"){const [p,m,n]=GL[s.h];const ex=SS.l.ph.find(ph=>ph[0].includes(s.h));
     body.innerHTML=`<div class="stepcard"><div class="kicker">${s.gram?"Gramática":"Palavra nova"}</div>${wordScene(s.h)}${hanBox(s.h,true)}
       <div class="bigpy">${esc(p)}</div><div class="bigm">${esc(m)}</div>
@@ -1794,7 +1808,7 @@ function renderStep(){
   if(s.learn==="gp"){body.innerHTML=`<div class="stepcard">${gpCard(s.g,true)}<div class="row" style="justify-content:center" id="gpL">${listenBtns()}</div></div>`;
     bindListen($("gpL"),s.g.tk.join(""));body.querySelectorAll(".tok[data-i]").forEach(x=>x.onclick=()=>sayWord(s.g.tk[+x.dataset.i]));
     saySentence(s.g.tk.join(""));barState("","","Continuar",nextStep);return;}
-  if(s.q==="write"){strokesReady.then(()=>{if(SS&&SS.steps[SS.i]===s)renderWriteStep(s);});return;}
+  if(s.q==="write"){strokesReady.then(()=>{if(SS&&SS.steps[SS.i]===s){if(SS.l.pilot&&!STROKES[s.ch]){$("sesBody").innerHTML="<div class=stepcard><p>Dados de escrita indisponíveis. Tente novamente quando a conexão estiver disponível.</p></div>";barState("","","Seguir sem avaliar escrita",nextStep);}else renderWriteStep(s);}});return;}
   if(s.q==="speak"){renderSpeakStep(s);return;}
   if(s.q==="build"){renderBuild(s);return;}
   let prompt="",opts=[],hz=false;
@@ -1821,7 +1835,7 @@ function renderStep(){
   const oc=$("qo");
   opts.forEach(o=>{const b=document.createElement("button");b.className="opt"+(hz?" hz":"");b.innerHTML=o.lab;
     b.onclick=()=>{if(oc.dataset.done)return;oc.dataset.done=1;[...oc.children].forEach((y,k)=>{if(opts[k].ok)y.classList.add("right");if(opts[k].m)y.insertAdjacentHTML("beforeend",`<span class="optm">${esc(opts[k].m)}</span>`);});if(!o.ok)b.classList.add("wrong");
-      if(s.q==="fill"){grade({...s,h:null},o.ok);$("sesFb").insertAdjacentHTML("beforeend",`<div class="fbg">${glossBox(s.ph[0][s.idx])}</div>`);}else grade(s,o.ok);};
+      if(s.q==="fill"){gradeUnit({...s,h:null},o.ok);$("sesFb").insertAdjacentHTML("beforeend",`<div class="fbg">${glossBox(s.ph[0][s.idx])}</div>`);}else gradeUnit(s,o.ok);};
     oc.append(b);});
 }
 function renderBuild(s){
@@ -1833,7 +1847,7 @@ function renderBuild(s){
     $("bA").querySelectorAll(".tok").forEach(x=>x.onclick=()=>{if(locked)return;chosen.splice(+x.dataset.k,1);sync();});
     $("bP").querySelectorAll(".tok").forEach(x=>x.disabled=chosen.includes(+x.dataset.i));
     barState("","","Conferir",chosen.length===tk.length?check:null);};
-  const check=()=>{locked=true;const ok=chosen.map(i=>tk[i]).join("")===tk.join("");$("bA").classList.add(ok?"okb":"badb");grade(s,ok);};
+  const check=()=>{locked=true;const ok=chosen.map(i=>tk[i]).join("")===tk.join("");$("bA").classList.add(ok?"okb":"badb");gradeUnit(s,ok);};
   $("bP").querySelectorAll(".tok").forEach(x=>x.onclick=()=>{if(locked)return;chosen.push(+x.dataset.i);sayWord(tk[+x.dataset.i]);sync();});
   sync();
 }
@@ -1896,11 +1910,11 @@ function writeFlow(box,ch,{onDone,msg}){
   return {anim,w,startQuiz};}
 function renderWriteStep(s){
   const ch=s.ch;
-  $("sesBody").innerHTML=`<div class="stepcard"><div class="kicker">Escreva o hanzi</div>${charCard(ch,s.w)}
+  $("sesBody").innerHTML=`<div class="stepcard"><div class="kicker">Escreva o hanzi</div>${SS.l.pilot?pilotWord(ch):charCard(ch,s.w)}
     <div class="wbox tzg" id="wB"></div>
     <div class="row" style="justify-content:center"><button class="play" id="wAnim">▶ Ver a ordem de novo</button><button class="play" id="wSay">🔊 Ouvir</button></div>
     <div class="small" id="wMsg" aria-live="polite"></div></div>`;
-  const f=writeFlow($("wB"),ch,{msg:m=>{const e=$("wMsg");if(e)e.textContent=m;},onDone:mis=>{if(!SS)return;
+  const f=writeFlow($("wB"),ch,{msg:m=>{const e=$("wMsg");if(e)e.textContent=m;},onDone:mis=>{if(!SS||SS.steps[SS.i]!==s)return;
     const sc=Math.max(0,100-mis*15);SS.spoke.push(sc);if(mis<=2)SS.xp+=10;
     S.wrote=S.wrote||{};S.wrote[ch]=(S.wrote[ch]||0)+1;save();
     keepAboveBar($("wMsg"));barState(mis<=2?"good":"",`<div class="fbt">${mis===0?"Perfeito!":mis<=2?"Muito bem!":"Concluído."}</div><div class="fbi">${esc(ch)} (${esc(C.cpy[ch]||"")}) · ${mis} ${mis===1?"erro":"erros"}</div>`,"Continuar",nextStep);}});
@@ -1995,17 +2009,17 @@ function finishUnit(){
   if(first)SS.xp+=20;
   S.xp+=SS.xp;
   let lessonFirst=false;
-  if(u.kind==="t"&&pass){const st=S.lessons[l.id]||{best:0,tries:0,done:false};lessonFirst=!st.done;st.tries++;st.best=Math.max(st.best,score);st.done=true;st.last=Date.now();S.lessons[l.id]=st;
+  if((u.kind==="t"||u.kind==="pd")&&pass){const st=S.lessons[l.id]||{best:0,tries:0,done:false};lessonFirst=!st.done;st.tries++;st.best=Math.max(st.best,score);st.done=true;st.last=Date.now();S.lessons[l.id]=st;
     if(lessonFirst)lessonItems(l).forEach(it=>{if(!S.srs[it.id])S.srs[it.id]={lv:1,due:Date.now()+DAY-3600000,n:1,miss:0,last:Date.now()};});}
   save();renderStats();renderRecent();
-  const us=unitsOf(l),k=us.indexOf(u),nu=us[k+1];const li=SS.li;const nextL=LESSONS[li+1];
+  const us=unitsOf(l),k=us.findIndex(x=>x.k===u.k),nu=us[k+1];const li=SS.li;const nextL=LESSONS[li+1];
   const mins=Math.max(1,Math.round((Date.now()-SS.start)/60000));
   $("sesProg").style.width="100%";$("sesN").textContent="";
   $("sesBody").innerHTML=`<div class="stepcard finish">
     <div class="bigring" style="--p:${score??100}"><span>${score==null?"✓":score+"%"}</span></div>
-    <h2>${!pass?"Quase lá!":u.kind==="t"?(lessonFirst?"Lição concluída!":"Teste concluído!"):"Etapa concluída!"}</h2>
-    <p class="muted">${!pass?"Você precisa de 70% no teste para liberar a próxima lição. Revise as etapas e tente de novo.":u.kind==="t"&&lessonFirst?"A próxima lição foi liberada e as palavras desta entraram na sua revisão diária.":u.kind==="s"?"Continue praticando a fala sempre que puder.":u.kind==="w"?"Volte para treinar a escrita em Praticar → Escrever hanzi sempre que quiser.":"Bom trabalho! Siga para a próxima etapa."}</p>
-    <div class="fstats"><span>${SS.scored?`<b>${SS.ok}/${SS.scored}</b>certas de primeira`:u.kind==="w"?`<b>${SS.spoke.length}</b>hanzi escritos`:`<b>${SS.spoke.length}</b>gravações`}</span><span><b>+${SS.xp}</b>XP</span><span><b>${mins}</b>min</span></div></div>`;
+    <h2>${!pass?"Quase lá!":(u.kind==="t"||u.kind==="pd")?(lessonFirst?"Lição concluída!":"Teste concluído!"):"Etapa concluída!"}</h2>
+    <p class="muted">${!pass?"Você precisa de 70% no teste para liberar a próxima lição. Revise as etapas e tente de novo.":(u.kind==="t"||u.kind==="pd")&&lessonFirst?"A próxima lição foi liberada e as palavras desta entraram na sua revisão diária.":u.kind==="s"?"Continue praticando a fala sempre que puder.":u.kind==="w"?"Volte para treinar a escrita em Praticar → Escrever hanzi sempre que quiser.":"Bom trabalho! Siga para a próxima etapa."}</p>
+    <div class="fstats"><span>${SS.scored?`<b>${SS.ok}/${SS.scored}</b>certas de primeira`:u.kind==="w"?`<b>${SS.spoke.length}</b>hanzi escritos`:u.kind==="pd"?`<b>2</b>papéis praticados`:`<b>${SS.spoke.length}</b>gravações`}</span><span><b>+${SS.xp}</b>XP</span><span><b>${mins}</b>min</span></div></div>`;
   const goNext=()=>{SS=null;document.body.classList.remove("insession");document.body.style.paddingBottom="";
     if(!pass){startUnit(li,u.k);return;}
     if(nu)startUnit(li,nu.k);else if(nextL){openLessonPage(li+1);}else renderMap();};
