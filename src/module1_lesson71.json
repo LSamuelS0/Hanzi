@@ -1,0 +1,540 @@
+{
+  "id": 71,
+  "title": "Formar números de 11 a 20 e dezenas",
+  "goal": "Entender e dizer 11 a 20 e dezenas exatas até 90, distinguindo ordem dos algarismos.",
+  "context": "Em uma pausa na Midea, Lucas e Li praticam a leitura alternada de cartões de números usados para treinar a compreensão de quantidades, sem executar operações.",
+  "words": {
+    "一": [
+      "yī",
+      "1",
+      "Dígito usado para compor números. "
+    ],
+    "二": [
+      "èr",
+      "2",
+      "Dígito usado para compor números. Em numerais compostos, use 二 para o dígito 2, como em 十二 e 二十."
+    ],
+    "三": [
+      "sān",
+      "3",
+      "Dígito usado para compor números. "
+    ],
+    "四": [
+      "sì",
+      "4",
+      "Dígito usado para compor números. "
+    ],
+    "十": [
+      "shí",
+      "10",
+      "Unidade numérica. Em números de 11 a 19, 十 vem antes da unidade; para dezenas exatas a unidade vem antes de 十."
+    ],
+    "五": [
+      "wǔ",
+      "5",
+      "Dígito usado para compor números. "
+    ],
+    "六": [
+      "liù",
+      "6",
+      "Dígito usado para compor números. "
+    ],
+    "七": [
+      "qī",
+      "7",
+      "Dígito usado para compor números. "
+    ],
+    "八": [
+      "bā",
+      "8",
+      "Dígito usado para compor números. "
+    ],
+    "九": [
+      "jiǔ",
+      "9",
+      "Dígito usado para compor números. "
+    ]
+  },
+  "newWords": [],
+  "reviewWords": [
+    "一",
+    "二",
+    "三",
+    "四",
+    "十",
+    "五",
+    "六",
+    "七",
+    "八",
+    "九"
+  ],
+  "parts": {},
+  "characters": [
+    "一",
+    "十"
+  ],
+  "phrases": {
+    "n11": {
+      "tokens": [
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "一",
+          "yī"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shíyī.",
+      "pt": "11."
+    },
+    "n12": {
+      "tokens": [
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "二",
+          "èr"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shí'èr.",
+      "pt": "12."
+    },
+    "n13": {
+      "tokens": [
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "三",
+          "sān"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shísān.",
+      "pt": "13."
+    },
+    "n14": {
+      "tokens": [
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "四",
+          "sì"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shísì.",
+      "pt": "14."
+    },
+    "n15": {
+      "tokens": [
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "五",
+          "wǔ"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shíwǔ.",
+      "pt": "15."
+    },
+    "n16": {
+      "tokens": [
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "六",
+          "liù"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shíliù.",
+      "pt": "16."
+    },
+    "n17": {
+      "tokens": [
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "七",
+          "qī"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shíqī.",
+      "pt": "17."
+    },
+    "n18": {
+      "tokens": [
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "八",
+          "bā"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shíbā.",
+      "pt": "18."
+    },
+    "n19": {
+      "tokens": [
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "九",
+          "jiǔ"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shíjiǔ.",
+      "pt": "19."
+    },
+    "n20": {
+      "tokens": [
+        [
+          "二",
+          "èr"
+        ],
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Èrshí.",
+      "pt": "20."
+    },
+    "n30": {
+      "tokens": [
+        [
+          "三",
+          "sān"
+        ],
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Sānshí.",
+      "pt": "30."
+    },
+    "n40": {
+      "tokens": [
+        [
+          "四",
+          "sì"
+        ],
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Sìshí.",
+      "pt": "40."
+    },
+    "n50": {
+      "tokens": [
+        [
+          "五",
+          "wǔ"
+        ],
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǔshí.",
+      "pt": "50."
+    },
+    "n60": {
+      "tokens": [
+        [
+          "六",
+          "liù"
+        ],
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Liùshí.",
+      "pt": "60."
+    },
+    "n70": {
+      "tokens": [
+        [
+          "七",
+          "qī"
+        ],
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Qīshí.",
+      "pt": "70."
+    },
+    "n80": {
+      "tokens": [
+        [
+          "八",
+          "bā"
+        ],
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Bāshí.",
+      "pt": "80."
+    },
+    "n90": {
+      "tokens": [
+        [
+          "九",
+          "jiǔ"
+        ],
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Jiǔshí.",
+      "pt": "90."
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "一",
+        "二",
+        "三",
+        "四",
+        "十"
+      ],
+      "rule": "De 11 a 19: dez + unidade. Para dezenas exatas: unidade + dez. Compare 12 e 20: a posição de 十 muda o valor. Os algarismos são unidades produtivas; números compostos não são palavras novas da meta.",
+      "examples": [
+        "n11",
+        "n12",
+        "n13",
+        "n14",
+        "n20",
+        "n30",
+        "n40"
+      ],
+      "identify": {
+        "word": "十",
+        "options": [
+          "dez",
+          "dois",
+          "quatro"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioPhrase": "n12",
+        "options": [
+          [
+            "十",
+            "二"
+          ],
+          [
+            "二",
+            "十"
+          ],
+          [
+            "十",
+            "三"
+          ]
+        ],
+        "correct": 0
+      },
+      "build": "n20",
+      "compare": [
+        {
+          "audio": "n11",
+          "text": "n11",
+          "correct": true
+        },
+        {
+          "audio": "n12",
+          "text": "n20",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "五",
+        "六",
+        "七",
+        "八",
+        "九"
+      ],
+      "rule": "A mesma regra vale para 15–19 e 50–90. Combine a dezena e a unidade: dez e oito = 18; oito e dez = 80. Neste exercício, cada componente do número fica visível para treinar a formação.",
+      "examples": [
+        "n15",
+        "n16",
+        "n17",
+        "n18",
+        "n19",
+        "n50",
+        "n60",
+        "n70",
+        "n80",
+        "n90"
+      ],
+      "identify": {
+        "word": "八",
+        "options": [
+          "seis",
+          "oito",
+          "nove"
+        ],
+        "correct": 1
+      },
+      "listen": {
+        "audioPhrase": "n19",
+        "options": [
+          [
+            "十",
+            "七"
+          ],
+          [
+            "九",
+            "十"
+          ],
+          [
+            "十",
+            "九"
+          ]
+        ],
+        "correct": 2
+      },
+      "build": "n18",
+      "compare": [
+        {
+          "audio": "n18",
+          "text": "n18",
+          "correct": true
+        },
+        {
+          "audio": "n80",
+          "text": "n18",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "n11"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "n12"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "n18"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "n19"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "n20"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "n30"
+    }
+  ],
+  "contextWords": []
+}

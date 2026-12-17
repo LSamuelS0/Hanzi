@@ -1,0 +1,382 @@
+{
+  "id": 62,
+  "title": "Como você está: ocupado ou cansado?",
+  "goal": "Expressar estado físico e carga de trabalho, perguntar e responder sem depender de saudações decoradas.",
+  "context": "No início do turno, Lucas quer saber se Li está muito ocupado ou cansado para combinar uma conversa.",
+  "words": {
+    "我": [
+      "wǒ",
+      "eu / me",
+      "Pronome da primeira pessoa."
+    ],
+    "你": [
+      "nǐ",
+      "você",
+      "Tratamento habitual entre colegas."
+    ],
+    "很": [
+      "hěn",
+      "muito / marcador de grau",
+      "Antes de adjetivo, forma uma afirmação natural; nem sempre tem intensidade forte."
+    ],
+    "忙": [
+      "máng",
+      "ocupado(a)",
+      "Adjetivo; não precisa de 是."
+    ],
+    "累": [
+      "lèi",
+      "cansado(a)",
+      "Adjetivo; não precisa de 是."
+    ],
+    "不": [
+      "bù",
+      "não",
+      "Antes de quarto tom, costuma ser pronunciado bú."
+    ],
+    "吗": [
+      "ma",
+      "partícula de pergunta",
+      "No final de uma afirmação, forma pergunta de sim ou não."
+    ],
+    "好": [
+      "hǎo",
+      "bom / bem",
+      "Qualifica uma situação ou estado."
+    ],
+    "还": [
+      "hái",
+      "ainda / razoavelmente",
+      "Em 还好, exprime que está relativamente bem."
+    ],
+    "也": [
+      "yě",
+      "também",
+      "Normalmente vem antes do verbo ou predicado."
+    ]
+  },
+  "newWords": [
+    "很",
+    "忙",
+    "累",
+    "好",
+    "还",
+    "也"
+  ],
+  "reviewWords": [
+    "我",
+    "你",
+    "不",
+    "吗"
+  ],
+  "contextWords": [],
+  "parts": {},
+  "characters": [
+    "我",
+    "忙"
+  ],
+  "phrases": {
+    "busy": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "很",
+          "hěn"
+        ],
+        [
+          "忙",
+          "máng"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ hěn máng.",
+      "pt": "Estou ocupado."
+    },
+    "tired": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "很",
+          "hěn"
+        ],
+        [
+          "累",
+          "lèi"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ hěn lèi.",
+      "pt": "Estou cansado."
+    },
+    "askbusy": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "忙",
+          "máng"
+        ],
+        [
+          "吗",
+          "ma"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nǐ máng ma?",
+      "pt": "Você está ocupado?"
+    },
+    "asktired": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "累",
+          "lèi"
+        ],
+        [
+          "吗",
+          "ma"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nǐ lèi ma?",
+      "pt": "Você está cansado?"
+    },
+    "notbusy": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "不",
+          "bù"
+        ],
+        [
+          "忙",
+          "máng"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ bù máng.",
+      "pt": "Não estou ocupado."
+    },
+    "nottired": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "不",
+          "bú"
+        ],
+        [
+          "累",
+          "lèi"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ bú lèi.",
+      "pt": "Não estou cansado."
+    },
+    "okay": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "还",
+          "hái"
+        ],
+        [
+          "好",
+          "hǎo"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ hái hǎo.",
+      "pt": "Estou razoavelmente bem."
+    },
+    "alsobusy": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "也",
+          "yě"
+        ],
+        [
+          "很",
+          "hěn"
+        ],
+        [
+          "忙",
+          "máng"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ yě hěn máng.",
+      "pt": "Eu também estou ocupado."
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "我",
+        "你",
+        "很",
+        "忙",
+        "累"
+      ],
+      "rule": "Pessoa + 很 + estado descreve como alguém está, sem 是. 很 nem sempre indica intensidade forte.",
+      "examples": [
+        "busy",
+        "tired"
+      ],
+      "identify": {
+        "word": "忙",
+        "options": [
+          "ocupado(a)",
+          "cansado(a)",
+          "muito"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioWord": "累",
+        "options": [
+          "忙",
+          "累",
+          "很"
+        ],
+        "correct": 1
+      },
+      "build": "busy",
+      "compare": [
+        {
+          "audio": "busy",
+          "text": "busy",
+          "correct": true
+        },
+        {
+          "audio": "tired",
+          "text": "busy",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "不",
+        "吗",
+        "好",
+        "还",
+        "也"
+      ],
+      "rule": "不 antes de estado indica negação (bú antes de quarto tom). 吗 forma pergunta; 还好 significa razoavelmente bem; 也 indica também.",
+      "examples": [
+        "askbusy",
+        "notbusy",
+        "nottired",
+        "okay",
+        "alsobusy"
+      ],
+      "identify": {
+        "word": "还",
+        "options": [
+          "ainda / razoavelmente",
+          "também",
+          "não"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioWord": "还",
+        "options": [
+          "还",
+          "也",
+          "不"
+        ],
+        "correct": 0
+      },
+      "build": "nottired",
+      "compare": [
+        {
+          "audio": "nottired",
+          "text": "nottired",
+          "correct": true
+        },
+        {
+          "audio": "notbusy",
+          "text": "busy",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "askbusy"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "busy"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "alsobusy"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "asktired"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "nottired"
+    }
+  ]
+}

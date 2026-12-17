@@ -1,0 +1,434 @@
+{
+  "id": 63,
+  "title": "Hoje, trabalho e turno",
+  "goal": "Informar se trabalha hoje, identificar o turno e perguntar sobre um colega.",
+  "context": "Lucas e Li conversam na fábrica de lavadoras antes de organizar o expediente, sem pressupor horários reais da empresa.",
+  "words": {
+    "我": [
+      "wǒ",
+      "eu / me",
+      "Pronome da primeira pessoa."
+    ],
+    "你": [
+      "nǐ",
+      "você",
+      "Tratamento habitual entre colegas."
+    ],
+    "今天": [
+      "jīntiān",
+      "hoje",
+      "Expressão de tempo que pode aparecer depois do sujeito."
+    ],
+    "工作": [
+      "gōngzuò",
+      "trabalhar / trabalho",
+      "Pode ser verbo ou substantivo, conforme a frase."
+    ],
+    "忙": [
+      "máng",
+      "ocupado(a)",
+      "Adjetivo; não precisa de 是."
+    ],
+    "同事": [
+      "tóngshì",
+      "colega de trabalho",
+      "Refere-se a pessoas que trabalham juntas."
+    ],
+    "班": [
+      "bān",
+      "turno / turma",
+      "Pode designar um turno de trabalho; aparece também como parte de 上班."
+    ],
+    "上班": [
+      "shàngbān",
+      "ir trabalhar / estar no expediente",
+      "Expressão cotidiana; não descreve necessariamente um deslocamento."
+    ],
+    "早班": [
+      "zǎobān",
+      "turno da manhã",
+      "Indica um turno matutino, sem pressupor horário específico da fábrica."
+    ],
+    "什么": [
+      "shénme",
+      "o quê / qual",
+      "Em uma pergunta, ocupa o lugar da informação que queremos saber."
+    ]
+  },
+  "newWords": [
+    "今天",
+    "工作",
+    "班",
+    "上班",
+    "早班"
+  ],
+  "reviewWords": [
+    "我",
+    "你",
+    "忙",
+    "同事",
+    "什么"
+  ],
+  "contextWords": [],
+  "parts": {
+    "今天": [
+      [
+        "今",
+        "jīn",
+        "atual / presente"
+      ],
+      [
+        "天",
+        "tiān",
+        "dia / céu"
+      ]
+    ],
+    "工作": [
+      [
+        "工",
+        "gōng",
+        "trabalho / atividade industrial"
+      ],
+      [
+        "作",
+        "zuò",
+        "fazer / realizar"
+      ]
+    ],
+    "同事": [
+      [
+        "同",
+        "tóng",
+        "igual / em comum"
+      ],
+      [
+        "事",
+        "shì",
+        "assunto / atividade"
+      ]
+    ],
+    "上班": [
+      [
+        "上",
+        "shàng",
+        "subir / iniciar ou participar neste uso"
+      ],
+      [
+        "班",
+        "bān",
+        "turno"
+      ]
+    ],
+    "早班": [
+      [
+        "早",
+        "zǎo",
+        "cedo / manhã"
+      ],
+      [
+        "班",
+        "bān",
+        "turno"
+      ]
+    ],
+    "什么": [
+      [
+        "什",
+        "shén",
+        "integra a expressão interrogativa 什么; aqui lê-se shén"
+      ],
+      [
+        "么",
+        "me",
+        "elemento de tom neutro que integra a expressão interrogativa"
+      ]
+    ]
+  },
+  "characters": [
+    "工",
+    "今"
+  ],
+  "phrases": {
+    "todaywork": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "今天",
+          "jīntiān"
+        ],
+        [
+          "工作",
+          "gōngzuò"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ jīntiān gōngzuò.",
+      "pt": "Eu trabalho hoje.",
+      "alternatives": [
+        [
+          "今天",
+          "我",
+          "工作"
+        ]
+      ]
+    },
+    "todaybusy": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "今天",
+          "jīntiān"
+        ],
+        [
+          "忙",
+          "máng"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ jīntiān máng.",
+      "pt": "Estou ocupado hoje."
+    },
+    "youbusy": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "今天",
+          "jīntiān"
+        ],
+        [
+          "忙",
+          "máng"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Nǐ jīntiān máng.",
+      "pt": "Você está ocupado hoje."
+    },
+    "colleagueworks": {
+      "tokens": [
+        [
+          "同事",
+          "tóngshì"
+        ],
+        [
+          "今天",
+          "jīntiān"
+        ],
+        [
+          "上班",
+          "shàngbān"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Tóngshì jīntiān shàngbān.",
+      "pt": "O colega trabalha hoje."
+    },
+    "askshift": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "今天",
+          "jīntiān"
+        ],
+        [
+          "什么",
+          "shénme"
+        ],
+        [
+          "班",
+          "bān"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nǐ jīntiān shénme bān?",
+      "pt": "Que turno você faz hoje?",
+      "alternatives": [
+        [
+          "今天",
+          "你",
+          "什么",
+          "班"
+        ]
+      ]
+    },
+    "morning": {
+      "tokens": [
+        [
+          "早班",
+          "zǎobān"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Zǎobān.",
+      "pt": "Turno da manhã."
+    },
+    "iamon": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "今天",
+          "jīntiān"
+        ],
+        [
+          "上班",
+          "shàngbān"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ jīntiān shàngbān.",
+      "pt": "Eu trabalho hoje."
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "我",
+        "你",
+        "今天",
+        "工作",
+        "忙"
+      ],
+      "rule": "今天 costuma aparecer depois do sujeito. 工作 pode ser verbo (trabalhar) ou substantivo (trabalho).",
+      "examples": [
+        "todaywork",
+        "todaybusy",
+        "youbusy"
+      ],
+      "identify": {
+        "word": "今天",
+        "options": [
+          "trabalho",
+          "hoje",
+          "ocupado(a)"
+        ],
+        "correct": 1
+      },
+      "listen": {
+        "audioWord": "工作",
+        "options": [
+          "今天",
+          "工作",
+          "忙"
+        ],
+        "correct": 1
+      },
+      "build": "todaywork",
+      "compare": [
+        {
+          "audio": "todaywork",
+          "text": "todaywork",
+          "correct": true
+        },
+        {
+          "audio": "todaybusy",
+          "text": "youbusy",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "同事",
+        "班",
+        "上班",
+        "早班",
+        "什么"
+      ],
+      "rule": "上班 significa ir trabalhar ou estar no expediente. 什么班 pergunta qual turno em fala cotidiana; 早班 indica turno da manhã.",
+      "examples": [
+        "colleagueworks",
+        "askshift",
+        "morning"
+      ],
+      "identify": {
+        "word": "早班",
+        "options": [
+          "turno da manhã",
+          "turno (genérico)",
+          "colega de trabalho"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioWord": "早班",
+        "options": [
+          "上班",
+          "早班",
+          "同事"
+        ],
+        "correct": 1
+      },
+      "build": "askshift",
+      "compare": [
+        {
+          "audio": "morning",
+          "text": "morning",
+          "correct": true
+        },
+        {
+          "audio": "colleagueworks",
+          "text": "todaywork",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "askshift"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "morning"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "iamon"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "colleagueworks"
+    }
+  ]
+}

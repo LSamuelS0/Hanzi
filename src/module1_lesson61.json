@@ -1,0 +1,432 @@
+{
+  "id": 61,
+  "title": "Falar idiomas e aprender mandarim",
+  "goal": "Perguntar o que alguém sabe falar, dizer que fala um pouco de mandarim e que continua aprendendo.",
+  "context": "Lucas e Li querem se comunicar melhor no trabalho entre brasileiros e chineses.",
+  "words": {
+    "我": [
+      "wǒ",
+      "eu / me",
+      "Pronome da primeira pessoa."
+    ],
+    "你": [
+      "nǐ",
+      "você",
+      "Tratamento habitual entre colegas."
+    ],
+    "会": [
+      "huì",
+      "saber / conseguir",
+      "Indica habilidade aprendida antes de um verbo, como 会说."
+    ],
+    "说": [
+      "shuō",
+      "falar / dizer",
+      "Verbo de fala."
+    ],
+    "中文": [
+      "Zhōngwén",
+      "língua chinesa / chinês",
+      "No contexto das aulas, mandarim."
+    ],
+    "学": [
+      "xué",
+      "aprender / estudar",
+      "Verbo usado para falar de algo que se estuda."
+    ],
+    "在": [
+      "zài",
+      "estar em / estar fazendo",
+      "Antes de verbo, pode indicar ação em andamento: 在学, estar aprendendo."
+    ],
+    "一点": [
+      "yìdiǎn",
+      "um pouco",
+      "Expressa pequena quantidade; 一 pode mudar de tom em contexto."
+    ],
+    "吗": [
+      "ma",
+      "partícula de pergunta",
+      "No final de uma afirmação, forma pergunta de sim ou não."
+    ],
+    "英语": [
+      "Yīngyǔ",
+      "inglês",
+      "Nome do idioma."
+    ]
+  },
+  "newWords": [
+    "会",
+    "说",
+    "中文",
+    "学",
+    "在",
+    "一点",
+    "英语"
+  ],
+  "reviewWords": [
+    "我",
+    "你",
+    "吗"
+  ],
+  "contextWords": [],
+  "parts": {
+    "中文": [
+      [
+        "中",
+        "zhōng",
+        "China / centro"
+      ],
+      [
+        "文",
+        "wén",
+        "língua escrita / texto"
+      ]
+    ],
+    "一点": [
+      [
+        "一",
+        "yī",
+        "um; aqui pronunciado yì"
+      ],
+      [
+        "点",
+        "diǎn",
+        "ponto / pequena quantidade"
+      ]
+    ],
+    "英语": [
+      [
+        "英",
+        "yīng",
+        "referente à Inglaterra / ao inglês neste uso"
+      ],
+      [
+        "语",
+        "yǔ",
+        "língua / idioma"
+      ]
+    ]
+  },
+  "characters": [
+    "中",
+    "学"
+  ],
+  "phrases": {
+    "ican": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "会",
+          "huì"
+        ],
+        [
+          "说",
+          "shuō"
+        ],
+        [
+          "中文",
+          "Zhōngwén"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ huì shuō Zhōngwén.",
+      "pt": "Eu sei falar chinês."
+    },
+    "youcan": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "会",
+          "huì"
+        ],
+        [
+          "说",
+          "shuō"
+        ],
+        [
+          "中文",
+          "Zhōngwén"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Nǐ huì shuō Zhōngwén.",
+      "pt": "Você sabe falar chinês."
+    },
+    "learn": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "在",
+          "zài"
+        ],
+        [
+          "学",
+          "xué"
+        ],
+        [
+          "中文",
+          "Zhōngwén"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ zài xué Zhōngwén.",
+      "pt": "Estou aprendendo chinês."
+    },
+    "little": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "会",
+          "huì"
+        ],
+        [
+          "说",
+          "shuō"
+        ],
+        [
+          "一点",
+          "yìdiǎn"
+        ],
+        [
+          "中文",
+          "Zhōngwén"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ huì shuō yìdiǎn Zhōngwén.",
+      "pt": "Sei falar um pouco de chinês."
+    },
+    "askchinese": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "会",
+          "huì"
+        ],
+        [
+          "说",
+          "shuō"
+        ],
+        [
+          "中文",
+          "Zhōngwén"
+        ],
+        [
+          "吗",
+          "ma"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nǐ huì shuō Zhōngwén ma?",
+      "pt": "Você sabe falar chinês?"
+    },
+    "askenglish": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "会",
+          "huì"
+        ],
+        [
+          "说",
+          "shuō"
+        ],
+        [
+          "英语",
+          "Yīngyǔ"
+        ],
+        [
+          "吗",
+          "ma"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nǐ huì shuō Yīngyǔ ma?",
+      "pt": "Você sabe falar inglês?"
+    },
+    "english": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "会",
+          "huì"
+        ],
+        [
+          "说",
+          "shuō"
+        ],
+        [
+          "英语",
+          "Yīngyǔ"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ huì shuō Yīngyǔ.",
+      "pt": "Eu sei falar inglês."
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "我",
+        "你",
+        "会",
+        "说",
+        "中文"
+      ],
+      "rule": "会 antes de 说 exprime habilidade: saber falar um idioma.",
+      "examples": [
+        "ican",
+        "youcan"
+      ],
+      "identify": {
+        "word": "会",
+        "options": [
+          "saber / conseguir",
+          "falar",
+          "chinês"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioWord": "说",
+        "options": [
+          "会",
+          "说",
+          "中文"
+        ],
+        "correct": 1
+      },
+      "build": "ican",
+      "compare": [
+        {
+          "audio": "ican",
+          "text": "ican",
+          "correct": true
+        },
+        {
+          "audio": "youcan",
+          "text": "ican",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "学",
+        "在",
+        "一点",
+        "吗",
+        "英语"
+      ],
+      "rule": "在 antes de 学 indica estudo em andamento. Use 一点 para uma pequena quantidade e 吗 para pergunta de sim ou não.",
+      "examples": [
+        "learn",
+        "little",
+        "askchinese",
+        "askenglish"
+      ],
+      "identify": {
+        "word": "学",
+        "options": [
+          "estudar",
+          "pouco",
+          "inglês"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioWord": "英语",
+        "options": [
+          "中文",
+          "英语",
+          "一点"
+        ],
+        "correct": 1
+      },
+      "build": "learn",
+      "compare": [
+        {
+          "audio": "little",
+          "text": "little",
+          "correct": true
+        },
+        {
+          "audio": "askenglish",
+          "text": "askchinese",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "askchinese"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "little"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "learn"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "askenglish"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "english"
+    }
+  ]
+}

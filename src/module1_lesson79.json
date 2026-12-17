@@ -1,0 +1,497 @@
+{
+  "id": 79,
+  "title": "Informar o que a chefia precisa para teste",
+  "goal": "Explicar necessidades de quantidade e finalidade para a equipe e a chefia.",
+  "context": "No laboratório, Lucas informa Li que seu responsável precisa de dois componentes para um teste. Li confirma o pedido.",
+  "words": {
+    "主管": [
+      "zhǔguǎn",
+      "supervisor(a) / responsável",
+      "Cargo utilizado para o responsável de uma área."
+    ],
+    "需要": [
+      "xūyào",
+      "precisar de",
+      "Indica necessidade."
+    ],
+    "两": [
+      "liǎng",
+      "dois / duas",
+      "Usado antes de muitos classificadores para indicar quantidade."
+    ],
+    "个": [
+      "gè",
+      "classificador geral",
+      "Usado entre número e muitos substantivos."
+    ],
+    "零件": [
+      "língjiàn",
+      "peça / componente",
+      "Componente de um conjunto."
+    ],
+    "我": [
+      "wǒ",
+      "eu / me",
+      "Pronome da primeira pessoa."
+    ],
+    "的": [
+      "de",
+      "partícula de posse",
+      "Liga possuidor e substantivo."
+    ],
+    "做": [
+      "zuò",
+      "fazer",
+      "Verbo de ação."
+    ],
+    "测试": [
+      "cèshì",
+      "teste / testar",
+      "Em 做测试, significa realizar um teste."
+    ],
+    "你": [
+      "nǐ",
+      "você",
+      "Pronome para o interlocutor."
+    ]
+  },
+  "parts": {
+    "主管": [
+      [
+        "主",
+        "zhǔ",
+        "principal / responsável"
+      ],
+      [
+        "管",
+        "guǎn",
+        "gerenciar"
+      ]
+    ],
+    "需要": [
+      [
+        "需",
+        "xū",
+        "necessitar"
+      ],
+      [
+        "要",
+        "yào",
+        "querer / precisar"
+      ]
+    ],
+    "零件": [
+      [
+        "零",
+        "líng",
+        "avulso / separado neste composto"
+      ],
+      [
+        "件",
+        "jiàn",
+        "item"
+      ]
+    ],
+    "测试": [
+      [
+        "测",
+        "cè",
+        "medir / testar"
+      ],
+      [
+        "试",
+        "shì",
+        "experimentar / testar"
+      ]
+    ]
+  },
+  "characters": [
+    "主",
+    "个"
+  ],
+  "phrases": {
+    "chief": {
+      "tokens": [
+        [
+          "主管",
+          "zhǔguǎn"
+        ],
+        [
+          "需要",
+          "xūyào"
+        ],
+        [
+          "两",
+          "liǎng"
+        ],
+        [
+          "个",
+          "ge"
+        ],
+        [
+          "零件",
+          "língjiàn"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Zhǔguǎn xūyào liǎng ge língjiàn.",
+      "pt": "O responsável precisa de duas peças."
+    },
+    "two": {
+      "tokens": [
+        [
+          "两",
+          "liǎng"
+        ],
+        [
+          "个",
+          "ge"
+        ],
+        [
+          "零件",
+          "língjiàn"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Liǎng ge língjiàn.",
+      "pt": "Duas peças."
+    },
+    "askchief": {
+      "tokens": [
+        [
+          "主管",
+          "zhǔguǎn"
+        ],
+        [
+          "需要",
+          "xūyào"
+        ],
+        [
+          "两",
+          "liǎng"
+        ],
+        [
+          "个",
+          "ge"
+        ],
+        [
+          "零件",
+          "língjiàn"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Zhǔguǎn xūyào liǎng ge língjiàn?",
+      "pt": "O responsável precisa de duas peças?"
+    },
+    "mychief": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "的",
+          "de"
+        ],
+        [
+          "主管",
+          "zhǔguǎn"
+        ],
+        [
+          "需要",
+          "xūyào"
+        ],
+        [
+          "两",
+          "liǎng"
+        ],
+        [
+          "个",
+          "ge"
+        ],
+        [
+          "零件",
+          "língjiàn"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ de zhǔguǎn xūyào liǎng ge língjiàn.",
+      "pt": "Meu/minha supervisor(a) precisa de duas peças."
+    },
+    "you": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "需要",
+          "xūyào"
+        ],
+        [
+          "两",
+          "liǎng"
+        ],
+        [
+          "个",
+          "ge"
+        ],
+        [
+          "零件",
+          "língjiàn"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nǐ xūyào liǎng ge língjiàn?",
+      "pt": "Você precisa de duas peças?"
+    },
+    "test": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "需要",
+          "xūyào"
+        ],
+        [
+          "两",
+          "liǎng"
+        ],
+        [
+          "个",
+          "ge"
+        ],
+        [
+          "零件",
+          "língjiàn"
+        ],
+        [
+          "做",
+          "zuò"
+        ],
+        [
+          "测试",
+          "cèshì"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ xūyào liǎng ge língjiàn zuò cèshì.",
+      "pt": "Preciso de duas peças para fazer um teste."
+    },
+    "need": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "需要",
+          "xūyào"
+        ],
+        [
+          "两",
+          "liǎng"
+        ],
+        [
+          "个",
+          "ge"
+        ],
+        [
+          "零件",
+          "língjiàn"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ xūyào liǎng ge língjiàn.",
+      "pt": "Preciso de duas peças."
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "主管",
+        "需要",
+        "两",
+        "个",
+        "零件"
+      ],
+      "rule": "Pessoa + 需要 + quantidade + objeto. Em 两个零件, 两 indica dois e 个 é o classificador. 个 costuma ser átono depois de 两.",
+      "examples": [
+        "chief",
+        "two",
+        "askchief"
+      ],
+      "identify": {
+        "word": "需要",
+        "options": [
+          "precisar de",
+          "peça",
+          "supervisor"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioPhrase": "chief",
+        "options": [
+          [
+            "两",
+            "个",
+            "零件"
+          ],
+          [
+            "主管",
+            "需要",
+            "两",
+            "个",
+            "零件"
+          ],
+          [
+            "主管",
+            "需要"
+          ]
+        ],
+        "correct": 1
+      },
+      "build": "chief",
+      "compare": [
+        {
+          "audio": "chief",
+          "text": "chief",
+          "correct": true
+        },
+        {
+          "audio": "two",
+          "text": "chief",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "我",
+        "的",
+        "做",
+        "测试",
+        "你"
+      ],
+      "rule": "我的主管 significa meu/minha supervisor(a). Use 我需要…做测试 para dizer que precisa de algo para fazer um teste.",
+      "examples": [
+        "mychief",
+        "you",
+        "test",
+        "need"
+      ],
+      "identify": {
+        "word": "测试",
+        "options": [
+          "reparo",
+          "teste",
+          "classificador"
+        ],
+        "correct": 1
+      },
+      "listen": {
+        "audioPhrase": "test",
+        "options": [
+          [
+            "我",
+            "需要",
+            "两",
+            "个",
+            "零件"
+          ],
+          [
+            "你",
+            "需要",
+            "两",
+            "个",
+            "零件"
+          ],
+          [
+            "我",
+            "需要",
+            "两",
+            "个",
+            "零件",
+            "做",
+            "测试"
+          ]
+        ],
+        "correct": 2
+      },
+      "build": "test",
+      "compare": [
+        {
+          "audio": "mychief",
+          "text": "mychief",
+          "correct": true
+        },
+        {
+          "audio": "need",
+          "text": "test",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "mychief"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "you"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "test"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "two"
+    }
+  ],
+  "newWords": [
+    "两",
+    "个"
+  ],
+  "reviewWords": [
+    "主管",
+    "需要",
+    "零件",
+    "我",
+    "的",
+    "做",
+    "测试",
+    "你"
+  ],
+  "contextWords": []
+}

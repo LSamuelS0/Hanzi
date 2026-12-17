@@ -33,3 +33,8 @@ Auditoria dos especialistas de linguística e técnica; integração pelo coorde
 - O integrador agora aceita vários arquivos de aulas, mantendo os IDs legados. Nomes de exemplo não entram na contagem lexical; palavras de revisão não contam como novas no planejamento. A consulta de palavras usa a definição da aula atual; explicações gramaticais também usam hanzi/pinyin interativos.
 - Planejada introdução adicional de números, capacidade de lavadoras e grandezas elétricas antes de aprofundamento profissional. Não é conteúdo de aula implementado neste lote.
 - Permanecem pendentes testes com voz/microfone real e uso mobile; tempos são estimados. Não houve merge na main.
+
+## 17/12/2026 — Fechamento do conteúdo M1
+- Três especialistas produziram as lições 58–77; coordenação revisou e acrescentou 78–79 (componentes e pedido da chefia para teste). Trilha com 26 lições e 137 unidades lexicais distintas, 260 questões; 11 lições legadas preservadas como revisões opcionais.
+- Corrigidos replay/dupla avaliação, cancelamento de áudio, equivalência numérica restrita na transcrição, eventos atrasados e desbloqueio; gabarito V/F explícito. Ver [auditoria de M1](auditoria-modulo-01.md).
+- Testes automatizados não substituem escuta e voz humana; validação móvel/real pendente, sem merge na main.

@@ -49,3 +49,13 @@ button.onclick();const stale=instance;run("cancelSpeechRecognition()");assert(st
 stale.onresult({results:[[{transcript:"请帮我"}]]});assert.match(status.textContent,/cancelada/);
 button.onclick();timeoutFn();assert(instance.aborted);assert.match(status.textContent,/Tempo/);
 console.log("speech: mocked browser lifecycle OK");
+assert.equal(run('transcriptMatches("十二公斤。","12 公斤")'),true);
+assert.equal(run('transcriptMatches("十二公斤。","19公斤")'),false);
+assert.equal(run('transcriptMatches("编号是二零五。","编号是205")'),true);
+assert.equal(run('transcriptMatches("二点五伏","2.5伏")'),true);
+assert.equal(run('transcriptMatches("二点五伏","25伏")'),false);
+assert.equal(run('transcriptMatches("一起去吃饭","1起去吃饭")'),false);
+assert.equal(run('transcriptMatches("慢一点","慢1点")'),false);
+assert.equal(run('transcriptMatches("十八","18")'),true);
+assert.equal(run('transcriptMatches("十八","80")'),false);
+console.log("speech: restricted numeric equivalence and differing values OK");

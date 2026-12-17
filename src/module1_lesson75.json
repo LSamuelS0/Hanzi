@@ -1,0 +1,428 @@
+{
+  "id": 75,
+  "title": "Encaminhar peças e identificar o responsável",
+  "goal": "Confirmar para onde encaminhar peças e a quem entregar.",
+  "context": "Lucas deve encaminhar uma peça de exemplo ao laboratório da Midea e confirma o destino e o responsável com Li.",
+  "words": {
+    "请": [
+      "qǐng",
+      "por favor",
+      "Antes do verbo, torna o pedido educado."
+    ],
+    "送": [
+      "sòng",
+      "levar / enviar / entregar",
+      "Indica encaminhar algo ou alguém."
+    ],
+    "到": [
+      "dào",
+      "até / chegar a",
+      "Depois do verbo 送, indica o destino da entrega."
+    ],
+    "实验室": [
+      "shíyànshì",
+      "laboratório",
+      "Local destinado a experimentos ou testes."
+    ],
+    "我": [
+      "wǒ",
+      "eu / me",
+      "Pronome de quem fala."
+    ],
+    "交": [
+      "jiāo",
+      "entregar / passar",
+      "Usado para entrega a uma pessoa ou setor responsável."
+    ],
+    "确认": [
+      "quèrèn",
+      "confirmar",
+      "Verificação ou confirmação de informação."
+    ],
+    "谁": [
+      "shéi",
+      "quem",
+      "Pronome interrogativo, ocupa a posição da pessoa desconhecida; também pode soar shuí."
+    ],
+    "负责": [
+      "fùzé",
+      "ser responsável",
+      "Indica quem assume responsabilidade por algo."
+    ],
+    "给": [
+      "gěi",
+      "dar / para",
+      "Indica entrega ou destinatário."
+    ]
+  },
+  "newWords": [
+    "送",
+    "到",
+    "交",
+    "确认"
+  ],
+  "reviewWords": [
+    "请",
+    "实验室",
+    "我",
+    "谁",
+    "负责",
+    "给"
+  ],
+  "parts": {
+    "实验室": [
+      [
+        "实",
+        "shí",
+        "real / efetivo"
+      ],
+      [
+        "验",
+        "yàn",
+        "verificar / experimentar"
+      ],
+      [
+        "室",
+        "shì",
+        "sala"
+      ]
+    ],
+    "确认": [
+      [
+        "确",
+        "què",
+        "certo / seguro"
+      ],
+      [
+        "认",
+        "rèn",
+        "reconhecer"
+      ]
+    ],
+    "负责": [
+      [
+        "负",
+        "fù",
+        "assumir / carregar"
+      ],
+      [
+        "责",
+        "zé",
+        "responsabilidade"
+      ]
+    ]
+  },
+  "characters": [
+    "请",
+    "我"
+  ],
+  "phrases": {
+    "send": {
+      "tokens": [
+        [
+          "请",
+          "qǐng"
+        ],
+        [
+          "送",
+          "sòng"
+        ],
+        [
+          "到",
+          "dào"
+        ],
+        [
+          "实验室",
+          "shíyànshì"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Qǐng sòng dào shíyànshì.",
+      "pt": "Por favor, leve ao laboratório."
+    },
+    "self_send": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "送",
+          "sòng"
+        ],
+        [
+          "到",
+          "dào"
+        ],
+        [
+          "实验室",
+          "shíyànshì"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ sòng dào shíyànshì.",
+      "pt": "Eu levo ao laboratório."
+    },
+    "ask_dest": {
+      "tokens": [
+        [
+          "送",
+          "sòng"
+        ],
+        [
+          "到",
+          "dào"
+        ],
+        [
+          "实验室",
+          "shíyànshì"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Sòng dào shíyànshì?",
+      "pt": "Levar ao laboratório?"
+    },
+    "ask_to": {
+      "tokens": [
+        [
+          "交",
+          "jiāo"
+        ],
+        [
+          "给",
+          "gěi"
+        ],
+        [
+          "谁",
+          "shéi"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Jiāo gěi shéi?",
+      "pt": "Entregar a quem?"
+    },
+    "to_me": {
+      "tokens": [
+        [
+          "交",
+          "jiāo"
+        ],
+        [
+          "给",
+          "gěi"
+        ],
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Jiāo gěi wǒ.",
+      "pt": "Entregue a mim."
+    },
+    "ask_owner": {
+      "tokens": [
+        [
+          "谁",
+          "shéi"
+        ],
+        [
+          "负责",
+          "fùzé"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Shéi fùzé?",
+      "pt": "Quem é responsável?"
+    },
+    "owner": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "负责",
+          "fùzé"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ fùzé.",
+      "pt": "Eu sou responsável."
+    },
+    "confirm": {
+      "tokens": [
+        [
+          "请",
+          "qǐng"
+        ],
+        [
+          "确认",
+          "quèrèn"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Qǐng quèrèn.",
+      "pt": "Por favor, confirme."
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "请",
+        "送",
+        "到",
+        "实验室",
+        "我"
+      ],
+      "rule": "Use 送 + 到 + destino para encaminhar algo. Quando o objeto está claro pelo contexto da conversa, ele pode ficar implícito.",
+      "examples": [
+        "send",
+        "self_send",
+        "ask_dest"
+      ],
+      "identify": {
+        "word": "实验室",
+        "options": [
+          "laboratório",
+          "máquina",
+          "amostra"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioWord": "实验室",
+        "options": [
+          "送",
+          "到",
+          "实验室"
+        ],
+        "correct": 2
+      },
+      "build": "send",
+      "compare": [
+        {
+          "audio": "send",
+          "text": "send",
+          "correct": true
+        },
+        {
+          "audio": "self_send",
+          "text": "send",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "交",
+        "确认",
+        "谁",
+        "负责",
+        "给"
+      ],
+      "rule": "交给 + destinatário fala de entrega a alguém; 谁 pergunta quem. Use 负责 para identificar a pessoa responsável e 确认 para pedir confirmação de uma informação.",
+      "examples": [
+        "ask_to",
+        "to_me",
+        "ask_owner",
+        "owner",
+        "confirm"
+      ],
+      "identify": {
+        "word": "负责",
+        "options": [
+          "confirmar",
+          "ser responsável",
+          "levar"
+        ],
+        "correct": 1
+      },
+      "listen": {
+        "audioPhrase": "ask_to",
+        "options": [
+          [
+            "谁",
+            "负责"
+          ],
+          [
+            "交",
+            "给",
+            "谁"
+          ],
+          [
+            "交",
+            "给",
+            "我"
+          ]
+        ],
+        "correct": 1
+      },
+      "build": "ask_to",
+      "compare": [
+        {
+          "audio": "owner",
+          "text": "owner",
+          "correct": true
+        },
+        {
+          "audio": "ask_owner",
+          "text": "owner",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "send"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "ask_to"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "to_me"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "ask_owner"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "owner"
+    }
+  ],
+  "contextWords": []
+}

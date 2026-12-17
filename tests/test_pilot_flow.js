@@ -33,7 +33,7 @@ for(const f of fs.readdirSync("src").filter(f=>/^module1_(?:pilot|lesson\d+)\.js
     const steps=context.pilotSteps(l,u);
     assert.deepEqual(Array.from(steps,x=>x.pilot),["learn","identify","listen","build","compare","compare"]);
     const rule=context.pilotRule(l,d.blocks[u.block].rule);
-    assert.match(rule,/pilot-token/);
+    if(/[一-鿿]/.test(d.blocks[u.block].rule))assert.match(rule,/pilot-token/);
     assert.doesNotMatch(rule,/<small><\/small>/);
   }
   assert.deepEqual(Array.from(context.pilotSteps(l,units[3]),x=>x.mode),["listen","A","B","both"]);

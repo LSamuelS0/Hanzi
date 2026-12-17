@@ -1,0 +1,427 @@
+{
+  "id": 58,
+  "title": "Conversar com um colega novo",
+  "goal": "Usar a posse e a retomada de perguntas para conhecer colegas novos, em registro cotidiano.",
+  "context": "Lucas encontra Li no setor de lavadoras. Ambos estão se familiarizando com a equipe.",
+  "words": {
+    "我": [
+      "wǒ",
+      "eu / me",
+      "Pronome da primeira pessoa."
+    ],
+    "你": [
+      "nǐ",
+      "você",
+      "Tratamento habitual entre colegas."
+    ],
+    "的": [
+      "de",
+      "partícula de posse",
+      "Liga o possuidor ao que lhe pertence: 我的名字, meu nome."
+    ],
+    "名字": [
+      "míngzi",
+      "nome",
+      "Em 什么名字, significa qual nome. A segunda sílaba costuma ter tom neutro."
+    ],
+    "呢": [
+      "ne",
+      "partícula de retomada / e…?",
+      "Em 你呢？, devolve uma pergunta já feita; não equivale simplesmente a 吗."
+    ],
+    "新": [
+      "xīn",
+      "novo(a)",
+      "Vem antes do substantivo que qualifica, como 新同事."
+    ],
+    "认识": [
+      "rènshi",
+      "conhecer / reconhecer",
+      "Refere-se a conhecer uma pessoa ou identificá-la."
+    ],
+    "同事": [
+      "tóngshì",
+      "colega de trabalho",
+      "Refere-se a pessoas que trabalham juntas."
+    ],
+    "是": [
+      "shì",
+      "ser",
+      "Liga uma pessoa a uma identidade, profissão ou categoria."
+    ],
+    "吗": [
+      "ma",
+      "partícula de pergunta",
+      "No final de uma afirmação, forma pergunta de sim ou não."
+    ]
+  },
+  "newWords": [
+    "的",
+    "呢",
+    "新",
+    "认识",
+    "同事"
+  ],
+  "reviewWords": [
+    "我",
+    "你",
+    "名字",
+    "是",
+    "吗"
+  ],
+  "contextWords": [],
+  "parts": {
+    "名字": [
+      [
+        "名",
+        "míng",
+        "nome / denominação"
+      ],
+      [
+        "字",
+        "zì",
+        "caractere escrito (zi, tom neutro em 名字)"
+      ]
+    ],
+    "认识": [
+      [
+        "认",
+        "rèn",
+        "reconhecer"
+      ],
+      [
+        "识",
+        "shí",
+        "conhecer; shi tem tom neutro em 认识"
+      ]
+    ],
+    "同事": [
+      [
+        "同",
+        "tóng",
+        "igual / em comum"
+      ],
+      [
+        "事",
+        "shì",
+        "assunto / atividade"
+      ]
+    ]
+  },
+  "characters": [
+    "名",
+    "字"
+  ],
+  "phrases": {
+    "myname": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "的",
+          "de"
+        ],
+        [
+          "名字",
+          "míngzi"
+        ]
+      ],
+      "p": "Wǒ de míngzi.",
+      "pt": "Meu nome."
+    },
+    "yourname": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "的",
+          "de"
+        ],
+        [
+          "名字",
+          "míngzi"
+        ]
+      ],
+      "p": "Nǐ de míngzi.",
+      "pt": "Seu nome."
+    },
+    "askname": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "的",
+          "de"
+        ],
+        [
+          "名字",
+          "míngzi"
+        ],
+        [
+          "呢",
+          "ne"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nǐ de míngzi ne?",
+      "pt": "E o seu nome?"
+    },
+    "newask": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "新",
+          "xīn"
+        ],
+        [
+          "同事",
+          "tóngshì"
+        ],
+        [
+          "吗",
+          "ma"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nǐ shì xīn tóngshì ma?",
+      "pt": "Você é um colega novo?"
+    },
+    "newme": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "新",
+          "xīn"
+        ],
+        [
+          "同事",
+          "tóngshì"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ shì xīn tóngshì.",
+      "pt": "Sou um colega novo."
+    },
+    "yes": {
+      "tokens": [
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shì.",
+      "pt": "Sim."
+    },
+    "andyou": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "呢",
+          "ne"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nǐ ne?",
+      "pt": "E você?"
+    },
+    "knowyou": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "认识",
+          "rènshi"
+        ],
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ rènshi nǐ.",
+      "pt": "Eu conheço você."
+    },
+    "knowme": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "认识",
+          "rènshi"
+        ],
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Nǐ rènshi wǒ.",
+      "pt": "Você me conhece."
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "我",
+        "你",
+        "的",
+        "名字",
+        "呢"
+      ],
+      "rule": "Pessoa + 的 + substantivo indica posse. 呢 permite retomar um assunto ou devolver uma pergunta.",
+      "examples": [
+        "myname",
+        "yourname",
+        "askname"
+      ],
+      "identify": {
+        "word": "的",
+        "options": [
+          "partícula de posse",
+          "nome",
+          "você"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioWord": "名字",
+        "options": [
+          "我",
+          "你",
+          "名字"
+        ],
+        "correct": 2
+      },
+      "build": "yourname",
+      "compare": [
+        {
+          "audio": "yourname",
+          "text": "yourname",
+          "correct": true
+        },
+        {
+          "audio": "myname",
+          "text": "yourname",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "新",
+        "认识",
+        "同事",
+        "是",
+        "吗"
+      ],
+      "rule": "新 vem antes do substantivo. Use 是 para identidade, 吗 para perguntar e 认识 para dizer que conhece alguém.",
+      "examples": [
+        "newask",
+        "newme",
+        "knowyou"
+      ],
+      "identify": {
+        "word": "同事",
+        "options": [
+          "colega de trabalho",
+          "novo",
+          "conhecer"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioWord": "认识",
+        "options": [
+          "认识",
+          "同事",
+          "新"
+        ],
+        "correct": 0
+      },
+      "build": "newask",
+      "compare": [
+        {
+          "audio": "newme",
+          "text": "newme",
+          "correct": true
+        },
+        {
+          "audio": "knowyou",
+          "text": "knowme",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "newask"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "yes"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "andyou"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "newme"
+    }
+  ]
+}

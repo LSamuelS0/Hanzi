@@ -1,0 +1,474 @@
+{
+  "id": 77,
+  "title": "Reconhecer tensão, corrente, potência e unidades",
+  "goal": "Identificar grandezas elétricas e ler valores simples em volts, amperes e watts em mandarim.",
+  "context": "Lucas e Li praticam a leitura de cartões didáticos independentes durante uma pausa na Midea. Os valores são fictícios; não representam modelos de lavadoras, conexões, testes, medições nem procedimentos de segurança.",
+  "words": {
+    "电压": [
+      "diànyā",
+      "tensão elétrica",
+      "Grandeza expressa em volts (V)."
+    ],
+    "电流": [
+      "diànliú",
+      "corrente elétrica",
+      "Grandeza expressa em amperes (A)."
+    ],
+    "伏": [
+      "fú",
+      "volt (V)",
+      "Forma curta de 伏特, unidade de tensão elétrica."
+    ],
+    "安": [
+      "ān",
+      "ampere (A)",
+      "Forma curta de 安培, unidade de corrente elétrica."
+    ],
+    "是": [
+      "shì",
+      "ser / estar identificado como",
+      "Liga o sujeito a uma identidade ou valor informado."
+    ],
+    "功率": [
+      "gōnglǜ",
+      "potência",
+      "Grandeza expressa em watts (W)."
+    ],
+    "瓦": [
+      "wǎ",
+      "watt (W)",
+      "Forma curta de 瓦特, unidade de potência."
+    ],
+    "十": [
+      "shí",
+      "10",
+      "Unidade numérica. Em números de 11 a 19, 十 vem antes da unidade; para dezenas exatas a unidade vem antes de 十."
+    ],
+    "二": [
+      "èr",
+      "2",
+      "Dígito usado para compor números. Em numerais compostos, use 二 para o dígito 2, como em 十二 e 二十."
+    ],
+    "多少": [
+      "duōshao",
+      "quanto / quantos",
+      "Pergunta quantidade, sem precisar de 吗."
+    ]
+  },
+  "newWords": [
+    "电压",
+    "电流",
+    "伏",
+    "安",
+    "功率",
+    "瓦"
+  ],
+  "reviewWords": [
+    "是",
+    "十",
+    "二",
+    "多少"
+  ],
+  "parts": {
+    "电压": [
+      [
+        "电",
+        "diàn",
+        "eletricidade"
+      ],
+      [
+        "压",
+        "yā",
+        "pressão; integra o termo tensão elétrica"
+      ]
+    ],
+    "电流": [
+      [
+        "电",
+        "diàn",
+        "eletricidade"
+      ],
+      [
+        "流",
+        "liú",
+        "fluir / fluxo"
+      ]
+    ],
+    "功率": [
+      [
+        "功",
+        "gōng",
+        "trabalho / efeito"
+      ],
+      [
+        "率",
+        "lǜ",
+        "taxa / proporção; leitura lǜ neste termo"
+      ]
+    ],
+    "多少": [
+      [
+        "多",
+        "duō",
+        "muito"
+      ],
+      [
+        "少",
+        "shǎo",
+        "pouco; shao em 多少"
+      ]
+    ]
+  },
+  "characters": [
+    "电",
+    "十"
+  ],
+  "phrases": {
+    "is_voltage": {
+      "tokens": [
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "电压",
+          "diànyā"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shì diànyā.",
+      "pt": "É tensão elétrica."
+    },
+    "is_current": {
+      "tokens": [
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "电流",
+          "diànliú"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shì diànliú.",
+      "pt": "É corrente elétrica."
+    },
+    "volt": {
+      "tokens": [
+        [
+          "伏",
+          "fú"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Fú.",
+      "pt": "Volt."
+    },
+    "amp": {
+      "tokens": [
+        [
+          "安",
+          "ān"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Ān.",
+      "pt": "Ampere."
+    },
+    "ask_voltage": {
+      "tokens": [
+        [
+          "电压",
+          "diànyā"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "多少",
+          "duōshao"
+        ],
+        [
+          "伏",
+          "fú"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Diànyā shì duōshao fú?",
+      "pt": "Qual é a tensão em volts?"
+    },
+    "voltage12": {
+      "tokens": [
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "二",
+          "èr"
+        ],
+        [
+          "伏",
+          "fú"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shí'èr fú.",
+      "pt": "Doze volts."
+    },
+    "ask_current": {
+      "tokens": [
+        [
+          "电流",
+          "diànliú"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "多少",
+          "duōshao"
+        ],
+        [
+          "安",
+          "ān"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Diànliú shì duōshao ān?",
+      "pt": "Qual é a corrente em amperes?"
+    },
+    "current2": {
+      "tokens": [
+        [
+          "二",
+          "èr"
+        ],
+        [
+          "安",
+          "ān"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Èr ān.",
+      "pt": "Dois amperes."
+    },
+    "ask_power": {
+      "tokens": [
+        [
+          "功率",
+          "gōnglǜ"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "多少",
+          "duōshao"
+        ],
+        [
+          "瓦",
+          "wǎ"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Gōnglǜ shì duōshao wǎ?",
+      "pt": "Qual é a potência em watts?"
+    },
+    "power20": {
+      "tokens": [
+        [
+          "二",
+          "èr"
+        ],
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "瓦",
+          "wǎ"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Èrshí wǎ.",
+      "pt": "Vinte watts."
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "电压",
+        "电流",
+        "伏",
+        "安",
+        "是"
+      ],
+      "rule": "Tensão elétrica se expressa em volts (V); corrente elétrica, em amperes (A). Use 是 para identificar a grandeza em um cartão de estudo. Aqui só identificamos nomes e unidades; não são instruções de medição ou operação.",
+      "examples": [
+        "is_voltage",
+        "is_current",
+        "volt",
+        "amp"
+      ],
+      "identify": {
+        "word": "电压",
+        "options": [
+          "tensão elétrica",
+          "corrente elétrica",
+          "amperes"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioWord": "电流",
+        "options": [
+          "电压",
+          "伏",
+          "电流"
+        ],
+        "correct": 2
+      },
+      "build": "is_voltage",
+      "compare": [
+        {
+          "audio": "is_current",
+          "text": "is_current",
+          "correct": true
+        },
+        {
+          "audio": "volt",
+          "text": "amp",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "功率",
+        "瓦",
+        "十",
+        "二",
+        "多少"
+      ],
+      "rule": "Potência elétrica se expressa em watts (W). Pergunte grandeza + 是 + 多少 + unidade; responda com número e unidade. Os valores de cada cartão são independentes e fictícios, não especificações das lavadoras.",
+      "examples": [
+        "ask_voltage",
+        "voltage12",
+        "ask_current",
+        "current2",
+        "ask_power",
+        "power20"
+      ],
+      "identify": {
+        "word": "功率",
+        "options": [
+          "corrente elétrica",
+          "potência",
+          "tensão elétrica"
+        ],
+        "correct": 1
+      },
+      "listen": {
+        "audioPhrase": "power20",
+        "options": [
+          [
+            "二",
+            "十",
+            "瓦"
+          ],
+          [
+            "十",
+            "二",
+            "伏"
+          ],
+          [
+            "二",
+            "安"
+          ]
+        ],
+        "correct": 0
+      },
+      "build": "power20",
+      "compare": [
+        {
+          "audio": "voltage12",
+          "text": "voltage12",
+          "correct": true
+        },
+        {
+          "audio": "current2",
+          "text": "voltage12",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "ask_voltage"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "voltage12"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "ask_current"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "current2"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "ask_power"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "power20"
+    }
+  ],
+  "contextWords": []
+}

@@ -1,0 +1,460 @@
+{
+  "id": 66,
+  "title": "Identificar lavadora, fábrica e setor",
+  "goal": "Identificar uma lavadora e uma área de produção e descrever onde se está.",
+  "context": "Durante uma visita interna à fábrica de lavadoras, Lucas e Li observam os produtos e as áreas de produção.",
+  "words": {
+    "这": [
+      "zhè",
+      "isto / este",
+      "Indica algo próximo de quem fala."
+    ],
+    "那": [
+      "nà",
+      "aquilo / aquele",
+      "Indica algo mais distante."
+    ],
+    "是": [
+      "shì",
+      "ser",
+      "Liga pessoa ou coisa à sua identidade ou categoria."
+    ],
+    "洗衣机": [
+      "xǐyījī",
+      "máquina de lavar roupa",
+      "Produto fabricado no contexto desta aula."
+    ],
+    "吗": [
+      "ma",
+      "partícula interrogativa",
+      "No fim de uma afirmação, forma pergunta de sim ou não."
+    ],
+    "工厂": [
+      "gōngchǎng",
+      "fábrica",
+      "Local de fabricação de produtos."
+    ],
+    "车间": [
+      "chējiān",
+      "setor de produção / oficina industrial",
+      "Área de produção dentro da fábrica; não indica necessariamente uma divisão administrativa."
+    ],
+    "在": [
+      "zài",
+      "estar em / em",
+      "Vem antes de um lugar para indicar localização."
+    ],
+    "里": [
+      "lǐ",
+      "dentro de",
+      "Depois de um lugar, indica seu interior."
+    ],
+    "我": [
+      "wǒ",
+      "eu / me",
+      "Pronome de quem fala."
+    ]
+  },
+  "newWords": [
+    "这",
+    "那",
+    "洗衣机",
+    "工厂",
+    "车间",
+    "里"
+  ],
+  "reviewWords": [
+    "是",
+    "吗",
+    "在",
+    "我"
+  ],
+  "parts": {
+    "洗衣机": [
+      [
+        "洗",
+        "xǐ",
+        "lavar"
+      ],
+      [
+        "衣",
+        "yī",
+        "roupa"
+      ],
+      [
+        "机",
+        "jī",
+        "máquina"
+      ]
+    ],
+    "工厂": [
+      [
+        "工",
+        "gōng",
+        "trabalho / indústria"
+      ],
+      [
+        "厂",
+        "chǎng",
+        "fábrica"
+      ]
+    ],
+    "车间": [
+      [
+        "车",
+        "chē",
+        "veículo / torno em certos usos; integra a palavra"
+      ],
+      [
+        "间",
+        "jiān",
+        "espaço / sala"
+      ]
+    ]
+  },
+  "characters": [
+    "这",
+    "工"
+  ],
+  "phrases": {
+    "ask": {
+      "tokens": [
+        [
+          "这",
+          "zhè"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "洗衣机",
+          "xǐyījī"
+        ],
+        [
+          "吗",
+          "ma"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Zhè shì xǐyījī ma?",
+      "pt": "Isto é uma lavadora?"
+    },
+    "this": {
+      "tokens": [
+        [
+          "这",
+          "zhè"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "洗衣机",
+          "xǐyījī"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Zhè shì xǐyījī.",
+      "pt": "Isto é uma lavadora."
+    },
+    "that": {
+      "tokens": [
+        [
+          "那",
+          "nà"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "洗衣机",
+          "xǐyījī"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Nà shì xǐyījī.",
+      "pt": "Aquilo é uma lavadora."
+    },
+    "factory": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "在",
+          "zài"
+        ],
+        [
+          "工厂",
+          "gōngchǎng"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ zài gōngchǎng.",
+      "pt": "Estou na fábrica."
+    },
+    "inside": {
+      "tokens": [
+        [
+          "洗衣机",
+          "xǐyījī"
+        ],
+        [
+          "在",
+          "zài"
+        ],
+        [
+          "车间",
+          "chējiān"
+        ],
+        [
+          "里",
+          "lǐ"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Xǐyījī zài chējiān lǐ.",
+      "pt": "A lavadora está dentro do setor de produção."
+    },
+    "workshop": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "在",
+          "zài"
+        ],
+        [
+          "车间",
+          "chējiān"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ zài chējiān.",
+      "pt": "Estou no setor de produção."
+    },
+    "askshop": {
+      "tokens": [
+        [
+          "那",
+          "nà"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "车间",
+          "chējiān"
+        ],
+        [
+          "吗",
+          "ma"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nà shì chējiān ma?",
+      "pt": "Aquele é o setor de produção?"
+    },
+    "yesshop": {
+      "tokens": [
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "，",
+          ""
+        ],
+        [
+          "那",
+          "nà"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "车间",
+          "chējiān"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shì, nà shì chējiān.",
+      "pt": "Sim, aquele é o setor de produção."
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "这",
+        "那",
+        "是",
+        "洗衣机",
+        "吗"
+      ],
+      "rule": "这 indica algo próximo; 那 indica algo mais distante. 是 identifica o objeto. 吗 permite confirmar uma identificação.",
+      "examples": [
+        "ask",
+        "this",
+        "that"
+      ],
+      "identify": {
+        "word": "洗衣机",
+        "options": [
+          "lavadora",
+          "refeitório",
+          "ferramenta"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioPhrase": "that",
+        "options": [
+          [
+            "这",
+            "是",
+            "洗衣机"
+          ],
+          [
+            "那",
+            "是",
+            "洗衣机"
+          ],
+          [
+            "这",
+            "是",
+            "洗衣机",
+            "吗"
+          ]
+        ],
+        "correct": 1
+      },
+      "build": "ask",
+      "compare": [
+        {
+          "audio": "this",
+          "text": "this",
+          "correct": true
+        },
+        {
+          "audio": "that",
+          "text": "this",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "工厂",
+        "车间",
+        "在",
+        "里",
+        "我"
+      ],
+      "rule": "在 indica localização antes do lugar. Com 里 depois do lugar, enfatiza-se que está dentro dele.",
+      "examples": [
+        "factory",
+        "inside",
+        "workshop"
+      ],
+      "identify": {
+        "word": "车间",
+        "options": [
+          "fábrica inteira",
+          "setor de produção",
+          "lavadora"
+        ],
+        "correct": 1
+      },
+      "listen": {
+        "audioPhrase": "inside",
+        "options": [
+          [
+            "我",
+            "在",
+            "工厂"
+          ],
+          [
+            "洗衣机",
+            "在",
+            "车间",
+            "里"
+          ],
+          [
+            "我",
+            "在",
+            "车间"
+          ]
+        ],
+        "correct": 1
+      },
+      "build": "inside",
+      "compare": [
+        {
+          "audio": "inside",
+          "text": "inside",
+          "correct": true
+        },
+        {
+          "audio": "factory",
+          "text": "workshop",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "ask"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "this"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "askshop"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "yesshop"
+    }
+  ],
+  "contextWords": []
+}

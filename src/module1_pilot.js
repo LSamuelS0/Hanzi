@@ -41,9 +41,11 @@ function pilotBind(root,l){
 }
 async function pilotAudio(text,button){
   if(button.disabled)return false;
+  if(recOn||starting){const status=button.closest(".stepcard")?.querySelector("[data-audio-state]");if(status)status.textContent="Encerre a gravação antes de ouvir o modelo.";return false;}
   button.disabled=true;const old=button.textContent;button.textContent="Reproduzindo…";
   let ok=false, timer;
-  try{ok=await Promise.race([saySentence(text),new Promise(r=>timer=setTimeout(()=>r(false),15000))]);}
+  try{const promise=saySentence(text,false,true),gen=audioEpoch;ok=await Promise.race([promise,new Promise(r=>timer=setTimeout(()=>{if(gen===audioEpoch)stopAll();r(false);},15000))]);}
+  catch(e){ok=false;}
   finally{clearTimeout(timer);button.disabled=false;button.textContent=old;}
   const st=button.closest(".stepcard")?.querySelector("[data-audio-state]");
   if(st)st.textContent=ok?"Áudio reproduzido.":"Áudio indisponível. Verifique a voz em mandarim do dispositivo e tente novamente.";
@@ -68,18 +70,25 @@ function pilotSteps(l,u){
 function pilotGrade(ok,feedback){
   SS.ok+=ok?1:0;if(ok)SS.xp+=10;
   S.log.unshift({id:"l"+SS.l.id,h:SS.l.t,m:SS.u.t,ok,t:Date.now()});S.log=S.log.slice(0,200);save();
-  barState(ok?"good":"bad",'<div class="fbt">'+(ok?"Muito bem!":"Vamos revisar.")+'</div><div class="fbi">'+esc(feedback)+'</div>',"Continuar",nextStep);
+  barState(ok?"good":"bad",'<div class="fbt">'+(ok?"Resposta correta!":"Resposta incorreta — vamos revisar.")+'</div><div class="fbi">'+esc(feedback)+'</div>',"Continuar",nextStep);
 }
 function pilotOptions(root,options,correct,feedback){
-  const buttons=[...root.querySelectorAll("[data-pchoice]")];
-  buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach((x,j)=>{x.disabled=true;if(j===correct)x.classList.add("right");});if(i!==correct)b.classList.add("wrong");pilotGrade(i===correct,feedback);});
+  const buttons=[...root.querySelectorAll("[data-pchoice]")];root.dataset.pilotAnswered="0";
+  buttons.forEach((b,i)=>b.onclick=()=>{
+    if(root.dataset.pilotAnswered==="1"||b.disabled)return;
+    root.dataset.pilotAnswered="1";const skip=root.querySelector("[data-skip]");if(skip)skip.hidden=true;
+    buttons.forEach((x,j)=>{x.disabled=true;if(j===correct)x.classList.add("right");});if(i!==correct)b.classList.add("wrong");pilotGrade(i===correct,feedback);
+  });
 }
 function pilotStatus(){return '<div class="small" role="status" data-audio-state></div><div class="small">Áudio do acervo ou voz do dispositivo; não é avaliação automática de pronúncia.</div>';}
 function pilotBlockAudio(root,text){
   const play=root.querySelector("[data-play]"),skip=root.querySelector("[data-skip]"),choices=root.querySelectorAll("[data-pchoice]");
   choices.forEach(b=>b.disabled=true);
-  play.onclick=async()=>{const ss=SS,step=SS.steps[SS.i];const ok=await pilotAudio(text,play);if(!SS||SS!==ss||SS.steps[SS.i]!==step)return;if(ok){choices.forEach(b=>b.disabled=false);skip.hidden=true;}else skip.hidden=false;};
-  skip.onclick=()=>{SS.scored=Math.max(0,SS.scored-1);nextStep();};
+  play.onclick=async()=>{const ss=SS,step=SS.steps[SS.i];const ok=await pilotAudio(text,play);if(!SS||SS!==ss||SS.steps[SS.i]!==step||root.dataset.pilotAnswered==="1")return;if(ok){choices.forEach(b=>b.disabled=false);skip.hidden=true;}else skip.hidden=false;};
+  skip.onclick=()=>{if(skip.hidden||root.dataset.pilotAnswered==="1")return;root.dataset.pilotAnswered="1";SS.scored=Math.max(0,SS.scored-1);nextStep();};
+}
+function pilotBuildMatches(p,answer){
+  return answer===p.tokens.filter(([w,py])=>py).map(t=>t[0]).join("")||(p.alternatives||[]).some(a=>a.join("")===answer);
 }
 function renderPilot(s){
   const l=SS.l,root=$("sesBody"),d=l.pilot;
@@ -99,20 +108,20 @@ function renderPilot(s){
     pilotOptions(root,q.options,q.correct,q.audioWord?pilotInfo(q.audioWord)[1]:pilotPhrase(l,q.audioPhrase).pt);pilotBlockAudio(root,sound);return;
   }
   if(s.pilot==="build"){
-    const p=pilotPhrase(l,s.data),tokens=p.tokens.filter(([w])=>!PUNCT.test(w)),order=shuffle(tokens.map((_,i)=>i)),chosen=[];
+    const p=pilotPhrase(l,s.data),tokens=p.tokens.filter(([w,py])=>py),order=shuffle(tokens.map((_,i)=>i)),chosen=[];
     root.innerHTML='<div class="stepcard"><div class="kicker">Monte a frase</div><div class="ptbig">'+esc(p.pt)+'</div><div class="build pilot-line" id="pbChosen"></div><div class="pilot-options" id="pbPool">'+order.map(i=>'<div class="pilot-option">'+pilotToken(...tokens[i])+'<button class="opt" data-padd="'+i+'">Adicionar</button></div>').join("")+'</div></div>';
     let done=false;
     function sync(){ $("pbChosen").innerHTML=chosen.map((i,j)=>'<div>'+pilotToken(...tokens[i])+'<button class="play sm" data-prm="'+j+'">Remover</button></div>').join("");
       root.querySelectorAll("[data-prm]").forEach(b=>b.onclick=()=>{if(done)return;chosen.splice(+b.dataset.prm,1);sync();});
       root.querySelectorAll("[data-padd]").forEach(b=>b.disabled=done||chosen.includes(+b.dataset.padd));
-      barState("","","Conferir",chosen.length===tokens.length?()=>{done=true;root.querySelectorAll("[data-prm],[data-padd]").forEach(b=>b.disabled=true);const answer=chosen.map(i=>tokens[i][0]).join("");pilotGrade(answer===tokens.map(t=>t[0]).join("")||(p.alternatives||[]).some(a=>a.join("")===answer),p.p+" — "+p.pt);}:null);
+      barState("","","Conferir",chosen.length===tokens.length?()=>{if(done)return;done=true;root.querySelectorAll("[data-prm],[data-padd]").forEach(b=>b.disabled=true);const answer=chosen.map(i=>tokens[i][0]).join("");pilotGrade(pilotBuildMatches(p,answer),p.p+" — "+p.pt);}:null);
     }
     root.querySelectorAll("[data-padd]").forEach(b=>b.onclick=()=>{if(!done){chosen.push(+b.dataset.padd);sync();}});sync();return;
   }
   if(s.pilot==="compare"){
     const q=s.data,a=pilotPhrase(l,q.audio),p=pilotPhrase(l,q.text);
     root.innerHTML='<div class="stepcard"><div class="kicker">Verdadeiro ou falso?</div><p>O áudio corresponde exatamente à frase escrita?</p>'+pilotLine(p)+'<button class="play" data-play>▶ Ouvir</button>'+pilotStatus()+'<div class="opts"><button class="opt" data-pchoice>Verdadeiro</button><button class="opt" data-pchoice>Falso</button></div><button class="btn" data-skip hidden>Áudio indisponível — seguir sem avaliar</button></div>';
-    pilotOptions(root,[true,false],q.correct?0:1,"Áudio: "+a.p+" — "+a.pt+" | Texto: "+p.p+" — "+p.pt);pilotBlockAudio(root,pilotText(a));return;
+    pilotOptions(root,[true,false],q.correct?0:1,"Gabarito: "+(q.correct?"Verdadeiro":"Falso")+". Áudio: "+a.p+" — "+a.pt+" | Texto: "+p.p+" — "+p.pt);pilotBlockAudio(root,pilotText(a));return;
   }
   if(s.pilot==="dialogue"){
     const name=role=>d.dialogue.find(x=>x.role===role)?.name||role;const labels={listen:"Ouça a conversa inteira",A:"Você é "+name("A")+" — fale as falas de A",B:"Você é "+name("B")+" — fale as falas de B",both:"Agora fale todas as falas"};
@@ -121,12 +130,12 @@ function renderPilot(s){
     root.querySelectorAll("[data-dialog-practice]").forEach(b=>b.onclick=()=>{
       cancelRec();stopAll();const p=pilotPhrase(l,b.dataset.dialogPractice),panel=$("pilotSpeechPanel");
       const t=makeTarget({k:"sent",h:pilotText(p),p:p.p,m:p.pt});
-      panel.innerHTML='<div class="panel"><h3>Pratique esta fala</h3>'+pilotLine(p)+'<div class="small">'+esc(p.pt)+'</div><div id="pilotMic">'+micHtml()+'</div><div id="pilotSpeechResult"></div></div>';
+      panel.innerHTML='<div class="panel"><h3>Pratique esta fala</h3>'+pilotLine(p)+'<div class="small">'+esc(p.pt)+'</div><button class="play" id="pilotModel">▶ Ouvir modelo</button><div id="pilotMic">'+micHtml()+'</div><div id="pilotSpeechResult"></div></div>';
       MIC={root:$("pilotMic"),t,onResult:(tt,you)=>{
         $("pilotSpeechResult").innerHTML=speechAssessmentHtml(tt,you)+'<button class="play" id="pilotMine">▶ Minha voz</button>';
         $("pilotMine").onclick=playMine;
       }};
-      bindMic($("pilotMic"));panel.scrollIntoView({block:"center",behavior:"smooth"});
+      bindMic($("pilotMic"));if($("pilotModel"))$("pilotModel").onclick=()=>pilotAudio(pilotText(p),$("pilotModel"));panel.scrollIntoView({block:"center",behavior:"smooth"});
     });
     const all=root.querySelector("[data-dialog-all]");if(all)all.onclick=async()=>{const session=SS;for(const line of d.dialogue){if(SS!==session||SS.steps[SS.i]!==s)break;const ok=await pilotAudio(pilotText(pilotPhrase(l,line.phrase)),all);if(!ok)break;}};barState("","",s.mode==="listen"?"Praticar papel A":s.mode==="A"?"Pratiquei A":s.mode==="B"?"Pratiquei B":"Pratiquei os dois papéis",nextStep);return;
   }

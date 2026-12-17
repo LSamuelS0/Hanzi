@@ -1,0 +1,469 @@
+{
+  "id": 78,
+  "title": "Identificar componentes de lavadoras",
+  "goal": "Perguntar o nome de componentes e distinguir peças básicas em mandarim.",
+  "context": "No setor de lavadoras, Lucas e Li observam cartões ilustrativos de componentes. Os nomes são genéricos e não especificações de modelos da empresa.",
+  "words": {
+    "这": [
+      "zhè",
+      "isto / este",
+      "Indica objeto próximo."
+    ],
+    "是": [
+      "shì",
+      "ser",
+      "Identifica o objeto."
+    ],
+    "什么": [
+      "shénme",
+      "o quê / qual",
+      "Pergunta por uma informação."
+    ],
+    "电机": [
+      "diànjī",
+      "motor elétrico",
+      "Nome genérico do motor."
+    ],
+    "水泵": [
+      "shuǐbèng",
+      "bomba de água",
+      "Nome genérico; não especifica a função da bomba."
+    ],
+    "零件": [
+      "língjiàn",
+      "peça / componente",
+      "Componente de um conjunto."
+    ],
+    "内桶": [
+      "nèitǒng",
+      "cesto interno / cuba interna",
+      "Nome genérico do recipiente interno; nomenclatura exata varia conforme o modelo."
+    ],
+    "控制板": [
+      "kòngzhìbǎn",
+      "placa de controle",
+      "Placa associada ao controle do aparelho."
+    ],
+    "外壳": [
+      "wàiké",
+      "carcaça / invólucro externo",
+      "Parte externa, em sentido genérico."
+    ],
+    "那": [
+      "nà",
+      "aquilo / aquele",
+      "Indica objeto mais distante."
+    ]
+  },
+  "parts": {
+    "什么": [
+      [
+        "什",
+        "shén",
+        "elemento interrogativo"
+      ],
+      [
+        "么",
+        "me",
+        "elemento da expressão interrogativa"
+      ]
+    ],
+    "电机": [
+      [
+        "电",
+        "diàn",
+        "eletricidade"
+      ],
+      [
+        "机",
+        "jī",
+        "máquina / mecanismo"
+      ]
+    ],
+    "水泵": [
+      [
+        "水",
+        "shuǐ",
+        "água"
+      ],
+      [
+        "泵",
+        "bèng",
+        "bomba"
+      ]
+    ],
+    "零件": [
+      [
+        "零",
+        "líng",
+        "avulso / separado neste composto"
+      ],
+      [
+        "件",
+        "jiàn",
+        "peça / item"
+      ]
+    ],
+    "内桶": [
+      [
+        "内",
+        "nèi",
+        "interno"
+      ],
+      [
+        "桶",
+        "tǒng",
+        "recipiente / balde"
+      ]
+    ],
+    "控制板": [
+      [
+        "控",
+        "kòng",
+        "controlar"
+      ],
+      [
+        "制",
+        "zhì",
+        "regular / controlar"
+      ],
+      [
+        "板",
+        "bǎn",
+        "placa"
+      ]
+    ],
+    "外壳": [
+      [
+        "外",
+        "wài",
+        "externo"
+      ],
+      [
+        "壳",
+        "ké",
+        "casca / invólucro"
+      ]
+    ]
+  },
+  "characters": [
+    "电",
+    "水"
+  ],
+  "phrases": {
+    "ask": {
+      "tokens": [
+        [
+          "这",
+          "zhè"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "什么",
+          "shénme"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Zhè shì shénme?",
+      "pt": "O que é isto?"
+    },
+    "motor": {
+      "tokens": [
+        [
+          "这",
+          "zhè"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "电机",
+          "diànjī"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Zhè shì diànjī.",
+      "pt": "Isto é um motor elétrico."
+    },
+    "pump": {
+      "tokens": [
+        [
+          "这",
+          "zhè"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "水泵",
+          "shuǐbèng"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Zhè shì shuǐbèng.",
+      "pt": "Isto é uma bomba de água."
+    },
+    "askpart": {
+      "tokens": [
+        [
+          "那",
+          "nà"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "什么",
+          "shénme"
+        ],
+        [
+          "零件",
+          "língjiàn"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nà shì shénme língjiàn?",
+      "pt": "Que peça é aquela?"
+    },
+    "control": {
+      "tokens": [
+        [
+          "那",
+          "nà"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "控制板",
+          "kòngzhìbǎn"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Nà shì kòngzhìbǎn.",
+      "pt": "Aquilo é uma placa de controle."
+    },
+    "tub": {
+      "tokens": [
+        [
+          "那",
+          "nà"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "内桶",
+          "nèitǒng"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Nà shì nèitǒng.",
+      "pt": "Aquilo é o cesto interno."
+    },
+    "case": {
+      "tokens": [
+        [
+          "这",
+          "zhè"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "外壳",
+          "wàiké"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Zhè shì wàiké.",
+      "pt": "Isto é uma carcaça."
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "这",
+        "是",
+        "什么",
+        "电机",
+        "水泵"
+      ],
+      "rule": "Use 这是 para identificar uma peça próxima; 什么 pergunta qual é o objeto. 电机 e 水泵 são componentes distintos.",
+      "examples": [
+        "ask",
+        "motor",
+        "pump"
+      ],
+      "identify": {
+        "word": "电机",
+        "options": [
+          "motor elétrico",
+          "bomba de água",
+          "carcaça"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioPhrase": "pump",
+        "options": [
+          [
+            "这",
+            "是",
+            "电机"
+          ],
+          [
+            "这",
+            "是",
+            "水泵"
+          ],
+          [
+            "这",
+            "是",
+            "什么"
+          ]
+        ],
+        "correct": 1
+      },
+      "build": "motor",
+      "compare": [
+        {
+          "audio": "pump",
+          "text": "pump",
+          "correct": true
+        },
+        {
+          "audio": "motor",
+          "text": "pump",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "零件",
+        "内桶",
+        "控制板",
+        "外壳",
+        "那"
+      ],
+      "rule": "Use 那 para um objeto mais distante. Pergunte 那是什么零件 e responda com o nome da peça. Os termos são genéricos; confirme os nomes usados na fábrica.",
+      "examples": [
+        "askpart",
+        "control",
+        "tub",
+        "case"
+      ],
+      "identify": {
+        "word": "控制板",
+        "options": [
+          "cesto interno",
+          "placa de controle",
+          "carcaça"
+        ],
+        "correct": 1
+      },
+      "listen": {
+        "audioPhrase": "control",
+        "options": [
+          [
+            "那",
+            "是",
+            "内桶"
+          ],
+          [
+            "那",
+            "是",
+            "控制板"
+          ],
+          [
+            "这",
+            "是",
+            "外壳"
+          ]
+        ],
+        "correct": 1
+      },
+      "build": "askpart",
+      "compare": [
+        {
+          "audio": "control",
+          "text": "control",
+          "correct": true
+        },
+        {
+          "audio": "tub",
+          "text": "control",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "ask"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "motor"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "askpart"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "control"
+    }
+  ],
+  "newWords": [
+    "电机",
+    "水泵",
+    "内桶",
+    "控制板"
+  ],
+  "reviewWords": [
+    "这",
+    "是",
+    "什么",
+    "零件",
+    "外壳",
+    "那"
+  ],
+  "contextWords": []
+}

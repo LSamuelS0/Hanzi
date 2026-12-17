@@ -1,0 +1,403 @@
+{
+  "id": 76,
+  "title": "Pedir repetição, esclarecer e informar status",
+  "goal": "Pedir para repetir devagar, indicar compreensão e informar conclusão da tarefa.",
+  "context": "Li informa a Lucas o status de uma atividade na Midea; Lucas pede que Li repita mais devagar e confirma que entendeu.",
+  "words": {
+    "听": [
+      "tīng",
+      "ouvir / escutar",
+      "Pode ser combinado com complemento de resultado, como 懂."
+    ],
+    "懂": [
+      "dǒng",
+      "compreender",
+      "Em 听懂 indica que se entendeu o que foi ouvido."
+    ],
+    "听懂": [
+      "tīngdǒng",
+      "entender o que se ouve",
+      "Verbo 听 seguido do complemento de resultado 懂, formando uma unidade de significado."
+    ],
+    "没有": [
+      "méiyǒu",
+      "não ter / não haver",
+      "Nega 有; também pode negar ocorrência anterior de ação."
+    ],
+    "了": [
+      "le",
+      "partícula de mudança / realização",
+      "Neste contexto sinaliza que a situação agora mudou ou que uma tarefa foi concluída."
+    ],
+    "再": [
+      "zài",
+      "novamente",
+      "Antes do verbo, indica repetição ou outra ocorrência."
+    ],
+    "说": [
+      "shuō",
+      "falar / dizer",
+      "Verbo de comunicação oral."
+    ],
+    "慢": [
+      "màn",
+      "devagar / lento",
+      "Com 说 e 一点, pede que alguém fale mais devagar."
+    ],
+    "一点": [
+      "yìdiǎn",
+      "um pouco",
+      "Expressão de grau pequeno; 一 muda para yì antes do terceiro tom de 点."
+    ],
+    "完成": [
+      "wánchéng",
+      "concluir / finalizar",
+      "Indica conclusão de uma tarefa."
+    ]
+  },
+  "newWords": [
+    "听",
+    "懂",
+    "听懂",
+    "了",
+    "再",
+    "慢",
+    "完成"
+  ],
+  "reviewWords": [
+    "没有",
+    "说",
+    "一点"
+  ],
+  "parts": {
+    "没有": [
+      [
+        "没",
+        "méi",
+        "não"
+      ],
+      [
+        "有",
+        "yǒu",
+        "ter / haver"
+      ]
+    ],
+    "一点": [
+      [
+        "一",
+        "yī",
+        "um (yì antes de diǎn)"
+      ],
+      [
+        "点",
+        "diǎn",
+        "ponto / pequena quantidade"
+      ]
+    ],
+    "完成": [
+      [
+        "完",
+        "wán",
+        "terminar / completo"
+      ],
+      [
+        "成",
+        "chéng",
+        "realizar / completar"
+      ]
+    ],
+    "听懂": [
+      [
+        "听",
+        "tīng",
+        "ouvir / escutar"
+      ],
+      [
+        "懂",
+        "dǒng",
+        "entender"
+      ]
+    ]
+  },
+  "characters": [
+    "听",
+    "懂"
+  ],
+  "phrases": {
+    "no_understand": {
+      "tokens": [
+        [
+          "没有",
+          "méiyǒu"
+        ],
+        [
+          "听懂",
+          "tīngdǒng"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Méiyǒu tīngdǒng.",
+      "pt": "Não entendi o que ouvi."
+    },
+    "ask_understood": {
+      "tokens": [
+        [
+          "听懂",
+          "tīngdǒng"
+        ],
+        [
+          "没有",
+          "méiyǒu"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Tīngdǒng méiyǒu?",
+      "pt": "Entendeu o que ouviu?"
+    },
+    "repeat": {
+      "tokens": [
+        [
+          "再",
+          "zài"
+        ],
+        [
+          "说",
+          "shuō"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Zài shuō.",
+      "pt": "Diga de novo."
+    },
+    "repeat_slow": {
+      "tokens": [
+        [
+          "再",
+          "zài"
+        ],
+        [
+          "说",
+          "shuō"
+        ],
+        [
+          "慢",
+          "màn"
+        ],
+        [
+          "一点",
+          "yìdiǎn"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Zài shuō màn yìdiǎn.",
+      "pt": "Diga de novo mais devagar, por favor."
+    },
+    "understood": {
+      "tokens": [
+        [
+          "听懂",
+          "tīngdǒng"
+        ],
+        [
+          "了",
+          "le"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Tīngdǒng le.",
+      "pt": "Entendi."
+    },
+    "done": {
+      "tokens": [
+        [
+          "完成",
+          "wánchéng"
+        ],
+        [
+          "了",
+          "le"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wánchéng le.",
+      "pt": "Está concluído."
+    },
+    "not_done": {
+      "tokens": [
+        [
+          "没有",
+          "méiyǒu"
+        ],
+        [
+          "完成",
+          "wánchéng"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Méiyǒu wánchéng.",
+      "pt": "Não está concluído."
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "听",
+        "懂",
+        "听懂",
+        "没有",
+        "了"
+      ],
+      "rule": "听 significa ouvir e 懂 significa entender. A combinação 听懂 significa entender o que se ouviu. 没有 antes da ação nega o resultado; 了 indica que agora houve compreensão.",
+      "examples": [
+        "ask_understood",
+        "no_understand",
+        "understood"
+      ],
+      "identify": {
+        "word": "懂",
+        "options": [
+          "entender",
+          "ouvir",
+          "falar"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioPhrase": "no_understand",
+        "options": [
+          [
+            "听懂",
+            "没有"
+          ],
+          [
+            "没有",
+            "听懂"
+          ],
+          [
+            "听懂",
+            "了"
+          ]
+        ],
+        "correct": 1
+      },
+      "build": "no_understand",
+      "compare": [
+        {
+          "audio": "understood",
+          "text": "understood",
+          "correct": true
+        },
+        {
+          "audio": "no_understand",
+          "text": "understood",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "再",
+        "说",
+        "慢",
+        "一点",
+        "完成"
+      ],
+      "rule": "再 antes de 说 pede repetição; diga 再说慢一点 para pedir que um colega repita mais devagar. A partícula 了 em 完成了 informa que a tarefa está concluída; 没有完成 indica que ainda não foi concluída.",
+      "examples": [
+        "repeat",
+        "repeat_slow",
+        "done",
+        "not_done"
+      ],
+      "identify": {
+        "word": "完成",
+        "options": [
+          "concluir",
+          "repetir",
+          "ouvir"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioPhrase": "done",
+        "options": [
+          [
+            "听懂",
+            "了"
+          ],
+          [
+            "没有",
+            "完成"
+          ],
+          [
+            "完成",
+            "了"
+          ]
+        ],
+        "correct": 2
+      },
+      "build": "done",
+      "compare": [
+        {
+          "audio": "understood",
+          "text": "understood",
+          "correct": true
+        },
+        {
+          "audio": "not_done",
+          "text": "done",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "done"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "no_understand"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "repeat_slow"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "done"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "understood"
+    }
+  ],
+  "contextWords": []
+}

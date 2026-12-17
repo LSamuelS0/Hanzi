@@ -1,5 +1,5 @@
 """Regression of every new-style M1 lesson, without network/audio claims."""
-import json,sys,unittest
+import json,sys,unittest,re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"src"))
@@ -7,7 +7,9 @@ from integrate_module1 import load_lessons,integrate_module1
 class Module1(unittest.TestCase):
     def test_content(self):
         data=load_lessons()
-        self.assertEqual([d["id"] for d in data],list(range(54,58)))
+        self.assertEqual([d["id"] for d in data],list(range(54,80)))
+        all_words=set()
+        def sound_key(p):return re.sub(r"[\s\W_]","",p.lower())
         for d in data:
             with self.subTest(lesson=d["id"]):
                 words=d["words"];seen=set()
@@ -16,6 +18,9 @@ class Module1(unittest.TestCase):
                     groups=[set(d.get(k,[])) for k in ("newWords","reviewWords","contextWords")]
                     self.assertEqual(set.union(*groups),set(words))
                     self.assertEqual(sum(map(len,groups)),len(words))
+                    self.assertEqual(groups[0],set(words)-groups[2]-all_words)
+                    self.assertEqual(groups[1],(set(words)-groups[2])&all_words)
+                    all_words.update(groups[0])
                 for b in d["blocks"]:
                     self.assertTrue(3<=len(b["words"])<=5)
                     self.assertTrue(set(b["words"])<=set(words))
@@ -26,6 +31,12 @@ class Module1(unittest.TestCase):
                     opts=["".join(x) if isinstance(x,list) else x for x in q["options"]]
                     self.assertEqual(opts[q["correct"]],sound)
                     self.assertEqual(len(opts),len(set(opts)))
+                    def read_option(opt):
+                        tokens=opt if isinstance(opt,list) else [opt]
+                        for phrase in d["phrases"].values():
+                            if [w for w,py in phrase["tokens"] if py]==tokens:return sound_key(phrase["p"])
+                        return sound_key("".join(words[w][0] for w in tokens))
+                    self.assertEqual(len(q["options"]),len({read_option(op) for op in q["options"]}),"homófonos nas alternativas de escuta")
                     for opt in q["options"]:
                         self.assertTrue(set(opt if isinstance(opt,list) else [opt])<=seen)
                     keys=b["examples"]+[b["build"]]
@@ -34,6 +45,7 @@ class Module1(unittest.TestCase):
                         keys.extend([item["audio"],item["text"]])
                         a=d["phrases"][item["audio"]]["tokens"];t=d["phrases"][item["text"]]["tokens"]
                         self.assertEqual([w for w,py in a if py]==[w for w,py in t if py],item["correct"])
+                        self.assertEqual(sound_key(d["phrases"][item["audio"]]["p"])==sound_key(d["phrases"][item["text"]]["p"]),item["correct"],"V/F deve ser distinguível pelo som")
                     for key in keys:
                         self.assertTrue(all(w in seen for w,py in d["phrases"][key]["tokens"] if py),key)
                 for p in d["phrases"].values():
@@ -50,11 +62,12 @@ class Module1(unittest.TestCase):
                 # Verify selected characters exist in the source corpus (root stroke file
                 # may be a partial test fixture locally; production asset is unchanged).
                 self.assertTrue(all(any(c in w for w in words) for c in d["characters"]))
+        self.assertGreaterEqual(len(all_words),120)
     def test_integrated(self):
         raw=json.loads((ROOT/"src/ctest.json").read_text());old=[l["id"] for l in raw["lessons"]]
         c=integrate_module1(raw)
-        self.assertEqual([l["id"] for l in c["lessons"]],list(range(54,58))+old)
-        self.assertEqual(c["modules"][0]["ids"][:4],list(range(54,58)))
+        self.assertEqual([l["id"] for l in c["lessons"]],list(range(54,80))+old)
+        self.assertEqual(c["modules"][0]["ids"][:26],list(range(54,80)))
         self.assertEqual(len(set(l["id"] for l in c["lessons"])),len(c["lessons"]))
         for d in load_lessons():
             self.assertTrue(set(d["words"])<=c["pilotLexicon"].keys())

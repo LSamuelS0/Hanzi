@@ -1,0 +1,479 @@
+{
+  "id": 74,
+  "title": "Identificar problemas e necessidade de reparo",
+  "goal": "Perguntar se uma peça apresenta problema e entender se precisa de verificação ou reparo.",
+  "context": "Na inspeção da Midea, Lucas pergunta a Li se uma peça tem problema. A conversa ilustra a comunicação de status, não uma decisão operacional de segurança.",
+  "words": {
+    "这个": [
+      "zhège",
+      "este / esta",
+      "Indica um objeto próximo; 个 integra a expressão demonstrativa."
+    ],
+    "零件": [
+      "língjiàn",
+      "peça / componente",
+      "Componente de um produto; termo genérico."
+    ],
+    "有": [
+      "yǒu",
+      "ter / haver",
+      "Indica posse ou existência de algo."
+    ],
+    "问题": [
+      "wèntí",
+      "problema / questão",
+      "Na inspeção, pode indicar um problema identificado; não significa automaticamente defeito confirmado."
+    ],
+    "吗": [
+      "ma",
+      "partícula interrogativa",
+      "No fim de frase afirmativa, forma pergunta de sim ou não."
+    ],
+    "没有": [
+      "méiyǒu",
+      "não ter / não haver",
+      "Nega 有; também pode negar ocorrência anterior de ação."
+    ],
+    "检查": [
+      "jiǎnchá",
+      "verificar / inspecionar",
+      "Verificação ou inspeção genérica."
+    ],
+    "维修": [
+      "wéixiū",
+      "reparar / manutenção corretiva",
+      "Reparo ou manutenção, sem especificar como realizá-los."
+    ],
+    "需要": [
+      "xūyào",
+      "precisar de / ser necessário",
+      "Expressa necessidade."
+    ],
+    "我": [
+      "wǒ",
+      "eu / me",
+      "Pronome de quem fala."
+    ]
+  },
+  "newWords": [
+    "这个",
+    "问题",
+    "没有",
+    "检查",
+    "维修"
+  ],
+  "reviewWords": [
+    "零件",
+    "有",
+    "吗",
+    "需要",
+    "我"
+  ],
+  "parts": {
+    "这个": [
+      [
+        "这",
+        "zhè",
+        "este"
+      ],
+      [
+        "个",
+        "gè",
+        "classificador; ge, tom neutro na expressão"
+      ]
+    ],
+    "零件": [
+      [
+        "零",
+        "líng",
+        "avulso / separado, conforme o contexto"
+      ],
+      [
+        "件",
+        "jiàn",
+        "item / peça"
+      ]
+    ],
+    "问题": [
+      [
+        "问",
+        "wèn",
+        "perguntar"
+      ],
+      [
+        "题",
+        "tí",
+        "questão / assunto"
+      ]
+    ],
+    "没有": [
+      [
+        "没",
+        "méi",
+        "não"
+      ],
+      [
+        "有",
+        "yǒu",
+        "ter / haver"
+      ]
+    ],
+    "检查": [
+      [
+        "检",
+        "jiǎn",
+        "verificar"
+      ],
+      [
+        "查",
+        "chá",
+        "examinar"
+      ]
+    ],
+    "维修": [
+      [
+        "维",
+        "wéi",
+        "manter / preservar"
+      ],
+      [
+        "修",
+        "xiū",
+        "reparar"
+      ]
+    ],
+    "需要": [
+      [
+        "需",
+        "xū",
+        "necessitar"
+      ],
+      [
+        "要",
+        "yào",
+        "querer / precisar"
+      ]
+    ]
+  },
+  "characters": [
+    "这",
+    "件",
+    "我"
+  ],
+  "phrases": {
+    "ask_issue": {
+      "tokens": [
+        [
+          "这个",
+          "zhège"
+        ],
+        [
+          "零件",
+          "língjiàn"
+        ],
+        [
+          "有",
+          "yǒu"
+        ],
+        [
+          "问题",
+          "wèntí"
+        ],
+        [
+          "吗",
+          "ma"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Zhège língjiàn yǒu wèntí ma?",
+      "pt": "Esta peça tem algum problema?"
+    },
+    "issue": {
+      "tokens": [
+        [
+          "这个",
+          "zhège"
+        ],
+        [
+          "零件",
+          "língjiàn"
+        ],
+        [
+          "有",
+          "yǒu"
+        ],
+        [
+          "问题",
+          "wèntí"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Zhège língjiàn yǒu wèntí.",
+      "pt": "Esta peça tem um problema."
+    },
+    "issue_short": {
+      "tokens": [
+        [
+          "有",
+          "yǒu"
+        ],
+        [
+          "问题",
+          "wèntí"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Yǒu wèntí.",
+      "pt": "Tem um problema."
+    },
+    "no_issue": {
+      "tokens": [
+        [
+          "没有",
+          "méiyǒu"
+        ],
+        [
+          "问题",
+          "wèntí"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Méiyǒu wèntí.",
+      "pt": "Não há problema."
+    },
+    "check": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "需要",
+          "xūyào"
+        ],
+        [
+          "检查",
+          "jiǎnchá"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ xūyào jiǎnchá.",
+      "pt": "Preciso verificar."
+    },
+    "ask_repair": {
+      "tokens": [
+        [
+          "需要",
+          "xūyào"
+        ],
+        [
+          "维修",
+          "wéixiū"
+        ],
+        [
+          "吗",
+          "ma"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Xūyào wéixiū ma?",
+      "pt": "Precisa de reparo?"
+    },
+    "repair": {
+      "tokens": [
+        [
+          "需要",
+          "xūyào"
+        ],
+        [
+          "维修",
+          "wéixiū"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Xūyào wéixiū.",
+      "pt": "Precisa de reparo."
+    },
+    "check_short": {
+      "tokens": [
+        [
+          "需要",
+          "xūyào"
+        ],
+        [
+          "检查",
+          "jiǎnchá"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Xūyào jiǎnchá.",
+      "pt": "Precisa de verificação."
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "这个",
+        "零件",
+        "有",
+        "问题",
+        "吗"
+      ],
+      "rule": "Use 这个 零件 para indicar esta peça. 有 problema afirma a existência de um problema; 吗 torna a afirmação uma pergunta. Não confunda problema observado com diagnóstico confirmado.",
+      "examples": [
+        "ask_issue",
+        "issue",
+        "issue_short"
+      ],
+      "identify": {
+        "word": "零件",
+        "options": [
+          "peça",
+          "laboratório",
+          "amostra"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioPhrase": "ask_issue",
+        "options": [
+          [
+            "这个",
+            "零件",
+            "有",
+            "问题"
+          ],
+          [
+            "这个",
+            "零件",
+            "有",
+            "问题",
+            "吗"
+          ],
+          [
+            "有",
+            "问题"
+          ]
+        ],
+        "correct": 1
+      },
+      "build": "ask_issue",
+      "compare": [
+        {
+          "audio": "issue",
+          "text": "issue",
+          "correct": true
+        },
+        {
+          "audio": "ask_issue",
+          "text": "issue",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "没有",
+        "检查",
+        "维修",
+        "需要",
+        "我"
+      ],
+      "rule": "没有 nega a existência de um problema. 需要 + atividade indica que algo precisa ser feito; 检查 é verificação, 维修 é reparo. A aula não ensina como realizar o serviço.",
+      "examples": [
+        "no_issue",
+        "check",
+        "ask_repair",
+        "repair",
+        "check_short"
+      ],
+      "identify": {
+        "word": "检查",
+        "options": [
+          "encaminhar",
+          "reparar",
+          "verificar"
+        ],
+        "correct": 2
+      },
+      "listen": {
+        "audioPhrase": "no_issue",
+        "options": [
+          [
+            "需要",
+            "检查"
+          ],
+          [
+            "没有",
+            "问题"
+          ],
+          [
+            "需要",
+            "维修"
+          ]
+        ],
+        "correct": 1
+      },
+      "build": "check",
+      "compare": [
+        {
+          "audio": "ask_repair",
+          "text": "ask_repair",
+          "correct": true
+        },
+        {
+          "audio": "issue_short",
+          "text": "no_issue",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "ask_issue"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "issue_short"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "ask_repair"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "check_short"
+    }
+  ],
+  "contextWords": []
+}
