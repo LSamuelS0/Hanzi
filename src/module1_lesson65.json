@@ -1,0 +1,435 @@
+{
+  "id": 65,
+  "title": "Combinar almoço com um colega",
+  "goal": "Convidar um colega para comer e combinar horário e refeitório.",
+  "context": "Na hora do almoço, Lucas e Li combinam ir ao refeitório.",
+  "words": {
+    "你": [
+      "nǐ",
+      "você",
+      "Pronome para falar com um colega."
+    ],
+    "去": [
+      "qù",
+      "ir",
+      "Indica movimento para outro local ou atividade."
+    ],
+    "吃饭": [
+      "chīfàn",
+      "comer / fazer uma refeição",
+      "Não significa apenas comer arroz."
+    ],
+    "吗": [
+      "ma",
+      "partícula interrogativa",
+      "No fim de uma afirmação, forma pergunta de sim ou não."
+    ],
+    "我": [
+      "wǒ",
+      "eu / me",
+      "Pronome de quem fala."
+    ],
+    "一起": [
+      "yìqǐ",
+      "juntos",
+      "Indica realizar uma atividade em conjunto."
+    ],
+    "现在": [
+      "xiànzài",
+      "agora",
+      "Pode aparecer antes do verbo para indicar o momento."
+    ],
+    "食堂": [
+      "shítáng",
+      "refeitório",
+      "Local para fazer refeições."
+    ],
+    "吧": [
+      "ba",
+      "partícula de sugestão",
+      "No final, suaviza uma sugestão ou convite."
+    ],
+    "好": [
+      "hǎo",
+      "bom / está bem",
+      "Sozinho, pode indicar aceitação."
+    ]
+  },
+  "newWords": [
+    "去",
+    "吃饭",
+    "一起",
+    "现在",
+    "食堂",
+    "吧"
+  ],
+  "reviewWords": [
+    "你",
+    "吗",
+    "我",
+    "好"
+  ],
+  "parts": {
+    "吃饭": [
+      [
+        "吃",
+        "chī",
+        "comer"
+      ],
+      [
+        "饭",
+        "fàn",
+        "refeição / arroz cozido"
+      ]
+    ],
+    "一起": [
+      [
+        "一",
+        "yī",
+        "um; yì neste contexto antes de qǐ"
+      ],
+      [
+        "起",
+        "qǐ",
+        "levantar / começar; integra a expressão"
+      ]
+    ],
+    "现在": [
+      [
+        "现",
+        "xiàn",
+        "atual / aparecer"
+      ],
+      [
+        "在",
+        "zài",
+        "estar"
+      ]
+    ],
+    "食堂": [
+      [
+        "食",
+        "shí",
+        "alimento"
+      ],
+      [
+        "堂",
+        "táng",
+        "salão"
+      ]
+    ]
+  },
+  "characters": [
+    "去",
+    "饭"
+  ],
+  "phrases": {
+    "ask": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "去",
+          "qù"
+        ],
+        [
+          "吃饭",
+          "chīfàn"
+        ],
+        [
+          "吗",
+          "ma"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nǐ qù chīfàn ma?",
+      "pt": "Você vai comer?"
+    },
+    "go": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "去",
+          "qù"
+        ],
+        [
+          "吃饭",
+          "chīfàn"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ qù chīfàn.",
+      "pt": "Eu vou comer."
+    },
+    "other": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "去",
+          "qù"
+        ],
+        [
+          "吃饭",
+          "chīfàn"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Nǐ qù chīfàn.",
+      "pt": "Você vai comer."
+    },
+    "invite": {
+      "tokens": [
+        [
+          "一起",
+          "yìqǐ"
+        ],
+        [
+          "去",
+          "qù"
+        ],
+        [
+          "吃饭",
+          "chīfàn"
+        ],
+        [
+          "吧",
+          "ba"
+        ],
+        [
+          "！",
+          ""
+        ]
+      ],
+      "p": "Yìqǐ qù chīfàn ba!",
+      "pt": "Vamos comer juntos!"
+    },
+    "now": {
+      "tokens": [
+        [
+          "现在",
+          "xiànzài"
+        ],
+        [
+          "去",
+          "qù"
+        ],
+        [
+          "食堂",
+          "shítáng"
+        ],
+        [
+          "吃饭",
+          "chīfàn"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Xiànzài qù shítáng chīfàn.",
+      "pt": "Vamos agora comer no refeitório."
+    },
+    "canteen": {
+      "tokens": [
+        [
+          "一起",
+          "yìqǐ"
+        ],
+        [
+          "去",
+          "qù"
+        ],
+        [
+          "食堂",
+          "shítáng"
+        ],
+        [
+          "吧",
+          "ba"
+        ],
+        [
+          "！",
+          ""
+        ]
+      ],
+      "p": "Yìqǐ qù shítáng ba!",
+      "pt": "Vamos juntos ao refeitório!"
+    },
+    "ok": {
+      "tokens": [
+        [
+          "好",
+          "hǎo"
+        ],
+        [
+          "！",
+          ""
+        ]
+      ],
+      "p": "Hǎo!",
+      "pt": "Está bem!"
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "你",
+        "去",
+        "吃饭",
+        "吗",
+        "我"
+      ],
+      "rule": "去 + atividade indica que alguém vai realizá-la. 吗 transforma a afirmação em pergunta.",
+      "examples": [
+        "ask",
+        "go",
+        "other"
+      ],
+      "identify": {
+        "word": "吃饭",
+        "options": [
+          "ir",
+          "fazer uma refeição",
+          "perguntar"
+        ],
+        "correct": 1
+      },
+      "listen": {
+        "audioPhrase": "ask",
+        "options": [
+          [
+            "我",
+            "去",
+            "吃饭"
+          ],
+          [
+            "你",
+            "去",
+            "吃饭",
+            "吗"
+          ],
+          [
+            "你",
+            "去",
+            "吃饭"
+          ]
+        ],
+        "correct": 1
+      },
+      "build": "go",
+      "compare": [
+        {
+          "audio": "go",
+          "text": "go",
+          "correct": true
+        },
+        {
+          "audio": "other",
+          "text": "go",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "一起",
+        "现在",
+        "食堂",
+        "吧",
+        "好"
+      ],
+      "rule": "一起 indica fazer juntos; 现在 indica o momento; 吧 ao fim suaviza um convite. 好 pode expressar aceitação.",
+      "examples": [
+        "invite",
+        "now",
+        "canteen",
+        "ok"
+      ],
+      "identify": {
+        "word": "食堂",
+        "options": [
+          "refeitório",
+          "agora",
+          "fábrica"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioPhrase": "canteen",
+        "options": [
+          [
+            "一起",
+            "去",
+            "吃饭"
+          ],
+          [
+            "一起",
+            "去",
+            "食堂",
+            "吧"
+          ],
+          [
+            "现在",
+            "去",
+            "食堂",
+            "吃饭"
+          ]
+        ],
+        "correct": 1
+      },
+      "build": "invite",
+      "compare": [
+        {
+          "audio": "invite",
+          "text": "invite",
+          "correct": true
+        },
+        {
+          "audio": "now",
+          "text": "canteen",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "ask"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "go"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "canteen"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "ok"
+    }
+  ],
+  "contextWords": []
+}

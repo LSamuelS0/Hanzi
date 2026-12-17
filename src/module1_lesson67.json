@@ -1,0 +1,472 @@
+{
+  "id": 67,
+  "title": "Localizar laboratório e peças",
+  "goal": "Perguntar onde ficam o laboratório e as peças, e compreender indicações de lugar.",
+  "context": "Lucas procura o laboratório e algumas peças; Li indica as localizações.",
+  "words": {
+    "实验室": [
+      "shíyànshì",
+      "laboratório",
+      "Local de ensaios, testes ou experimentos."
+    ],
+    "在": [
+      "zài",
+      "estar em / em",
+      "Vem antes de um lugar para indicar localização."
+    ],
+    "哪里": [
+      "nǎlǐ",
+      "onde",
+      "Pergunta pela localização, sem exigir 吗."
+    ],
+    "这里": [
+      "zhèlǐ",
+      "aqui",
+      "Indica lugar próximo."
+    ],
+    "吗": [
+      "ma",
+      "partícula interrogativa",
+      "No fim de uma afirmação, forma pergunta de sim ou não."
+    ],
+    "零件": [
+      "língjiàn",
+      "peça / componente",
+      "Elemento de um conjunto ou máquina."
+    ],
+    "那里": [
+      "nàlǐ",
+      "ali / lá",
+      "Indica lugar mais distante."
+    ],
+    "你": [
+      "nǐ",
+      "você",
+      "Pronome para falar com um colega."
+    ],
+    "我": [
+      "wǒ",
+      "eu / me",
+      "Pronome de quem fala."
+    ],
+    "找": [
+      "zhǎo",
+      "procurar",
+      "Indica buscar algo ou alguém."
+    ]
+  },
+  "newWords": [
+    "实验室",
+    "哪里",
+    "这里",
+    "零件",
+    "那里",
+    "找"
+  ],
+  "reviewWords": [
+    "在",
+    "吗",
+    "你",
+    "我"
+  ],
+  "parts": {
+    "实验室": [
+      [
+        "实",
+        "shí",
+        "real / efetivo"
+      ],
+      [
+        "验",
+        "yàn",
+        "verificar / testar"
+      ],
+      [
+        "室",
+        "shì",
+        "sala"
+      ]
+    ],
+    "哪里": [
+      [
+        "哪",
+        "nǎ",
+        "qual"
+      ],
+      [
+        "里",
+        "lǐ",
+        "lugar / dentro"
+      ]
+    ],
+    "这里": [
+      [
+        "这",
+        "zhè",
+        "isto / este"
+      ],
+      [
+        "里",
+        "lǐ",
+        "lugar / dentro"
+      ]
+    ],
+    "零件": [
+      [
+        "零",
+        "líng",
+        "parte avulsa em certos usos"
+      ],
+      [
+        "件",
+        "jiàn",
+        "item / unidade"
+      ]
+    ],
+    "那里": [
+      [
+        "那",
+        "nà",
+        "aquilo / aquele"
+      ],
+      [
+        "里",
+        "lǐ",
+        "lugar / dentro"
+      ]
+    ]
+  },
+  "characters": [
+    "在",
+    "件"
+  ],
+  "phrases": {
+    "ask": {
+      "tokens": [
+        [
+          "实验室",
+          "shíyànshì"
+        ],
+        [
+          "在",
+          "zài"
+        ],
+        [
+          "哪里",
+          "nǎlǐ"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Shíyànshì zài nǎlǐ?",
+      "pt": "Onde fica o laboratório?"
+    },
+    "here": {
+      "tokens": [
+        [
+          "实验室",
+          "shíyànshì"
+        ],
+        [
+          "在",
+          "zài"
+        ],
+        [
+          "这里",
+          "zhèlǐ"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shíyànshì zài zhèlǐ.",
+      "pt": "O laboratório fica aqui."
+    },
+    "confirm": {
+      "tokens": [
+        [
+          "实验室",
+          "shíyànshì"
+        ],
+        [
+          "在",
+          "zài"
+        ],
+        [
+          "这里",
+          "zhèlǐ"
+        ],
+        [
+          "吗",
+          "ma"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Shíyànshì zài zhèlǐ ma?",
+      "pt": "O laboratório fica aqui?"
+    },
+    "askpart": {
+      "tokens": [
+        [
+          "零件",
+          "língjiàn"
+        ],
+        [
+          "在",
+          "zài"
+        ],
+        [
+          "哪里",
+          "nǎlǐ"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Língjiàn zài nǎlǐ?",
+      "pt": "Onde está a peça?"
+    },
+    "there": {
+      "tokens": [
+        [
+          "零件",
+          "língjiàn"
+        ],
+        [
+          "在",
+          "zài"
+        ],
+        [
+          "那里",
+          "nàlǐ"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Língjiàn zài nàlǐ.",
+      "pt": "A peça está ali."
+    },
+    "herepart": {
+      "tokens": [
+        [
+          "零件",
+          "língjiàn"
+        ],
+        [
+          "在",
+          "zài"
+        ],
+        [
+          "这里",
+          "zhèlǐ"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Língjiàn zài zhèlǐ.",
+      "pt": "A peça está aqui."
+    },
+    "look": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "找",
+          "zhǎo"
+        ],
+        [
+          "零件",
+          "língjiàn"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ zhǎo língjiàn.",
+      "pt": "Estou procurando a peça."
+    },
+    "lookask": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "找",
+          "zhǎo"
+        ],
+        [
+          "零件",
+          "língjiàn"
+        ],
+        [
+          "吗",
+          "ma"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nǐ zhǎo língjiàn ma?",
+      "pt": "Você está procurando a peça?"
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "实验室",
+        "在",
+        "哪里",
+        "这里",
+        "吗"
+      ],
+      "rule": "在 + lugar mostra localização. 哪里 ocupa a posição do lugar na pergunta aberta, sem 吗. Aqui, 吗 serve apenas para confirmar uma localização já mencionada.",
+      "examples": [
+        "ask",
+        "here",
+        "confirm"
+      ],
+      "identify": {
+        "word": "哪里",
+        "options": [
+          "laboratório",
+          "onde",
+          "aqui"
+        ],
+        "correct": 1
+      },
+      "listen": {
+        "audioPhrase": "ask",
+        "options": [
+          [
+            "实验室",
+            "在",
+            "这里"
+          ],
+          [
+            "实验室",
+            "在",
+            "哪里"
+          ],
+          [
+            "实验室",
+            "在",
+            "这里",
+            "吗"
+          ]
+        ],
+        "correct": 1
+      },
+      "build": "ask",
+      "compare": [
+        {
+          "audio": "here",
+          "text": "here",
+          "correct": true
+        },
+        {
+          "audio": "ask",
+          "text": "confirm",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "零件",
+        "那里",
+        "你",
+        "我",
+        "找"
+      ],
+      "rule": "找 + objeto indica o que alguém procura. 这里 significa aqui; 那里 indica ali ou lá.",
+      "examples": [
+        "askpart",
+        "there",
+        "look",
+        "lookask"
+      ],
+      "identify": {
+        "word": "零件",
+        "options": [
+          "peça / componente",
+          "laboratório",
+          "ali"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioPhrase": "there",
+        "options": [
+          [
+            "零件",
+            "在",
+            "这里"
+          ],
+          [
+            "我",
+            "找",
+            "零件"
+          ],
+          [
+            "零件",
+            "在",
+            "那里"
+          ]
+        ],
+        "correct": 2
+      },
+      "build": "there",
+      "compare": [
+        {
+          "audio": "there",
+          "text": "there",
+          "correct": true
+        },
+        {
+          "audio": "herepart",
+          "text": "there",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "ask"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "here"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "askpart"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "there"
+    }
+  ],
+  "contextWords": []
+}

@@ -1,0 +1,431 @@
+{
+  "id": 59,
+  "title": "Pessoas, cargos e responsáveis",
+  "goal": "Identificar pessoas, funções e perguntar quem é responsável por uma tarefa.",
+  "context": "No setor de produção, Lucas pergunta a Li quem acompanha uma atividade; a situação é fictícia.",
+  "words": {
+    "他": [
+      "tā",
+      "ele",
+      "Pronome masculino; soa igual a 她."
+    ],
+    "她": [
+      "tā",
+      "ela",
+      "Pronome feminino; soa igual a 他. Não distinguir os dois só pelo áudio."
+    ],
+    "是": [
+      "shì",
+      "ser",
+      "Liga uma pessoa a uma identidade, profissão ou categoria."
+    ],
+    "主管": [
+      "zhǔguǎn",
+      "supervisor(a) / responsável",
+      "Cargo de supervisão; o significado exato do cargo depende da empresa."
+    ],
+    "工程师": [
+      "gōngchéngshī",
+      "engenheiro(a)",
+      "Profissão usada no exemplo fictício, sem pressupor a função de uma pessoa real."
+    ],
+    "我": [
+      "wǒ",
+      "eu / me",
+      "Pronome da primeira pessoa."
+    ],
+    "你": [
+      "nǐ",
+      "você",
+      "Tratamento habitual entre colegas."
+    ],
+    "谁": [
+      "shéi",
+      "quem",
+      "Ocupa o lugar da pessoa na pergunta. Também se pronuncia shuí."
+    ],
+    "负责": [
+      "fùzé",
+      "ser responsável / encarregar-se",
+      "Verbo usado para indicar quem tem a responsabilidade."
+    ],
+    "吗": [
+      "ma",
+      "partícula de pergunta",
+      "No final de uma afirmação, forma pergunta de sim ou não."
+    ]
+  },
+  "newWords": [
+    "他",
+    "她",
+    "主管",
+    "谁",
+    "负责"
+  ],
+  "reviewWords": [
+    "是",
+    "工程师",
+    "我",
+    "你",
+    "吗"
+  ],
+  "contextWords": [],
+  "parts": {
+    "主管": [
+      [
+        "主",
+        "zhǔ",
+        "principal / dirigir"
+      ],
+      [
+        "管",
+        "guǎn",
+        "gerir / administrar"
+      ]
+    ],
+    "工程师": [
+      [
+        "工",
+        "gōng",
+        "trabalho / atividade industrial"
+      ],
+      [
+        "程",
+        "chéng",
+        "processo / percurso; 工程 significa engenharia / projeto"
+      ],
+      [
+        "师",
+        "shī",
+        "profissional especializado / mestre"
+      ]
+    ],
+    "负责": [
+      [
+        "负",
+        "fù",
+        "assumir / carregar"
+      ],
+      [
+        "责",
+        "zé",
+        "responsabilidade"
+      ]
+    ]
+  },
+  "characters": [
+    "工",
+    "他"
+  ],
+  "phrases": {
+    "supervisor": {
+      "tokens": [
+        [
+          "她",
+          "tā"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "主管",
+          "zhǔguǎn"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Tā shì zhǔguǎn.",
+      "pt": "Ela é a supervisora."
+    },
+    "engineer": {
+      "tokens": [
+        [
+          "他",
+          "tā"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "工程师",
+          "gōngchéngshī"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Tā shì gōngchéngshī.",
+      "pt": "Ele é engenheiro."
+    },
+    "wrongrole": {
+      "tokens": [
+        [
+          "他",
+          "tā"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "主管",
+          "zhǔguǎn"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Tā shì zhǔguǎn.",
+      "pt": "Ele é o supervisor."
+    },
+    "who": {
+      "tokens": [
+        [
+          "谁",
+          "shéi"
+        ],
+        [
+          "负责",
+          "fùzé"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Shéi fùzé?",
+      "pt": "Quem é responsável?"
+    },
+    "responsible": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "负责",
+          "fùzé"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ fùzé.",
+      "pt": "Eu sou responsável."
+    },
+    "askyou": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "负责",
+          "fùzé"
+        ],
+        [
+          "吗",
+          "ma"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nǐ fùzé ma?",
+      "pt": "Você é responsável?"
+    },
+    "askme": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "负责",
+          "fùzé"
+        ],
+        [
+          "吗",
+          "ma"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Wǒ fùzé ma?",
+      "pt": "Eu sou responsável?"
+    },
+    "role": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "工程师",
+          "gōngchéngshī"
+        ],
+        [
+          "吗",
+          "ma"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nǐ shì gōngchéngshī ma?",
+      "pt": "Você é engenheiro(a)?"
+    },
+    "roleme": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "工程师",
+          "gōngchéngshī"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ shì gōngchéngshī.",
+      "pt": "Sou engenheiro(a)."
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "他",
+        "她",
+        "是",
+        "主管",
+        "工程师"
+      ],
+      "rule": "Pessoa + 是 + profissão/cargo. 他 e 她 têm a mesma pronúncia tā; a distinção entre eles depende da escrita ou do contexto.",
+      "examples": [
+        "supervisor",
+        "engineer"
+      ],
+      "identify": {
+        "word": "主管",
+        "options": [
+          "engenheiro(a)",
+          "supervisor(a)",
+          "ele"
+        ],
+        "correct": 1
+      },
+      "listen": {
+        "audioWord": "工程师",
+        "options": [
+          "主管",
+          "工程师",
+          "是"
+        ],
+        "correct": 1
+      },
+      "build": "supervisor",
+      "compare": [
+        {
+          "audio": "supervisor",
+          "text": "supervisor",
+          "correct": true
+        },
+        {
+          "audio": "engineer",
+          "text": "wrongrole",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "我",
+        "你",
+        "谁",
+        "负责",
+        "吗"
+      ],
+      "rule": "谁 substitui a pessoa que se quer identificar. 负责 indica responsabilidade; 吗 pergunta se uma pessoa tem essa atribuição.",
+      "examples": [
+        "who",
+        "responsible",
+        "askyou"
+      ],
+      "identify": {
+        "word": "谁",
+        "options": [
+          "quem",
+          "eu",
+          "responsável"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioWord": "负责",
+        "options": [
+          "谁",
+          "你",
+          "负责"
+        ],
+        "correct": 2
+      },
+      "build": "askyou",
+      "compare": [
+        {
+          "audio": "responsible",
+          "text": "responsible",
+          "correct": true
+        },
+        {
+          "audio": "askyou",
+          "text": "askme",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "who"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "responsible"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "role"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "roleme"
+    }
+  ]
+}

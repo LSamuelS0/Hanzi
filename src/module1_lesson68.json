@@ -1,0 +1,453 @@
+{
+  "id": 68,
+  "title": "Perguntar nome e modelo da peça",
+  "goal": "Identificar uma peça e perguntar seu nome e modelo, consultando a etiqueta.",
+  "context": "Lucas examina uma peça de lavadora com Li. Ele quer identificar o tipo e saber qual modelo consta na etiqueta.",
+  "words": {
+    "这": [
+      "zhè",
+      "isto / este",
+      "Indica algo próximo de quem fala."
+    ],
+    "是": [
+      "shì",
+      "ser",
+      "Liga pessoa ou coisa à sua identidade ou categoria."
+    ],
+    "什么": [
+      "shénme",
+      "o quê / qual",
+      "Ocupa o lugar da informação desconhecida."
+    ],
+    "零件": [
+      "língjiàn",
+      "peça / componente",
+      "Elemento de um conjunto ou máquina."
+    ],
+    "外壳": [
+      "wàiké",
+      "carcaça / cobertura externa",
+      "Termo genérico para uma parte que reveste externamente um objeto."
+    ],
+    "名称": [
+      "míngchēng",
+      "nome / denominação",
+      "Nome dado a um item ou categoria."
+    ],
+    "型号": [
+      "xínghào",
+      "modelo / código de modelo",
+      "Identificador de tipo ou modelo; não equivale necessariamente ao número de série."
+    ],
+    "请": [
+      "qǐng",
+      "por favor",
+      "Antes do verbo, torna o pedido cortês."
+    ],
+    "看": [
+      "kàn",
+      "olhar / ver",
+      "Pode significar consultar uma informação escrita."
+    ],
+    "标签": [
+      "biāoqiān",
+      "etiqueta / rótulo",
+      "Identificação escrita de um produto ou peça."
+    ]
+  },
+  "newWords": [
+    "外壳",
+    "名称",
+    "型号",
+    "看",
+    "标签"
+  ],
+  "reviewWords": [
+    "这",
+    "是",
+    "什么",
+    "零件",
+    "请"
+  ],
+  "parts": {
+    "什么": [
+      [
+        "什",
+        "shén",
+        "integra a expressão interrogativa"
+      ],
+      [
+        "么",
+        "me",
+        "elemento de tom neutro sem tradução autônoma aqui"
+      ]
+    ],
+    "零件": [
+      [
+        "零",
+        "líng",
+        "parte avulsa em certos usos"
+      ],
+      [
+        "件",
+        "jiàn",
+        "item / unidade"
+      ]
+    ],
+    "外壳": [
+      [
+        "外",
+        "wài",
+        "lado externo"
+      ],
+      [
+        "壳",
+        "ké",
+        "casca / invólucro"
+      ]
+    ],
+    "名称": [
+      [
+        "名",
+        "míng",
+        "nome"
+      ],
+      [
+        "称",
+        "chēng",
+        "chamar / denominar"
+      ]
+    ],
+    "型号": [
+      [
+        "型",
+        "xíng",
+        "tipo / modelo"
+      ],
+      [
+        "号",
+        "hào",
+        "número / designação"
+      ]
+    ],
+    "标签": [
+      [
+        "标",
+        "biāo",
+        "marca / assinalar"
+      ],
+      [
+        "签",
+        "qiān",
+        "etiqueta / tira identificadora"
+      ]
+    ]
+  },
+  "characters": [
+    "件",
+    "名"
+  ],
+  "phrases": {
+    "ask": {
+      "tokens": [
+        [
+          "这",
+          "zhè"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "什么",
+          "shénme"
+        ],
+        [
+          "零件",
+          "língjiàn"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Zhè shì shénme língjiàn?",
+      "pt": "Que peça é esta?"
+    },
+    "what": {
+      "tokens": [
+        [
+          "这",
+          "zhè"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "什么",
+          "shénme"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Zhè shì shénme?",
+      "pt": "O que é isto?"
+    },
+    "shell": {
+      "tokens": [
+        [
+          "这",
+          "zhè"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "外壳",
+          "wàiké"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Zhè shì wàiké.",
+      "pt": "Esta é uma carcaça."
+    },
+    "generic": {
+      "tokens": [
+        [
+          "这",
+          "zhè"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "零件",
+          "língjiàn"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Zhè shì língjiàn.",
+      "pt": "Isto é uma peça."
+    },
+    "askname": {
+      "tokens": [
+        [
+          "名称",
+          "míngchēng"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "什么",
+          "shénme"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Míngchēng shì shénme?",
+      "pt": "Qual é o nome?"
+    },
+    "askmodel": {
+      "tokens": [
+        [
+          "型号",
+          "xínghào"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "什么",
+          "shénme"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Xínghào shì shénme?",
+      "pt": "Qual é o modelo?"
+    },
+    "label": {
+      "tokens": [
+        [
+          "请",
+          "qǐng"
+        ],
+        [
+          "看",
+          "kàn"
+        ],
+        [
+          "标签",
+          "biāoqiān"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Qǐng kàn biāoqiān.",
+      "pt": "Por favor, olhe a etiqueta."
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "这",
+        "是",
+        "什么",
+        "零件",
+        "外壳"
+      ],
+      "rule": "什么 em uma pergunta ocupa o lugar da informação que falta. 这 + 是 + 什么 + 零件 pergunta qual é a peça.",
+      "examples": [
+        "ask",
+        "what",
+        "shell",
+        "generic"
+      ],
+      "identify": {
+        "word": "外壳",
+        "options": [
+          "carcaça / cobertura externa",
+          "nome",
+          "etiqueta"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioPhrase": "ask",
+        "options": [
+          [
+            "这",
+            "是",
+            "外壳"
+          ],
+          [
+            "这",
+            "是",
+            "什么",
+            "零件"
+          ],
+          [
+            "这",
+            "是",
+            "什么"
+          ]
+        ],
+        "correct": 1
+      },
+      "build": "ask",
+      "compare": [
+        {
+          "audio": "shell",
+          "text": "shell",
+          "correct": true
+        },
+        {
+          "audio": "generic",
+          "text": "shell",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "名称",
+        "型号",
+        "请",
+        "看",
+        "标签"
+      ],
+      "rule": "名称 indica o nome; 型号 indica o modelo. Use 请看标签 para convidar alguém educadamente a consultar a etiqueta.",
+      "examples": [
+        "askname",
+        "askmodel",
+        "label"
+      ],
+      "identify": {
+        "word": "型号",
+        "options": [
+          "nome",
+          "modelo / código de modelo",
+          "etiqueta"
+        ],
+        "correct": 1
+      },
+      "listen": {
+        "audioPhrase": "askmodel",
+        "options": [
+          [
+            "名称",
+            "是",
+            "什么"
+          ],
+          [
+            "型号",
+            "是",
+            "什么"
+          ],
+          [
+            "请",
+            "看",
+            "标签"
+          ]
+        ],
+        "correct": 1
+      },
+      "build": "label",
+      "compare": [
+        {
+          "audio": "askmodel",
+          "text": "askmodel",
+          "correct": true
+        },
+        {
+          "audio": "askname",
+          "text": "askmodel",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "ask"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "shell"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "askmodel"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "label"
+    }
+  ],
+  "contextWords": []
+}

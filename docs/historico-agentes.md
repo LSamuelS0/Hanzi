@@ -19,3 +19,22 @@
 ## 16/12/2026 — eixo de lavadoras de roupas
 - Usuário informou contexto de trabalho na Midea, Pouso Alegre (MG), com lavadoras de 12 a 19 kg.
 - Integrado eixo de produto, componentes, fabricação, funcionamento/ciclo, qualidade, testes e encaminhamento aos módulos existentes; meta de 1.800 e cotas mantidas. Metodologia v1.3; plano curricular v1.1. Terminologia e processos específicos dependem de validação. Apenas documentação alterada, não conteúdo funcional do app.
+
+## 16/12/2026 — primeiro incremento Módulo 1 (branch de desenvolvimento)
+- Roteiro de 20 objetivos, piloto ID 54 — Pedir ajuda e agradecer, duas Gramáticas, escrita e diálogo de dois papéis.
+- Corrigida colisão de funções grade e comparação por identidade de objetos na navegação entre etapas; integração preserva IDs legados.
+- Build, verificações sintáticas e testes de dados/estrutura aprovados. Testes visuais, áudio real, escrita interativa e progresso em dispositivo permanecem pendentes; sem publicação em main.
+
+## 2026-12-16 — Correção da prática oral
+Auditoria dos especialistas de linguística e técnica; integração pelo coordenador: separar transcrição lexical da análise tonal local, eliminar notas e penalidades não confiáveis, tratar sandhi e qualidade do sinal de forma conservadora, disponibilizar prática por fala no diálogo piloto. Ver [auditoria de áudio](auditoria-audio.md). Testes sintéticos e simulados não substituem validação com voz real no celular. Alterações restritas à branch piloto.
+
+## 2026-12-16 — sequência inicial M1 (IDs 55–57)
+- Currículo, linguística e técnica criaram as aulas de apresentação pessoal, licença para passar e nome/sobrenome formal; o coordenador revisou e integrou. Cada uma tem duas Gramáticas com quatro tipos de exercícios, 2–3 caracteres de escrita e diálogo A/B com verificação oral opcional.
+- O integrador agora aceita vários arquivos de aulas, mantendo os IDs legados. Nomes de exemplo não entram na contagem lexical; palavras de revisão não contam como novas no planejamento. A consulta de palavras usa a definição da aula atual; explicações gramaticais também usam hanzi/pinyin interativos.
+- Planejada introdução adicional de números, capacidade de lavadoras e grandezas elétricas antes de aprofundamento profissional. Não é conteúdo de aula implementado neste lote.
+- Permanecem pendentes testes com voz/microfone real e uso mobile; tempos são estimados. Não houve merge na main.
+
+## 17/12/2026 — Fechamento do conteúdo M1
+- Três especialistas produziram as lições 58–77; coordenação revisou e acrescentou 78–79 (componentes e pedido da chefia para teste). Trilha com 26 lições e 137 unidades lexicais distintas, 260 questões; 11 lições legadas preservadas como revisões opcionais.
+- Corrigidos replay/dupla avaliação, cancelamento de áudio, equivalência numérica restrita na transcrição, eventos atrasados e desbloqueio; gabarito V/F explícito. Ver [auditoria de M1](auditoria-modulo-01.md).
+- Testes automatizados não substituem escuta e voz humana; validação móvel/real pendente, sem merge na main.

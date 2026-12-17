@@ -1,0 +1,450 @@
+{
+  "id": 56,
+  "title": "Pedir licença para passar",
+  "goal": "Pedir licença e permissão para passar por um colega no trabalho, compreender a resposta e agradecer.",
+  "context": "No corredor do setor de lavadoras, Lucas precisa passar. Li percebe o pedido, dá espaço e deixa Lucas seguir.",
+  "words": {
+    "不好意思": [
+      "bù hǎoyìsi",
+      "com licença / desculpe",
+      "Expressão cortês para um pequeno incômodo, como interromper alguém ou pedir passagem."
+    ],
+    "请": [
+      "qǐng",
+      "por favor",
+      "Antes de um pedido, torna-o mais educado. Também pode ser um convite para a outra pessoa prosseguir."
+    ],
+    "让": [
+      "ràng",
+      "deixar / dar passagem",
+      "No contexto de pedir passagem, indica dar espaço à outra pessoa."
+    ],
+    "一下": [
+      "yíxià",
+      "um pouquinho / por um instante",
+      "Depois do verbo, pode suavizar um pedido; 一 é pronunciado yí antes de 下 (xià)."
+    ],
+    "我": [
+      "wǒ",
+      "eu / me",
+      "Quem fala."
+    ],
+    "可以": [
+      "kěyǐ",
+      "poder / ser possível",
+      "Expressa permissão ou possibilidade."
+    ],
+    "过去": [
+      "guòqù",
+      "passar para o outro lado / ir até lá",
+      "Neste contexto, indica atravessar ou passar para o outro lado."
+    ],
+    "吗": [
+      "ma",
+      "partícula de pergunta",
+      "No final de uma afirmação, forma pergunta de sim ou não."
+    ],
+    "谢谢": [
+      "xièxie",
+      "obrigado(a)",
+      "A segunda sílaba tem tom neutro."
+    ]
+  },
+  "newWords": [
+    "不好意思",
+    "让",
+    "一下",
+    "过去"
+  ],
+  "reviewWords": [
+    "请",
+    "我",
+    "可以",
+    "吗",
+    "谢谢"
+  ],
+  "parts": {
+    "不好意思": [
+      [
+        "不",
+        "bù",
+        "não"
+      ],
+      [
+        "好",
+        "hǎo",
+        "bom / bem"
+      ],
+      [
+        "意",
+        "yì",
+        "intenção / sentido"
+      ],
+      [
+        "思",
+        "sī",
+        "pensar (si, tom neutro na expressão)"
+      ]
+    ],
+    "一下": [
+      [
+        "一",
+        "yī",
+        "um; pronunciado yí antes de xià"
+      ],
+      [
+        "下",
+        "xià",
+        "baixo / ocorrência de uma ação neste uso"
+      ]
+    ],
+    "可以": [
+      [
+        "可",
+        "kě",
+        "poder / permitir"
+      ],
+      [
+        "以",
+        "yǐ",
+        "usar / por meio de; integra a palavra"
+      ]
+    ],
+    "过去": [
+      [
+        "过",
+        "guò",
+        "passar / atravessar"
+      ],
+      [
+        "去",
+        "qù",
+        "ir / dirigir-se a outro lugar"
+      ]
+    ],
+    "谢谢": [
+      [
+        "谢",
+        "xiè",
+        "agradecer"
+      ],
+      [
+        "谢",
+        "xiè",
+        "agradecer (xie, tom neutro na palavra)"
+      ]
+    ]
+  },
+  "characters": [
+    "请",
+    "可"
+  ],
+  "phrases": {
+    "excuse": {
+      "tokens": [
+        [
+          "不好意思",
+          "bù hǎoyìsi"
+        ],
+        [
+          "！",
+          ""
+        ]
+      ],
+      "p": "Bù hǎoyìsi!",
+      "pt": "Com licença!"
+    },
+    "makeway": {
+      "tokens": [
+        [
+          "请",
+          "qǐng"
+        ],
+        [
+          "让",
+          "ràng"
+        ],
+        [
+          "一下",
+          "yíxià"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Qǐng ràng yíxià.",
+      "pt": "Por favor, dê um pouquinho de espaço."
+    },
+    "shortway": {
+      "tokens": [
+        [
+          "让",
+          "ràng"
+        ],
+        [
+          "一下",
+          "yíxià"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Ràng yíxià.",
+      "pt": "Dê um pouquinho de espaço."
+    },
+    "ask": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "可以",
+          "kěyǐ"
+        ],
+        [
+          "过去",
+          "guòqù"
+        ],
+        [
+          "吗",
+          "ma"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Wǒ kěyǐ guòqù ma?",
+      "pt": "Posso passar?"
+    },
+    "statement": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "可以",
+          "kěyǐ"
+        ],
+        [
+          "过去",
+          "guòqù"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ kěyǐ guòqù.",
+      "pt": "Eu posso passar."
+    },
+    "excuseask": {
+      "tokens": [
+        [
+          "不好意思",
+          "bù hǎoyìsi"
+        ],
+        [
+          "，",
+          ""
+        ],
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "可以",
+          "kěyǐ"
+        ],
+        [
+          "过去",
+          "guòqù"
+        ],
+        [
+          "吗",
+          "ma"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Bù hǎoyìsi, wǒ kěyǐ guòqù ma?",
+      "pt": "Com licença, posso passar?"
+    },
+    "yes": {
+      "tokens": [
+        [
+          "可以",
+          "kěyǐ"
+        ],
+        [
+          "，",
+          ""
+        ],
+        [
+          "请",
+          "qǐng"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Kěyǐ, qǐng.",
+      "pt": "Pode, fique à vontade."
+    },
+    "thanks": {
+      "tokens": [
+        [
+          "谢谢",
+          "xièxie"
+        ],
+        [
+          "！",
+          ""
+        ]
+      ],
+      "p": "Xièxie!",
+      "pt": "Obrigado(a)!"
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "不好意思",
+        "请",
+        "让",
+        "一下"
+      ],
+      "rule": "Use 不好意思 para pedir licença. 请 antes do verbo torna o pedido educado; 一下 depois do verbo suaviza a solicitação. Em 请让一下, o contexto já mostra que se está pedindo espaço para passar.",
+      "examples": [
+        "excuse",
+        "makeway",
+        "shortway"
+      ],
+      "identify": {
+        "word": "不好意思",
+        "options": [
+          "obrigado(a)",
+          "com licença / desculpe",
+          "ir para outro lugar"
+        ],
+        "correct": 1
+      },
+      "listen": {
+        "audioPhrase": "makeway",
+        "options": [
+          [
+            "不好意思"
+          ],
+          [
+            "让",
+            "一下"
+          ],
+          [
+            "请",
+            "让",
+            "一下"
+          ]
+        ],
+        "correct": 2
+      },
+      "build": "makeway",
+      "compare": [
+        {
+          "audio": "makeway",
+          "text": "makeway",
+          "correct": true
+        },
+        {
+          "audio": "shortway",
+          "text": "makeway",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "我",
+        "可以",
+        "过去",
+        "吗",
+        "谢谢"
+      ],
+      "rule": "Para pedir permissão, diga 我 + 可以 + ação + 吗. O 吗 final transforma a afirmação em pergunta de sim ou não. Uma resposta positiva pode ser 可以; depois, agradeça com 谢谢.",
+      "examples": [
+        "statement",
+        "ask",
+        "excuseask",
+        "yes",
+        "thanks"
+      ],
+      "identify": {
+        "word": "过去",
+        "options": [
+          "pedir desculpas",
+          "passar para o outro lado",
+          "pedir ajuda"
+        ],
+        "correct": 1
+      },
+      "listen": {
+        "audioPhrase": "ask",
+        "options": [
+          [
+            "我",
+            "可以",
+            "过去"
+          ],
+          [
+            "可以",
+            "请"
+          ],
+          [
+            "我",
+            "可以",
+            "过去",
+            "吗"
+          ]
+        ],
+        "correct": 2
+      },
+      "build": "ask",
+      "compare": [
+        {
+          "audio": "ask",
+          "text": "ask",
+          "correct": true
+        },
+        {
+          "audio": "statement",
+          "text": "ask",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "excuseask"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "yes"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "thanks"
+    }
+  ],
+  "contextWords": []
+}

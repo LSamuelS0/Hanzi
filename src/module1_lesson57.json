@@ -1,0 +1,457 @@
+{
+  "id": 57,
+  "title": "Perguntar nome e sobrenome com respeito",
+  "goal": "Perguntar educadamente o sobrenome e como chamar um colega de trabalho, compreender a resposta e apresentar o próprio nome.",
+  "context": "Na fábrica de lavadoras da Midea, Lucas encontra Li antes de uma reunião. Como ainda não conhece o colega, os dois perguntam educadamente como devem se chamar.",
+  "words": {
+    "请问": [
+      "qǐngwèn",
+      "com licença, posso perguntar…",
+      "Expressão de cortesia para introduzir uma pergunta."
+    ],
+    "您": [
+      "nín",
+      "o senhor / a senhora",
+      "Forma respeitosa de 你 (nǐ, você)."
+    ],
+    "贵姓": [
+      "guìxìng",
+      "seu sobrenome (forma respeitosa)",
+      "Forma bastante cortês de perguntar o sobrenome de outra pessoa. Não use 贵姓 para apresentar o próprio sobrenome."
+    ],
+    "姓": [
+      "xìng",
+      "ter o sobrenome / sobrenome",
+      "Como verbo, vem antes do sobrenome: 姓李 (xìng Lǐ), ter o sobrenome Li."
+    ],
+    "李": [
+      "Lǐ",
+      "Li (sobrenome chinês)",
+      "Aqui é o sobrenome do personagem Li; em nomes chineses, o sobrenome costuma vir primeiro."
+    ],
+    "我": [
+      "wǒ",
+      "eu / me",
+      "Pronome da primeira pessoa."
+    ],
+    "怎么": [
+      "zěnme",
+      "como / de que maneira",
+      "Palavra interrogativa que precede o verbo na pergunta desta aula; a segunda sílaba tem tom neutro."
+    ],
+    "称呼": [
+      "chēnghu",
+      "chamar / tratar alguém",
+      "Em uma pergunta formal, serve para descobrir o nome ou tratamento pelo qual alguém prefere ser chamado."
+    ],
+    "叫": [
+      "jiào",
+      "chamar-se / chamar",
+      "Para dizer o seu nome, use 我叫 (wǒ jiào) seguido dele."
+    ],
+    "卢卡斯": [
+      "Lúkǎsī",
+      "Lucas (nome próprio)",
+      "Transcrição fonética chinesa de Lucas. O nome não é uma tradução literal dos caracteres."
+    ]
+  },
+  "parts": {
+    "请问": [
+      [
+        "请",
+        "qǐng",
+        "pedir / por favor"
+      ],
+      [
+        "问",
+        "wèn",
+        "perguntar"
+      ]
+    ],
+    "贵姓": [
+      [
+        "贵",
+        "guì",
+        "precioso / honrado, aqui marca respeito"
+      ],
+      [
+        "姓",
+        "xìng",
+        "sobrenome"
+      ]
+    ],
+    "怎么": [
+      [
+        "怎",
+        "zěn",
+        "como / de que maneira"
+      ],
+      [
+        "么",
+        "me",
+        "elemento da expressão interrogativa; sem tradução autônoma neste uso"
+      ]
+    ],
+    "称呼": [
+      [
+        "称",
+        "chēng",
+        "chamar / denominar"
+      ],
+      [
+        "呼",
+        "hū",
+        "chamar (hu, tom neutro na palavra)"
+      ]
+    ],
+    "卢卡斯": [
+      [
+        "卢",
+        "lú",
+        "caractere usado aqui pelo som; também pode ser sobrenome"
+      ],
+      [
+        "卡",
+        "kǎ",
+        "cartão; aqui usado apenas pelo som"
+      ],
+      [
+        "斯",
+        "sī",
+        "este, em usos literários; aqui usado apenas pelo som"
+      ]
+    ]
+  },
+  "newWords": [
+    "请问",
+    "贵姓",
+    "姓",
+    "怎么",
+    "称呼"
+  ],
+  "reviewWords": [
+    "您",
+    "我",
+    "叫"
+  ],
+  "characters": [
+    "请",
+    "我"
+  ],
+  "phrases": {
+    "ask_surname": {
+      "tokens": [
+        [
+          "请问",
+          "qǐngwèn"
+        ],
+        [
+          "，",
+          ""
+        ],
+        [
+          "您",
+          "nín"
+        ],
+        [
+          "贵姓",
+          "guìxìng"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Qǐngwèn, nín guìxìng?",
+      "pt": "Com licença, qual é o seu sobrenome?"
+    },
+    "surname_short": {
+      "tokens": [
+        [
+          "姓",
+          "xìng"
+        ],
+        [
+          "李",
+          "Lǐ"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Xìng Lǐ.",
+      "pt": "Meu sobrenome é Li."
+    },
+    "confirm_surname": {
+      "tokens": [
+        [
+          "您",
+          "nín"
+        ],
+        [
+          "姓",
+          "xìng"
+        ],
+        [
+          "李",
+          "Lǐ"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nín xìng Lǐ?",
+      "pt": "Seu sobrenome é Li?"
+    },
+    "surname_question": {
+      "tokens": [
+        [
+          "您",
+          "nín"
+        ],
+        [
+          "贵姓",
+          "guìxìng"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nín guìxìng?",
+      "pt": "Qual é o seu sobrenome?"
+    },
+    "answer_surname": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "姓",
+          "xìng"
+        ],
+        [
+          "李",
+          "Lǐ"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ xìng Lǐ.",
+      "pt": "Meu sobrenome é Li."
+    },
+    "ask_name": {
+      "tokens": [
+        [
+          "您",
+          "nín"
+        ],
+        [
+          "怎么",
+          "zěnme"
+        ],
+        [
+          "称呼",
+          "chēnghu"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nín zěnme chēnghu?",
+      "pt": "Como devo chamá-lo(a)?"
+    },
+    "ask_name_polite": {
+      "tokens": [
+        [
+          "请问",
+          "qǐngwèn"
+        ],
+        [
+          "，",
+          ""
+        ],
+        [
+          "您",
+          "nín"
+        ],
+        [
+          "怎么",
+          "zěnme"
+        ],
+        [
+          "称呼",
+          "chēnghu"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Qǐngwèn, nín zěnme chēnghu?",
+      "pt": "Com licença, como devo chamá-lo(a)?"
+    },
+    "answer_name": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "叫",
+          "jiào"
+        ],
+        [
+          "卢卡斯",
+          "Lúkǎsī"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ jiào Lúkǎsī.",
+      "pt": "Eu me chamo Lucas."
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "请问",
+        "您",
+        "贵姓",
+        "姓",
+        "李"
+      ],
+      "rule": "Para perguntar o sobrenome com bastante respeito: 请问 + 您 + 贵姓? Na resposta, diga 姓 seguido do sobrenome. Pode omitir o sujeito quando fica claro quem responde. Não use 贵姓 ao falar do seu próprio sobrenome. Para confirmar se ouviu Li, pergunte 您姓李? com entonação interrogativa.",
+      "examples": [
+        "ask_surname",
+        "surname_short",
+        "confirm_surname",
+        "surname_question"
+      ],
+      "identify": {
+        "word": "贵姓",
+        "options": [
+          "seu sobrenome (forma respeitosa)",
+          "meu cargo",
+          "permissão para passar"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioWord": "请问",
+        "options": [
+          "贵姓",
+          "请问",
+          "您"
+        ],
+        "correct": 1
+      },
+      "build": "ask_surname",
+      "compare": [
+        {
+          "audio": "surname_question",
+          "text": "surname_question",
+          "correct": true
+        },
+        {
+          "audio": "confirm_surname",
+          "text": "surname_question",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "我",
+        "怎么",
+        "称呼",
+        "叫",
+        "卢卡斯"
+      ],
+      "rule": "Como perguntar pelo nome ou forma de tratamento: 您怎么称呼? É uma pergunta aberta e por isso não precisa de 吗 (ma). Para responder sobre si, use 我 + 叫 + nome; para informar seu sobrenome, use 我 + 姓 + sobrenome.",
+      "examples": [
+        "ask_name",
+        "ask_name_polite",
+        "answer_name",
+        "answer_surname"
+      ],
+      "identify": {
+        "word": "怎么",
+        "options": [
+          "quem",
+          "como",
+          "o senhor / a senhora"
+        ],
+        "correct": 1
+      },
+      "listen": {
+        "audioPhrase": "answer_name",
+        "options": [
+          [
+            "我",
+            "姓",
+            "李"
+          ],
+          [
+            "您",
+            "怎么",
+            "称呼"
+          ],
+          [
+            "我",
+            "叫",
+            "卢卡斯"
+          ]
+        ],
+        "correct": 2
+      },
+      "build": "ask_name",
+      "compare": [
+        {
+          "audio": "answer_name",
+          "text": "answer_name",
+          "correct": true
+        },
+        {
+          "audio": "ask_name",
+          "text": "surname_question",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "ask_surname"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "answer_surname"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "ask_name"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "answer_name"
+    }
+  ],
+  "contextWords": [
+    "李",
+    "卢卡斯"
+  ]
+}

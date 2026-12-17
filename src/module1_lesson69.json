@@ -1,0 +1,442 @@
+{
+  "id": 69,
+  "title": "Ler números de zero a cinco",
+  "goal": "Reconhecer os números de zero a cinco em etiquetas e confirmar identificadores.",
+  "context": "Lucas e Li conferem etiquetas de objetos numerados no laboratório.",
+  "words": {
+    "零": [
+      "líng",
+      "zero",
+      "Usado também na leitura de códigos dígito por dígito."
+    ],
+    "一": [
+      "yī",
+      "um (1)",
+      "Em leitura isolada/de dígito é yī; em certas combinações pode mudar de tom."
+    ],
+    "二": [
+      "èr",
+      "dois (2)",
+      "Usado na leitura de dígitos, códigos e números."
+    ],
+    "号": [
+      "hào",
+      "número / identificação",
+      "Depois de um número, indica item identificado por aquele número."
+    ],
+    "是": [
+      "shì",
+      "ser",
+      "Liga pessoa ou coisa à sua identidade ou categoria."
+    ],
+    "三": [
+      "sān",
+      "três (3)",
+      "Número cardinal."
+    ],
+    "四": [
+      "sì",
+      "quatro (4)",
+      "Número cardinal."
+    ],
+    "五": [
+      "wǔ",
+      "cinco (5)",
+      "Número cardinal."
+    ],
+    "几": [
+      "jǐ",
+      "quantos / qual número",
+      "Pergunta por quantidade pequena ou pelo número de identificação, conforme o contexto."
+    ],
+    "编号": [
+      "biānhào",
+      "código / número de identificação",
+      "Código atribuído a um item; seus dígitos podem ser lidos individualmente."
+    ]
+  },
+  "newWords": [
+    "零",
+    "一",
+    "二",
+    "号",
+    "三",
+    "四",
+    "五",
+    "几",
+    "编号"
+  ],
+  "reviewWords": [
+    "是"
+  ],
+  "parts": {
+    "编号": [
+      [
+        "编",
+        "biān",
+        "organizar / atribuir em sequência"
+      ],
+      [
+        "号",
+        "hào",
+        "número / designação"
+      ]
+    ]
+  },
+  "characters": [
+    "一",
+    "二",
+    "三"
+  ],
+  "phrases": {
+    "zero": {
+      "tokens": [
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "零",
+          "líng"
+        ],
+        [
+          "号",
+          "hào"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shì líng hào.",
+      "pt": "É o número zero."
+    },
+    "one": {
+      "tokens": [
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "一",
+          "yī"
+        ],
+        [
+          "号",
+          "hào"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shì yī hào.",
+      "pt": "É o número um."
+    },
+    "two": {
+      "tokens": [
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "二",
+          "èr"
+        ],
+        [
+          "号",
+          "hào"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shì èr hào.",
+      "pt": "É o número dois."
+    },
+    "three": {
+      "tokens": [
+        [
+          "三",
+          "sān"
+        ],
+        [
+          "号",
+          "hào"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Sān hào.",
+      "pt": "Número três."
+    },
+    "four": {
+      "tokens": [
+        [
+          "四",
+          "sì"
+        ],
+        [
+          "号",
+          "hào"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Sì hào.",
+      "pt": "Número quatro."
+    },
+    "five": {
+      "tokens": [
+        [
+          "五",
+          "wǔ"
+        ],
+        [
+          "号",
+          "hào"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǔ hào.",
+      "pt": "Número cinco."
+    },
+    "ask": {
+      "tokens": [
+        [
+          "几",
+          "jǐ"
+        ],
+        [
+          "号",
+          "hào"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Jǐ hào?",
+      "pt": "Qual é o número?"
+    },
+    "code": {
+      "tokens": [
+        [
+          "编号",
+          "biānhào"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "二",
+          "èr"
+        ],
+        [
+          "零",
+          "líng"
+        ],
+        [
+          "五",
+          "wǔ"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Biānhào shì èr líng wǔ.",
+      "pt": "O código é 205."
+    },
+    "confirm": {
+      "tokens": [
+        [
+          "五",
+          "wǔ"
+        ],
+        [
+          "号",
+          "hào"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Wǔ hào?",
+      "pt": "Número cinco?"
+    },
+    "yes": {
+      "tokens": [
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shì.",
+      "pt": "Sim."
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "零",
+        "一",
+        "二",
+        "号",
+        "是"
+      ],
+      "rule": "零, 一, 二 são 0, 1, 2. Número seguido de 号 identifica um item: 二号 é número 2. Neste uso de identificação, 一 mantém a leitura yī.",
+      "examples": [
+        "zero",
+        "one",
+        "two"
+      ],
+      "identify": {
+        "word": "零",
+        "options": [
+          "dois",
+          "zero",
+          "um"
+        ],
+        "correct": 1
+      },
+      "listen": {
+        "audioPhrase": "two",
+        "options": [
+          [
+            "是",
+            "零",
+            "号"
+          ],
+          [
+            "是",
+            "二",
+            "号"
+          ],
+          [
+            "是",
+            "一",
+            "号"
+          ]
+        ],
+        "correct": 1
+      },
+      "build": "one",
+      "compare": [
+        {
+          "audio": "one",
+          "text": "one",
+          "correct": true
+        },
+        {
+          "audio": "zero",
+          "text": "one",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "三",
+        "四",
+        "五",
+        "几",
+        "编号"
+      ],
+      "rule": "三, 四, 五 são 3, 4, 5. 几号 pergunta o número de identificação. 编号 pode ser um código lido dígito por dígito.",
+      "examples": [
+        "three",
+        "four",
+        "five",
+        "ask",
+        "code"
+      ],
+      "identify": {
+        "word": "五",
+        "options": [
+          "três",
+          "cinco",
+          "quatro"
+        ],
+        "correct": 1
+      },
+      "listen": {
+        "audioPhrase": "code",
+        "options": [
+          [
+            "编号",
+            "是",
+            "二",
+            "零",
+            "三"
+          ],
+          [
+            "编号",
+            "是",
+            "二",
+            "零",
+            "四"
+          ],
+          [
+            "编号",
+            "是",
+            "二",
+            "零",
+            "五"
+          ]
+        ],
+        "correct": 2
+      },
+      "build": "code",
+      "compare": [
+        {
+          "audio": "four",
+          "text": "four",
+          "correct": true
+        },
+        {
+          "audio": "three",
+          "text": "four",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "ask"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "five"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "confirm"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "yes"
+    }
+  ],
+  "contextWords": []
+}

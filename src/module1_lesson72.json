@@ -1,0 +1,474 @@
+{
+  "id": 72,
+  "title": "Quantidade de peças e capacidade das lavadoras",
+  "goal": "Perguntar quantas peças ou lavadoras há e compreender a capacidade nominal em kg.",
+  "context": "Lucas e Li conversam sobre exemplos de lavadoras de 12 a 19 kg na Midea; leem números ilustrativos, não especificações de modelos reais.",
+  "words": {
+    "多少": [
+      "duōshao",
+      "quanto / quantos",
+      "Pergunta quantidade, sem precisar de 吗."
+    ],
+    "件": [
+      "jiàn",
+      "classificador de peças / itens",
+      "Depois de um número, conta itens ou peças; não é classificador de lavadoras inteiras."
+    ],
+    "台": [
+      "tái",
+      "classificador de máquinas",
+      "Usado para contar aparelhos e máquinas, incluindo lavadoras."
+    ],
+    "洗衣机": [
+      "xǐyījī",
+      "lavadora de roupas",
+      "Máquina para lavar roupas."
+    ],
+    "有": [
+      "yǒu",
+      "ter / haver",
+      "Indica posse ou existência de algo."
+    ],
+    "容量": [
+      "róngliàng",
+      "capacidade",
+      "Capacidade; em lavadoras, pode referir-se à capacidade nominal de roupas, expressa em kg."
+    ],
+    "公斤": [
+      "gōngjīn",
+      "quilograma (kg)",
+      "Unidade de massa; depois do número."
+    ],
+    "十": [
+      "shí",
+      "10",
+      "Unidade numérica. Em números de 11 a 19, 十 vem antes da unidade; para dezenas exatas a unidade vem antes de 十."
+    ],
+    "二": [
+      "èr",
+      "2",
+      "Dígito usado para compor números. Em numerais compostos, use 二 para o dígito 2, como em 十二 e 二十."
+    ],
+    "九": [
+      "jiǔ",
+      "9",
+      "Dígito usado para compor números. "
+    ]
+  },
+  "newWords": [
+    "多少",
+    "件",
+    "容量",
+    "公斤"
+  ],
+  "reviewWords": [
+    "台",
+    "洗衣机",
+    "有",
+    "十",
+    "二",
+    "九"
+  ],
+  "parts": {
+    "多少": [
+      [
+        "多",
+        "duō",
+        "muito"
+      ],
+      [
+        "少",
+        "shǎo",
+        "pouco; shao em 多少"
+      ]
+    ],
+    "洗衣机": [
+      [
+        "洗",
+        "xǐ",
+        "lavar"
+      ],
+      [
+        "衣",
+        "yī",
+        "roupa"
+      ],
+      [
+        "机",
+        "jī",
+        "máquina"
+      ]
+    ],
+    "容量": [
+      [
+        "容",
+        "róng",
+        "conter / comportar"
+      ],
+      [
+        "量",
+        "liàng",
+        "quantidade / medida"
+      ]
+    ],
+    "公斤": [
+      [
+        "公",
+        "gōng",
+        "público; integra este nome de unidade"
+      ],
+      [
+        "斤",
+        "jīn",
+        "unidade chinesa de massa; 公斤 corresponde a 1 kg"
+      ]
+    ]
+  },
+  "characters": [
+    "件",
+    "十"
+  ],
+  "phrases": {
+    "ask_items": {
+      "tokens": [
+        [
+          "多少",
+          "duōshao"
+        ],
+        [
+          "件",
+          "jiàn"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Duōshao jiàn?",
+      "pt": "Quantas peças?"
+    },
+    "ask_machines": {
+      "tokens": [
+        [
+          "有",
+          "yǒu"
+        ],
+        [
+          "多少",
+          "duōshao"
+        ],
+        [
+          "台",
+          "tái"
+        ],
+        [
+          "洗衣机",
+          "xǐyījī"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Yǒu duōshao tái xǐyījī?",
+      "pt": "Quantas lavadoras há?"
+    },
+    "amount_machines": {
+      "tokens": [
+        [
+          "多少",
+          "duōshao"
+        ],
+        [
+          "台",
+          "tái"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Duōshao tái?",
+      "pt": "Quantas máquinas?"
+    },
+    "ask_capacity": {
+      "tokens": [
+        [
+          "容量",
+          "róngliàng"
+        ],
+        [
+          "多少",
+          "duōshao"
+        ],
+        [
+          "公斤",
+          "gōngjīn"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Róngliàng duōshao gōngjīn?",
+      "pt": "Qual é a capacidade, em quilos?"
+    },
+    "capacity12": {
+      "tokens": [
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "二",
+          "èr"
+        ],
+        [
+          "公斤",
+          "gōngjīn"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shí'èr gōngjīn.",
+      "pt": "Doze quilos."
+    },
+    "capacity19": {
+      "tokens": [
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "九",
+          "jiǔ"
+        ],
+        [
+          "公斤",
+          "gōngjīn"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shíjiǔ gōngjīn.",
+      "pt": "Dezenove quilos."
+    },
+    "machines12": {
+      "tokens": [
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "二",
+          "èr"
+        ],
+        [
+          "台",
+          "tái"
+        ],
+        [
+          "洗衣机",
+          "xǐyījī"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shí'èr tái xǐyījī.",
+      "pt": "Doze lavadoras."
+    },
+    "parts12": {
+      "tokens": [
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "二",
+          "èr"
+        ],
+        [
+          "件",
+          "jiàn"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shí'èr jiàn.",
+      "pt": "Doze peças."
+    },
+    "machines19": {
+      "tokens": [
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "九",
+          "jiǔ"
+        ],
+        [
+          "台",
+          "tái"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shíjiǔ tái.",
+      "pt": "Dezenove máquinas."
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "多少",
+        "件",
+        "台",
+        "洗衣机",
+        "有"
+      ],
+      "rule": "Quantidade: quanto + classificador + objeto; para peças avulsas, use 件; para lavadoras inteiras, use 台. A pergunta aberta não leva 吗.",
+      "examples": [
+        "ask_items",
+        "ask_machines",
+        "amount_machines"
+      ],
+      "identify": {
+        "word": "台",
+        "options": [
+          "classificador de máquinas",
+          "quilograma",
+          "classificador de peças"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioPhrase": "ask_items",
+        "options": [
+          [
+            "多少",
+            "件"
+          ],
+          [
+            "多少",
+            "台"
+          ],
+          [
+            "有",
+            "多少",
+            "台",
+            "洗衣机"
+          ]
+        ],
+        "correct": 0
+      },
+      "build": "ask_machines",
+      "compare": [
+        {
+          "audio": "ask_items",
+          "text": "ask_items",
+          "correct": true
+        },
+        {
+          "audio": "amount_machines",
+          "text": "ask_items",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "容量",
+        "公斤",
+        "十",
+        "二",
+        "九"
+      ],
+      "rule": "A capacidade nominal de roupas de uma lavadora pode ser expressa em kg. Os números 12 a 19 seguem a regra dez + unidade, aprendida na aula anterior. Não confunda quantas lavadoras existem com quantos kg elas comportam.",
+      "examples": [
+        "ask_capacity",
+        "capacity12",
+        "capacity19",
+        "machines12",
+        "parts12",
+        "machines19"
+      ],
+      "identify": {
+        "word": "公斤",
+        "options": [
+          "lavadora",
+          "quilograma",
+          "capacidade"
+        ],
+        "correct": 1
+      },
+      "listen": {
+        "audioPhrase": "capacity19",
+        "options": [
+          [
+            "十",
+            "二",
+            "公斤"
+          ],
+          [
+            "十",
+            "九",
+            "公斤"
+          ],
+          [
+            "十",
+            "九",
+            "台"
+          ]
+        ],
+        "correct": 1
+      },
+      "build": "capacity12",
+      "compare": [
+        {
+          "audio": "capacity19",
+          "text": "capacity19",
+          "correct": true
+        },
+        {
+          "audio": "machines19",
+          "text": "capacity19",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "ask_machines"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "machines12"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "ask_capacity"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "capacity19"
+    }
+  ],
+  "contextWords": []
+}

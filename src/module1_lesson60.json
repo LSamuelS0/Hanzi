@@ -1,0 +1,376 @@
+{
+  "id": 60,
+  "title": "De onde você é?",
+  "goal": "Perguntar a origem, apresentar a própria nacionalidade e devolver perguntas de modo natural.",
+  "context": "Lucas e Li conversam no intervalo. Lucas é brasileiro e Li é chinês.",
+  "words": {
+    "我": [
+      "wǒ",
+      "eu / me",
+      "Pronome da primeira pessoa."
+    ],
+    "你": [
+      "nǐ",
+      "você",
+      "Tratamento habitual entre colegas."
+    ],
+    "是": [
+      "shì",
+      "ser",
+      "Liga uma pessoa a uma identidade, profissão ou categoria."
+    ],
+    "中国": [
+      "Zhōngguó",
+      "China",
+      "Nome do país."
+    ],
+    "人": [
+      "rén",
+      "pessoa",
+      "Colocado após o nome de um país, identifica uma pessoa desse país."
+    ],
+    "哪": [
+      "nǎ",
+      "qual",
+      "Antes de 国, permite perguntar de qual país."
+    ],
+    "国": [
+      "guó",
+      "país",
+      "Também aparece como componente de nomes de países."
+    ],
+    "巴西": [
+      "Bāxī",
+      "Brasil",
+      "Nome próprio do país; a tradução não é a soma dos caracteres."
+    ],
+    "吗": [
+      "ma",
+      "partícula de pergunta",
+      "No final de uma afirmação, forma pergunta de sim ou não."
+    ],
+    "呢": [
+      "ne",
+      "partícula de retomada / e…?",
+      "Em 你呢？, devolve uma pergunta já feita; não equivale simplesmente a 吗."
+    ]
+  },
+  "newWords": [
+    "中国",
+    "人",
+    "哪",
+    "国",
+    "巴西"
+  ],
+  "reviewWords": [
+    "我",
+    "你",
+    "是",
+    "吗",
+    "呢"
+  ],
+  "contextWords": [],
+  "parts": {
+    "中国": [
+      [
+        "中",
+        "zhōng",
+        "centro / meio"
+      ],
+      [
+        "国",
+        "guó",
+        "país"
+      ]
+    ],
+    "巴西": [
+      [
+        "巴",
+        "bā",
+        "caractere usado aqui pela sonoridade"
+      ],
+      [
+        "西",
+        "xī",
+        "oeste; aqui usado pela sonoridade"
+      ]
+    ]
+  },
+  "characters": [
+    "中",
+    "国"
+  ],
+  "phrases": {
+    "chinese": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "中国",
+          "Zhōngguó"
+        ],
+        [
+          "人",
+          "rén"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ shì Zhōngguó rén.",
+      "pt": "Sou chinês/chinesa."
+    },
+    "youchinese": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "中国",
+          "Zhōngguó"
+        ],
+        [
+          "人",
+          "rén"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Nǐ shì Zhōngguó rén.",
+      "pt": "Você é chinês/chinesa."
+    },
+    "wherefrom": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "哪",
+          "nǎ"
+        ],
+        [
+          "国",
+          "guó"
+        ],
+        [
+          "人",
+          "rén"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nǐ shì nǎ guó rén?",
+      "pt": "De que país você é?"
+    },
+    "brazilian": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "巴西",
+          "Bāxī"
+        ],
+        [
+          "人",
+          "rén"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ shì Bāxī rén.",
+      "pt": "Sou brasileiro(a)."
+    },
+    "askbrazil": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "巴西",
+          "Bāxī"
+        ],
+        [
+          "人",
+          "rén"
+        ],
+        [
+          "吗",
+          "ma"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nǐ shì Bāxī rén ma?",
+      "pt": "Você é brasileiro(a)?"
+    },
+    "andyou": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "呢",
+          "ne"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nǐ ne?",
+      "pt": "E você?"
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "我",
+        "你",
+        "是",
+        "中国",
+        "人"
+      ],
+      "rule": "Pessoa + 是 + país + 人 diz de que país a pessoa é.",
+      "examples": [
+        "chinese",
+        "youchinese"
+      ],
+      "identify": {
+        "word": "人",
+        "options": [
+          "pessoa",
+          "China",
+          "ser"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioWord": "中国",
+        "options": [
+          "中国",
+          "我",
+          "人"
+        ],
+        "correct": 0
+      },
+      "build": "chinese",
+      "compare": [
+        {
+          "audio": "chinese",
+          "text": "chinese",
+          "correct": true
+        },
+        {
+          "audio": "youchinese",
+          "text": "chinese",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "哪",
+        "国",
+        "巴西",
+        "吗",
+        "呢"
+      ],
+      "rule": "哪国人 pergunta a nacionalidade sem 吗. Use 吗 para confirmar uma nacionalidade e 呢 para devolver uma pergunta.",
+      "examples": [
+        "wherefrom",
+        "brazilian",
+        "askbrazil"
+      ],
+      "identify": {
+        "word": "哪",
+        "options": [
+          "qual",
+          "país",
+          "Brasil"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioWord": "巴西",
+        "options": [
+          "中国",
+          "巴西",
+          "国"
+        ],
+        "correct": 1
+      },
+      "build": "wherefrom",
+      "compare": [
+        {
+          "audio": "brazilian",
+          "text": "brazilian",
+          "correct": true
+        },
+        {
+          "audio": "chinese",
+          "text": "brazilian",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "wherefrom"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "chinese"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "andyou"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "brazilian"
+    }
+  ]
+}

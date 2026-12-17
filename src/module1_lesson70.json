@@ -1,0 +1,412 @@
+{
+  "id": 70,
+  "title": "Ler números de seis a dez",
+  "goal": "Identificar os números de seis a dez e perguntar a quantidade de máquinas.",
+  "context": "Lucas e Li verificam etiquetas e depois conferem quantas lavadoras estão em uma área.",
+  "words": {
+    "六": [
+      "liù",
+      "seis (6)",
+      "Número cardinal."
+    ],
+    "七": [
+      "qī",
+      "sete (7)",
+      "Número cardinal."
+    ],
+    "八": [
+      "bā",
+      "oito (8)",
+      "Número cardinal."
+    ],
+    "号": [
+      "hào",
+      "número / identificação",
+      "Depois de um número, indica item identificado por aquele número."
+    ],
+    "是": [
+      "shì",
+      "ser",
+      "Liga pessoa ou coisa à sua identidade ou categoria."
+    ],
+    "九": [
+      "jiǔ",
+      "nove (9)",
+      "Número cardinal."
+    ],
+    "十": [
+      "shí",
+      "dez (10)",
+      "Número cardinal."
+    ],
+    "几": [
+      "jǐ",
+      "quantos / qual número",
+      "Pergunta por quantidade pequena ou pelo número de identificação, conforme o contexto."
+    ],
+    "台": [
+      "tái",
+      "classificador de máquinas",
+      "Colocado entre número e nome de máquina; pode ocorrer sem o nome quando este já é conhecido."
+    ],
+    "有": [
+      "yǒu",
+      "ter / haver",
+      "Neste contexto indica existência ou quantidade."
+    ]
+  },
+  "newWords": [
+    "六",
+    "七",
+    "八",
+    "九",
+    "十",
+    "台",
+    "有"
+  ],
+  "reviewWords": [
+    "号",
+    "是",
+    "几"
+  ],
+  "parts": {},
+  "characters": [
+    "六",
+    "八",
+    "十"
+  ],
+  "phrases": {
+    "six": {
+      "tokens": [
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "六",
+          "liù"
+        ],
+        [
+          "号",
+          "hào"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shì liù hào.",
+      "pt": "É o número seis."
+    },
+    "seven": {
+      "tokens": [
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "七",
+          "qī"
+        ],
+        [
+          "号",
+          "hào"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shì qī hào.",
+      "pt": "É o número sete."
+    },
+    "eight": {
+      "tokens": [
+        [
+          "是",
+          "shì"
+        ],
+        [
+          "八",
+          "bā"
+        ],
+        [
+          "号",
+          "hào"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Shì bā hào.",
+      "pt": "É o número oito."
+    },
+    "ask": {
+      "tokens": [
+        [
+          "有",
+          "yǒu"
+        ],
+        [
+          "几",
+          "jǐ"
+        ],
+        [
+          "台",
+          "tái"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Yǒu jǐ tái?",
+      "pt": "Há quantas máquinas?"
+    },
+    "eightqty": {
+      "tokens": [
+        [
+          "有",
+          "yǒu"
+        ],
+        [
+          "八",
+          "bā"
+        ],
+        [
+          "台",
+          "tái"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Yǒu bā tái.",
+      "pt": "Há oito máquinas."
+    },
+    "nine": {
+      "tokens": [
+        [
+          "有",
+          "yǒu"
+        ],
+        [
+          "九",
+          "jiǔ"
+        ],
+        [
+          "台",
+          "tái"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Yǒu jiǔ tái.",
+      "pt": "Há nove máquinas."
+    },
+    "ten": {
+      "tokens": [
+        [
+          "有",
+          "yǒu"
+        ],
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "台",
+          "tái"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Yǒu shí tái.",
+      "pt": "Há dez máquinas."
+    },
+    "confirm": {
+      "tokens": [
+        [
+          "十",
+          "shí"
+        ],
+        [
+          "台",
+          "tái"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Shí tái?",
+      "pt": "Dez máquinas?"
+    },
+    "correct": {
+      "tokens": [
+        [
+          "九",
+          "jiǔ"
+        ],
+        [
+          "台",
+          "tái"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Jiǔ tái.",
+      "pt": "Nove máquinas."
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "六",
+        "七",
+        "八",
+        "号",
+        "是"
+      ],
+      "rule": "六, 七, 八 são 6, 7, 8. Número + 号 identifica um item. Não significa necessariamente quantidade.",
+      "examples": [
+        "six",
+        "seven",
+        "eight"
+      ],
+      "identify": {
+        "word": "八",
+        "options": [
+          "seis",
+          "oito",
+          "sete"
+        ],
+        "correct": 1
+      },
+      "listen": {
+        "audioPhrase": "seven",
+        "options": [
+          [
+            "是",
+            "六",
+            "号"
+          ],
+          [
+            "是",
+            "七",
+            "号"
+          ],
+          [
+            "是",
+            "八",
+            "号"
+          ]
+        ],
+        "correct": 1
+      },
+      "build": "eight",
+      "compare": [
+        {
+          "audio": "eight",
+          "text": "eight",
+          "correct": true
+        },
+        {
+          "audio": "six",
+          "text": "eight",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "九",
+        "十",
+        "几",
+        "台",
+        "有"
+      ],
+      "rule": "九 e 十 são 9 e 10. 有 + número + 台 indica quantas máquinas há; 几台 pergunta a quantidade quando se sabe de que máquinas se fala.",
+      "examples": [
+        "ask",
+        "eightqty",
+        "nine",
+        "ten"
+      ],
+      "identify": {
+        "word": "台",
+        "options": [
+          "classificador de máquinas",
+          "dez",
+          "ter / haver"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioPhrase": "nine",
+        "options": [
+          [
+            "有",
+            "八",
+            "台"
+          ],
+          [
+            "有",
+            "九",
+            "台"
+          ],
+          [
+            "有",
+            "十",
+            "台"
+          ]
+        ],
+        "correct": 1
+      },
+      "build": "nine",
+      "compare": [
+        {
+          "audio": "nine",
+          "text": "nine",
+          "correct": true
+        },
+        {
+          "audio": "ten",
+          "text": "nine",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "ask"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "nine"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "confirm"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "correct"
+    }
+  ],
+  "contextWords": []
+}

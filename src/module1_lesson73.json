@@ -1,0 +1,466 @@
+{
+  "id": 73,
+  "title": "Solicitar amostras para teste",
+  "goal": "Dizer a finalidade do pedido e solicitar uma amostra educadamente.",
+  "context": "Lucas precisa de uma amostra para o laboratório da Midea, e pede a Li; eles conversam apenas sobre a solicitação, não sobre como executar o teste.",
+  "words": {
+    "我": [
+      "wǒ",
+      "eu / me",
+      "Pronome de quem fala."
+    ],
+    "想": [
+      "xiǎng",
+      "querer / gostaria de",
+      "Antes de um verbo, expressa desejo ou intenção."
+    ],
+    "给": [
+      "gěi",
+      "dar / para",
+      "Indica entrega ou destinatário."
+    ],
+    "你": [
+      "nǐ",
+      "você",
+      "Pronome para conversar com um colega."
+    ],
+    "样品": [
+      "yàngpǐn",
+      "amostra",
+      "Item representativo destinado a avaliação, teste ou demonstração."
+    ],
+    "测试": [
+      "cèshì",
+      "teste / testar",
+      "Avaliação de um produto ou característica; não descreve procedimento operacional."
+    ],
+    "做": [
+      "zuò",
+      "fazer / realizar",
+      "Verbo que indica realização de atividade."
+    ],
+    "可以": [
+      "kěyǐ",
+      "poder / ser possível",
+      "Expressa permissão ou possibilidade."
+    ],
+    "吗": [
+      "ma",
+      "partícula interrogativa",
+      "No fim de frase afirmativa, forma pergunta de sim ou não."
+    ],
+    "请": [
+      "qǐng",
+      "por favor",
+      "Antes do verbo, torna o pedido educado."
+    ]
+  },
+  "newWords": [
+    "想",
+    "给",
+    "样品",
+    "测试",
+    "做"
+  ],
+  "reviewWords": [
+    "我",
+    "你",
+    "可以",
+    "吗",
+    "请"
+  ],
+  "parts": {
+    "样品": [
+      [
+        "样",
+        "yàng",
+        "modelo / exemplar"
+      ],
+      [
+        "品",
+        "pǐn",
+        "item / produto"
+      ]
+    ],
+    "测试": [
+      [
+        "测",
+        "cè",
+        "medir / testar"
+      ],
+      [
+        "试",
+        "shì",
+        "experimentar / testar"
+      ]
+    ],
+    "可以": [
+      [
+        "可",
+        "kě",
+        "poder / permitir"
+      ],
+      [
+        "以",
+        "yǐ",
+        "elemento que integra 可以"
+      ]
+    ]
+  },
+  "characters": [
+    "请",
+    "我"
+  ],
+  "phrases": {
+    "want_give": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "想",
+          "xiǎng"
+        ],
+        [
+          "给",
+          "gěi"
+        ],
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "样品",
+          "yàngpǐn"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ xiǎng gěi nǐ yàngpǐn.",
+      "pt": "Gostaria de te dar uma amostra."
+    },
+    "give": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "给",
+          "gěi"
+        ],
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "样品",
+          "yàngpǐn"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ gěi nǐ yàngpǐn.",
+      "pt": "Eu te dou uma amostra."
+    },
+    "reverse": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "给",
+          "gěi"
+        ],
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "样品",
+          "yàngpǐn"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Nǐ gěi wǒ yàngpǐn.",
+      "pt": "Você me dá uma amostra."
+    },
+    "want_test": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "想",
+          "xiǎng"
+        ],
+        [
+          "做",
+          "zuò"
+        ],
+        [
+          "测试",
+          "cèshì"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ xiǎng zuò cèshì.",
+      "pt": "Gostaria de fazer um teste."
+    },
+    "ask_sample": {
+      "tokens": [
+        [
+          "可以",
+          "kěyǐ"
+        ],
+        [
+          "给",
+          "gěi"
+        ],
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "样品",
+          "yàngpǐn"
+        ],
+        [
+          "吗",
+          "ma"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Kěyǐ gěi wǒ yàngpǐn ma?",
+      "pt": "Pode me dar uma amostra?"
+    },
+    "please_sample": {
+      "tokens": [
+        [
+          "请",
+          "qǐng"
+        ],
+        [
+          "给",
+          "gěi"
+        ],
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "样品",
+          "yàngpǐn"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Qǐng gěi wǒ yàngpǐn.",
+      "pt": "Por favor, me dê uma amostra."
+    },
+    "yes": {
+      "tokens": [
+        [
+          "可以",
+          "kěyǐ"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Kěyǐ.",
+      "pt": "Claro."
+    },
+    "do_test": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "做",
+          "zuò"
+        ],
+        [
+          "测试",
+          "cèshì"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ zuò cèshì.",
+      "pt": "Eu faço o teste."
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "我",
+        "想",
+        "给",
+        "你",
+        "样品"
+      ],
+      "rule": "Use 想 antes do verbo para dizer que gostaria de fazer algo. 给 seguido da pessoa e da amostra informa a quem ela será entregue.",
+      "examples": [
+        "want_give",
+        "give",
+        "reverse"
+      ],
+      "identify": {
+        "word": "样品",
+        "options": [
+          "amostra",
+          "colega",
+          "motor"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioPhrase": "give",
+        "options": [
+          [
+            "我",
+            "给",
+            "你",
+            "样品"
+          ],
+          [
+            "你",
+            "给",
+            "我",
+            "样品"
+          ],
+          [
+            "我",
+            "想",
+            "给",
+            "你",
+            "样品"
+          ]
+        ],
+        "correct": 0
+      },
+      "build": "give",
+      "compare": [
+        {
+          "audio": "want_give",
+          "text": "want_give",
+          "correct": true
+        },
+        {
+          "audio": "reverse",
+          "text": "give",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "测试",
+        "做",
+        "可以",
+        "吗",
+        "请"
+      ],
+      "rule": "Use 做测试 para dizer fazer um teste; para solicitar uma amostra, use 可以 + 给 + pessoa + objeto + 吗 ou 请 antes do pedido.",
+      "examples": [
+        "want_test",
+        "ask_sample",
+        "please_sample",
+        "yes",
+        "do_test"
+      ],
+      "identify": {
+        "word": "测试",
+        "options": [
+          "amostra",
+          "teste",
+          "entrega"
+        ],
+        "correct": 1
+      },
+      "listen": {
+        "audioPhrase": "ask_sample",
+        "options": [
+          [
+            "请",
+            "给",
+            "我",
+            "样品"
+          ],
+          [
+            "我",
+            "做",
+            "测试"
+          ],
+          [
+            "可以",
+            "给",
+            "我",
+            "样品",
+            "吗"
+          ]
+        ],
+        "correct": 2
+      },
+      "build": "ask_sample",
+      "compare": [
+        {
+          "audio": "want_test",
+          "text": "want_test",
+          "correct": true
+        },
+        {
+          "audio": "do_test",
+          "text": "want_test",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "want_test"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "ask_sample"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "yes"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "give"
+    }
+  ],
+  "contextWords": []
+}

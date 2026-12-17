@@ -1,0 +1,427 @@
+{
+  "id": 64,
+  "title": "Oferecer apoio e indicar necessidades",
+  "goal": "Perguntar se o colega precisa de ajuda ou ferramentas e explicar uma necessidade.",
+  "context": "No setor de lavadoras, Lucas pergunta a Li de que apoio ele precisa para uma tarefa.",
+  "words": {
+    "你": [
+      "nǐ",
+      "você",
+      "Pronome para falar com um colega."
+    ],
+    "需要": [
+      "xūyào",
+      "precisar de",
+      "Vem antes do objeto de que se precisa."
+    ],
+    "帮助": [
+      "bāngzhù",
+      "ajuda / ajudar",
+      "Pode funcionar como substantivo ou verbo."
+    ],
+    "吗": [
+      "ma",
+      "partícula interrogativa",
+      "No fim de uma afirmação, forma pergunta de sim ou não."
+    ],
+    "我": [
+      "wǒ",
+      "eu / me",
+      "Pronome de quem fala."
+    ],
+    "要": [
+      "yào",
+      "querer / precisar",
+      "Expressa vontade ou necessidade, conforme o contexto."
+    ],
+    "也": [
+      "yě",
+      "também",
+      "Vem antes do verbo ou expressão verbal."
+    ],
+    "工具": [
+      "gōngjù",
+      "ferramenta(s)",
+      "Objeto utilizado para realizar uma tarefa."
+    ],
+    "什么": [
+      "shénme",
+      "o quê / qual",
+      "Ocupa o lugar da informação desconhecida."
+    ]
+  },
+  "newWords": [
+    "需要",
+    "帮助",
+    "要",
+    "工具"
+  ],
+  "reviewWords": [
+    "你",
+    "吗",
+    "我",
+    "也",
+    "什么"
+  ],
+  "parts": {
+    "需要": [
+      [
+        "需",
+        "xū",
+        "necessitar"
+      ],
+      [
+        "要",
+        "yào",
+        "querer / precisar"
+      ]
+    ],
+    "帮助": [
+      [
+        "帮",
+        "bāng",
+        "ajudar"
+      ],
+      [
+        "助",
+        "zhù",
+        "auxiliar"
+      ]
+    ],
+    "工具": [
+      [
+        "工",
+        "gōng",
+        "trabalho"
+      ],
+      [
+        "具",
+        "jù",
+        "utensílio / instrumento"
+      ]
+    ],
+    "什么": [
+      [
+        "什",
+        "shén",
+        "integra a expressão interrogativa"
+      ],
+      [
+        "么",
+        "me",
+        "elemento de tom neutro sem tradução autônoma aqui"
+      ]
+    ]
+  },
+  "characters": [
+    "要",
+    "也"
+  ],
+  "phrases": {
+    "offer": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "需要",
+          "xūyào"
+        ],
+        [
+          "帮助",
+          "bāngzhù"
+        ],
+        [
+          "吗",
+          "ma"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nǐ xūyào bāngzhù ma?",
+      "pt": "Você precisa de ajuda?"
+    },
+    "need": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "需要",
+          "xūyào"
+        ],
+        [
+          "帮助",
+          "bāngzhù"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ xūyào bāngzhù.",
+      "pt": "Preciso de ajuda."
+    },
+    "other": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "需要",
+          "xūyào"
+        ],
+        [
+          "帮助",
+          "bāngzhù"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Nǐ xūyào bāngzhù.",
+      "pt": "Você precisa de ajuda."
+    },
+    "what": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "需要",
+          "xūyào"
+        ],
+        [
+          "什么",
+          "shénme"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nǐ xūyào shénme?",
+      "pt": "Do que você precisa?"
+    },
+    "need_tools": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "需要",
+          "xūyào"
+        ],
+        [
+          "工具",
+          "gōngjù"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ xūyào gōngjù.",
+      "pt": "Preciso de ferramentas."
+    },
+    "want": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "要",
+          "yào"
+        ],
+        [
+          "工具",
+          "gōngjù"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ yào gōngjù.",
+      "pt": "Eu quero ferramentas."
+    },
+    "also": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "也",
+          "yě"
+        ],
+        [
+          "需要",
+          "xūyào"
+        ],
+        [
+          "工具",
+          "gōngjù"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ yě xūyào gōngjù.",
+      "pt": "Também preciso de ferramentas."
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "你",
+        "需要",
+        "帮助",
+        "吗",
+        "我"
+      ],
+      "rule": "需要 + objeto indica aquilo de que se precisa. 吗 no fim transforma a afirmação em pergunta.",
+      "examples": [
+        "offer",
+        "need",
+        "other"
+      ],
+      "identify": {
+        "word": "帮助",
+        "options": [
+          "ajuda",
+          "você",
+          "pergunta"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioPhrase": "offer",
+        "options": [
+          [
+            "我",
+            "需要",
+            "帮助"
+          ],
+          [
+            "你",
+            "需要",
+            "帮助",
+            "吗"
+          ],
+          [
+            "你",
+            "需要",
+            "帮助"
+          ]
+        ],
+        "correct": 1
+      },
+      "build": "offer",
+      "compare": [
+        {
+          "audio": "offer",
+          "text": "offer",
+          "correct": true
+        },
+        {
+          "audio": "other",
+          "text": "need",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "要",
+        "也",
+        "工具",
+        "什么"
+      ],
+      "rule": "要 indica vontade ou necessidade no contexto; 也 vem antes do verbo. 什么 ocupa o lugar da informação desconhecida, sem 吗.",
+      "examples": [
+        "what",
+        "need_tools",
+        "want",
+        "also"
+      ],
+      "identify": {
+        "word": "工具",
+        "options": [
+          "ajuda",
+          "ferramenta(s)",
+          "também"
+        ],
+        "correct": 1
+      },
+      "listen": {
+        "audioPhrase": "need_tools",
+        "options": [
+          [
+            "我",
+            "要",
+            "工具"
+          ],
+          [
+            "我",
+            "也",
+            "需要",
+            "工具"
+          ],
+          [
+            "我",
+            "需要",
+            "工具"
+          ]
+        ],
+        "correct": 2
+      },
+      "build": "also",
+      "compare": [
+        {
+          "audio": "want",
+          "text": "want",
+          "correct": true
+        },
+        {
+          "audio": "need_tools",
+          "text": "also",
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "offer"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "need"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "what"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "need_tools"
+    }
+  ],
+  "contextWords": []
+}
