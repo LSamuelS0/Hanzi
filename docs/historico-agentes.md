@@ -38,3 +38,9 @@ Auditoria dos especialistas de linguística e técnica; integração pelo coorde
 - Três especialistas produziram as lições 58–77; coordenação revisou e acrescentou 78–79 (componentes e pedido da chefia para teste). Trilha com 26 lições e 137 unidades lexicais distintas, 260 questões; 11 lições legadas preservadas como revisões opcionais.
 - Corrigidos replay/dupla avaliação, cancelamento de áudio, equivalência numérica restrita na transcrição, eventos atrasados e desbloqueio; gabarito V/F explícito. Ver [auditoria de M1](auditoria-modulo-01.md).
 - Testes automatizados não substituem escuta e voz humana; validação móvel/real pendente, sem merge na main.
+
+## 17/12/2026 — QA de layout e responsividade
+- Criado o perfil `qa_layout_hanzi` para revisão de interface, acessibilidade e regressões visualmente perceptíveis, com prioridade a celulares Android.
+- Usuário relatou barra inferior cobrindo parte do material de consulta e a imagem também indicou pontuação isolada. Critérios permanentes de aceite definidos em [QA de layout](qa-layout.md); testes e correções devem distinguir validação automatizada de uso em aparelho real.
+- Implementada a separação entre área rolável e navegação/ações, adaptação da sessão à altura da viewport, ajuste de foco/scroll e agrupamento de pontuação final com a palavra anterior. Build PWA atualizado; conteúdo curricular e dados de áudio/traços do repositório serão preservados na integração.
+- Testes existentes de áudio, 260 exercícios, navegação, fala simulada e dados passaram. Criado teste geométrico reproduzível de browser; execução local bloqueada pela ausência do binário Chromium. Conferência em aparelho Android e teste real de microfone continuam pendentes.

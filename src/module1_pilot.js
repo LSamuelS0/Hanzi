@@ -5,7 +5,13 @@ function pilotToken(w,py){
   if(PUNCT.test(w))return '<span class="pilot-punct">'+esc(w)+'</span>';
   return '<button type="button" class="pilot-token" data-w="'+esc(w)+'" data-py="'+esc(py)+'"><span>'+esc(w)+'</span><small>'+esc(py)+'</small></button>';
 }
-function pilotLine(p){return '<div class="pilot-line">'+p.tokens.map(([w,py])=>pilotToken(w,py)).join("")+'</div>';}
+// A closing punctuation mark must travel with the preceding token, never wrap alone.
+function groupTrailingPunct(tokens,render,isPunct=t=>PUNCT.test(t)){
+  const groups=[];
+  tokens.forEach((t,i)=>{const html=render(t,i);if(isPunct(t)&&groups.length)groups[groups.length-1].push(html);else groups.push([html]);});
+  return groups.map(g=>g.length>1?'<span class="token-chunk">'+g.join("")+'</span>':g[0]).join("");
+}
+function pilotLine(p){return '<div class="pilot-line">'+groupTrailingPunct(p.tokens,([w,py])=>pilotToken(w,py),([w])=>PUNCT.test(w))+'</div>';}
 function activePilot(){
   if(typeof SS!=="undefined"&&SS?.l?.pilot)return SS.l.pilot;
   if(typeof LS!=="undefined"&&LS&&typeof LESSONS!=="undefined")return LESSONS[LS.i]?.pilot||null;
@@ -141,7 +147,7 @@ function renderPilot(s){
   }
 }
 function pilotConsult(i){
-  const l=LESSONS[i],v=$("lessonView");LP=i;LS={i};stopAll();$("trilhaHome").hidden=true;$("sessionView").hidden=true;v.hidden=false;window.scrollTo(0,0);
+  const l=LESSONS[i],v=$("lessonView");LP=i;LS={i};stopAll();$("trilhaHome").hidden=true;$("sessionView").hidden=true;v.hidden=false;scrollStudyTop();
   v.innerHTML='<button class="back" id="cBack">← Voltar à lição</button><div class="panel"><h2>'+esc(l.t)+'</h2><p>'+esc(l.goal)+'</p>'+l.pilot.blocks.map((b,i)=>'<h3>Gramática '+(i+1)+'</h3><div class="pilot-line">'+b.words.map(pilotWord).join("")+'</div><div class="notebox pilot-rule">'+pilotRule(l,b.rule)+'</div>'+b.examples.map(k=>pilotPhraseCard(pilotPhrase(l,k),k)).join("")).join("")+'</div>';
   $("cBack").onclick=()=>openLessonPage(i);pilotBind(v,l);
 }
