@@ -1,0 +1,16 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const d=JSON.parse(fs.readFileSync('src/module1_lesson80.json'));
+const c=vm.createContext({console,C:{pilotLexicon:d.words,cpy:{}},PUNCT:/^[！？。，]$/,esc:String,Date,S:{srs:{},log:[]},save(){},barState(){},nextStep(){}});
+vm.runInContext(fs.readFileSync('src/module1_pilot.js','utf8'),c);
+const l={id:80,pilot:d},u=c.pilotUnits(l)[0],steps=c.pilotSteps(l,u);
+c.SS={l,u,steps,i:1,ok:0,xp:0};c.pilotGrade(false,'erro');c.pilotRecord('wrong','question','duplicate');
+assert.equal(c.SS.pilotResults.length,1);c.SS.i=2;c.pilotGrade(true,'certo');
+c.SS.i=3;c.pilotRecord('skip','question','áudio');
+c.SS.i=steps.length-1;c.pilotRecord('review','voice','melodia');
+const initialLength=steps.length;assert(c.pilotReviewIfNeeded());assert.equal(steps.length,initialLength+3);assert(!c.pilotReviewIfNeeded());
+assert.equal(steps[initialLength].pilot,'review');c.SS.i=initialLength+1;c.pilotGrade(true,'certo');
+c.SS.i=initialLength+2;c.pilotRecord('review','voice','melodia');
+const r=c.pilotReport(c.SS);assert.equal(r.correct,1);assert.equal(r.wrong,1);assert.equal(r.skipped,1);assert.equal(r.fixed,1);assert.equal(r.voiceReview,1);assert.equal(r.issues[0].n,2);
+assert.equal(c.SS.ok,1);assert.equal(c.SS.xp,10);
+assert.match(c.pilotSummaryHtml(c.SS),/Resultado deste exercício/);
+console.log('report: first attempt, bounded review, skipped, duplicate guard, difficulty ranking and no retry XP inflation OK');

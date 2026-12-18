@@ -44,7 +44,7 @@ function speechAssessmentHtml(t,you){
   const msg=sc.silent?"Não houve voz suficiente para analisar.":sc.clipped?"O áudio ficou saturado. Tente afastar um pouco o microfone.":!sc.aligned?"Não consegui separar as sílabas com segurança. Isso não significa que você errou.":sc.res.some(r=>r.status==="review")?"Algumas curvas parecem diferentes. Ouça o modelo e compare sem se preocupar com nota.":"Compare sua voz com o modelo. A curva tonal é uma indicação, não uma confirmação da pronúncia.";
   const pys=typeof pinyinSyllables==="function"?pinyinSyllables(t.p):null;
   const chips=sc.res.map((r,i)=>'<span class="syl '+(r.status==="compatible"?"ok":"skip")+'"><span class="hz">'+esc(r.c)+'</span><small>'+esc(pys?.length===sc.res.length?pys[i].py:(t.k==="syl"?t.p:""))+'</small>'+toneChipInner(r.w,r.e)+'<small>'+labels[r.status]+'</small></span>').join("");
-  return '<div class="notebox"><b>Melodia da voz</b><p>'+msg+'</p><div class="sylrow">'+chips+'</div><div class="small">Esta análise não reconhece palavras nem avalia o tom neutro. Você pode continuar mesmo sem resultado.</div></div>';
+  return '<div class="notebox"><b>Melodia da voz</b><p>'+msg+'</p><div class="sylrow">'+chips+'</div><div class="small">Esta análise não reconhece palavras nem avalia o tom neutro. Você pode continuar mesmo sem resultado.</div></div>'+(typeof speechAuditPanel==="function"?speechAuditPanel(t,you):"");
 }
 // ASR may render a spoken numeral as Arabic digits. Accept representational
 // equivalents for 0–99 (not different values); preserve decimal punctuation.
@@ -90,7 +90,7 @@ function bindSpeechRecognition(root){
     const t=MIC?.root===root?MIC.t:root.id==="micDefault"?fkCur:null;
     if(!t||t.k==="syl"){status.textContent="Use a verificação em palavras ou frases, não sílabas isoladas.";return;}
     if(recOn||starting){status.textContent="Encerre a gravação local antes de verificar as palavras.";return;}
-    cancelSpeechRecognition();stopAll();try{mineSrc?.stop();}catch(e){}
+    cancelSpeechRecognition();stopAll();if(typeof listenGen!=="undefined")listenGen++;try{mineSrc?.stop();}catch(e){}
     let rec;try{rec=new Recognition();}catch(e){status.textContent="Reconhecimento indisponível.";return;}
     const x={rec,button,status,t,timer:null};speechRecognitionActive=x;button.disabled=true;status.textContent="Fale a frase completa em mandarim agora.";
     const finish=msg=>{if(speechRecognitionActive!==x)return;speechRecognitionActive=null;clearTimeout(x.timer);button.disabled=!consent.checked;status.textContent=msg;};
@@ -98,6 +98,7 @@ function bindSpeechRecognition(root){
     rec.onresult=e=>{if(speechRecognitionActive!==x)return;const rows=Array.from(e.results||[]);if(!rows.length||rows.some(row=>row.isFinal===false))return;
       const actual=rows.map(row=>row[0]?.transcript||"").join("");const matched=transcriptMatches(t.h,actual);
       finish(actual?"O navegador entendeu: "+actual+" — "+(matched?"o texto corresponde à frase esperada (números podem aparecer em algarismos). Isso não confirma os tons.":"texto não confirmado; tente novamente ou continue. O reconhecimento pode falhar."):"Sem transcrição confiável. Continue normalmente.");
+      if(actual&&MIC?.root===root&&MIC.t===t&&typeof MIC.onTranscript==="function")MIC.onTranscript(matched);
       try{rec.stop();}catch(err){}
     };
     rec.onerror=()=>finish("Reconhecimento indisponível ou inconclusivo. Você pode continuar e usar a gravação local.");

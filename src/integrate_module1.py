@@ -4,9 +4,32 @@ from pathlib import Path
 
 ROOT=Path(__file__).parent
 
+# A ordem de ensino é independente dos IDs usados pelo progresso salvo.
+# Primeiro cumprimentos, perguntas de bem-estar, apresentações e contatos;
+# somente depois, pedidos, contexto de trabalho e vocabulário especializado.
+M1_LESSON_ORDER = (80, 62, 55, 57, 58, 54, 56, 59, 60, 61, *range(63, 80))
+
 def load_lessons():
     paths=[ROOT/"module1_pilot.json", *sorted(ROOT.glob("module1_lesson*.json"))]
-    return [json.loads(p.read_text(encoding="utf-8")) for p in paths]
+    rows=[json.loads(p.read_text(encoding="utf-8")) for p in paths]
+    by_id={d["id"]:d for d in rows}
+    if len(by_id)!=len(rows):
+        raise ValueError("IDs duplicados nos arquivos do Módulo 1")
+    if set(by_id)!=set(M1_LESSON_ORDER):
+        raise ValueError("Atualize M1_LESSON_ORDER ao adicionar ou remover aulas")
+    seen=set()
+    ordered=[]
+    for lesson_id in M1_LESSON_ORDER:
+        d=by_id[lesson_id]
+        context=set(d.get("contextWords", []))
+        # As classificações dos arquivos históricos refletem a antiga ordem.
+        # Reclassificar sem mudar a lista de alvos, as frases ou os IDs.
+        lexical=[w for w in d["words"] if w not in context]
+        d["newWords"]=[w for w in lexical if w not in seen]
+        d["reviewWords"]=[w for w in lexical if w in seen]
+        seen.update(lexical)
+        ordered.append(d)
+    return ordered
 
 def integrate_module1(content):
     first = next(l for l in content["lessons"] if l["mod"] == 1)

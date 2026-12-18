@@ -1,0 +1,433 @@
+{
+  "id": 80,
+  "title": "Cumprimentar e iniciar uma conversa",
+  "goal": "Cumprimentar colegas respeitando o horário e o grau de formalidade, perguntar como alguém está e encerrar uma conversa.",
+  "context": "Lucas encontra Li pela manhã no setor de lavadoras. Os colegas se cumprimentam antes do expediente e, depois de uma breve conversa, se despedem para voltar ao trabalho.",
+  "words": {
+    "你": [
+      "nǐ",
+      "você",
+      "Tratamento comum entre colegas. Em 你好, o primeiro terceiro tom é falado como segundo tom."
+    ],
+    "您": [
+      "nín",
+      "o senhor / a senhora",
+      "Tratamento respeitoso, útil com pessoas que você acaba de conhecer ou em situações formais."
+    ],
+    "好": [
+      "hǎo",
+      "bom / bem",
+      "Em cumprimentos, 你好 significa olá; com uma expressão de horário, indica bom dia, boa tarde ou boa noite."
+    ],
+    "早上": [
+      "zǎoshang",
+      "manhã",
+      "Em 早上好, forma um cumprimento de manhã. A segunda sílaba pode ser pronunciada em tom neutro."
+    ],
+    "晚上": [
+      "wǎnshang",
+      "noite",
+      "Em 晚上好, forma um cumprimento noturno. Não confundir com uma despedida antes de dormir."
+    ],
+    "下午": [
+      "xiàwǔ",
+      "tarde",
+      "Em 下午好, forma um cumprimento durante a tarde."
+    ],
+    "我": [
+      "wǒ",
+      "eu / me",
+      "Quem está falando."
+    ],
+    "很": [
+      "hěn",
+      "muito / marcador de grau",
+      "Antes de um adjetivo, ajuda a formar uma afirmação natural. Nem sempre indica intensidade forte."
+    ],
+    "吗": [
+      "ma",
+      "partícula de pergunta",
+      "No fim de uma afirmação, permite perguntar algo cuja resposta pode ser sim ou não."
+    ],
+    "再见": [
+      "zàijiàn",
+      "até logo / tchau",
+      "Expressão usada para se despedir."
+    ]
+  },
+  "newWords": [
+    "你",
+    "您",
+    "好",
+    "早上",
+    "晚上",
+    "下午",
+    "我",
+    "很",
+    "吗",
+    "再见"
+  ],
+  "reviewWords": [],
+  "contextWords": [],
+  "parts": {
+    "早上": [
+      [
+        "早",
+        "zǎo",
+        "cedo"
+      ],
+      [
+        "上",
+        "shàng",
+        "em cima / superior em outros usos; integra esta expressão de horário, com leitura neutra shang"
+      ]
+    ],
+    "晚上": [
+      [
+        "晚",
+        "wǎn",
+        "tarde / noite"
+      ],
+      [
+        "上",
+        "shàng",
+        "em cima / superior em outros usos; integra esta expressão de horário, com leitura neutra shang"
+      ]
+    ],
+    "下午": [
+      [
+        "下",
+        "xià",
+        "abaixo / posterior"
+      ],
+      [
+        "午",
+        "wǔ",
+        "meio-dia"
+      ]
+    ],
+    "再见": [
+      [
+        "再",
+        "zài",
+        "novamente"
+      ],
+      [
+        "见",
+        "jiàn",
+        "ver / encontrar"
+      ]
+    ]
+  },
+  "characters": [
+    "你",
+    "我"
+  ],
+  "phrases": {
+    "informal": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "好",
+          "hǎo"
+        ],
+        [
+          "！",
+          ""
+        ]
+      ],
+      "p": "Nǐ hǎo!",
+      "pt": "Olá!"
+    },
+    "formal": {
+      "tokens": [
+        [
+          "您",
+          "nín"
+        ],
+        [
+          "好",
+          "hǎo"
+        ],
+        [
+          "！",
+          ""
+        ]
+      ],
+      "p": "Nín hǎo!",
+      "pt": "Olá! (tratamento respeitoso)"
+    },
+    "morning": {
+      "tokens": [
+        [
+          "早上",
+          "zǎoshang"
+        ],
+        [
+          "好",
+          "hǎo"
+        ],
+        [
+          "！",
+          ""
+        ]
+      ],
+      "p": "Zǎoshang hǎo!",
+      "pt": "Bom dia!"
+    },
+    "evening": {
+      "tokens": [
+        [
+          "晚上",
+          "wǎnshang"
+        ],
+        [
+          "好",
+          "hǎo"
+        ],
+        [
+          "！",
+          ""
+        ]
+      ],
+      "p": "Wǎnshang hǎo!",
+      "pt": "Boa noite! (ao cumprimentar)"
+    },
+    "afternoon": {
+      "tokens": [
+        [
+          "下午",
+          "xiàwǔ"
+        ],
+        [
+          "好",
+          "hǎo"
+        ],
+        [
+          "！",
+          ""
+        ]
+      ],
+      "p": "Xiàwǔ hǎo!",
+      "pt": "Boa tarde!"
+    },
+    "askWell": {
+      "tokens": [
+        [
+          "你",
+          "nǐ"
+        ],
+        [
+          "好",
+          "hǎo"
+        ],
+        [
+          "吗",
+          "ma"
+        ],
+        [
+          "？",
+          ""
+        ]
+      ],
+      "p": "Nǐ hǎo ma?",
+      "pt": "Como você está?"
+    },
+    "well": {
+      "tokens": [
+        [
+          "我",
+          "wǒ"
+        ],
+        [
+          "很",
+          "hěn"
+        ],
+        [
+          "好",
+          "hǎo"
+        ],
+        [
+          "。",
+          ""
+        ]
+      ],
+      "p": "Wǒ hěn hǎo.",
+      "pt": "Estou bem."
+    },
+    "goodbye": {
+      "tokens": [
+        [
+          "再见",
+          "zàijiàn"
+        ],
+        [
+          "！",
+          ""
+        ]
+      ],
+      "p": "Zàijiàn!",
+      "pt": "Até logo!"
+    }
+  },
+  "blocks": [
+    {
+      "words": [
+        "你",
+        "您",
+        "好",
+        "早上",
+        "晚上"
+      ],
+      "rule": "Combine 你 ou 您 com 好 para cumprimentar alguém. Para variar pelo horário, use 早上 ou 晚上 antes de 好. Em 你好 os dois terceiros tons escritos não mudam; ao falar, o primeiro soa como segundo tom.",
+      "examples": [
+        "informal",
+        "formal",
+        "morning",
+        "evening"
+      ],
+      "identify": {
+        "word": "您",
+        "options": [
+          "manhã",
+          "você (tratamento respeitoso)",
+          "noite"
+        ],
+        "correct": 1
+      },
+      "listen": {
+        "audioPhrase": "morning",
+        "options": [
+          [
+            "晚上",
+            "好"
+          ],
+          [
+            "早上",
+            "好"
+          ],
+          [
+            "您",
+            "好"
+          ]
+        ],
+        "correct": 1
+      },
+      "build": "evening",
+      "compare": [
+        {
+          "audio": "formal",
+          "text": "formal",
+          "correct": true
+        },
+        {
+          "audio": "morning",
+          "text": "evening",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "words": [
+        "下午",
+        "我",
+        "很",
+        "吗",
+        "再见"
+      ],
+      "rule": "下午好 é um cumprimento para a tarde. 吗 no fim de uma frase indica pergunta de sim ou não; 我很好 é uma maneira de responder como se está (很 nem sempre é enfático). 你好吗 é uma pergunta útil de aprendizagem; na conversa cotidiana, colegas também fazem perguntas mais específicas, como veremos a seguir. Use 再见 para se despedir.",
+      "examples": [
+        "afternoon",
+        "askWell",
+        "well",
+        "goodbye"
+      ],
+      "identify": {
+        "word": "再见",
+        "options": [
+          "até logo / tchau",
+          "boa tarde",
+          "eu"
+        ],
+        "correct": 0
+      },
+      "listen": {
+        "audioPhrase": "well",
+        "options": [
+          [
+            "我",
+            "很",
+            "好"
+          ],
+          [
+            "你",
+            "好",
+            "吗"
+          ],
+          [
+            "下午",
+            "好"
+          ]
+        ],
+        "correct": 0
+      },
+      "build": "well",
+      "compare": [
+        {
+          "audio": "afternoon",
+          "text": "afternoon",
+          "correct": true
+        },
+        {
+          "audio": "well",
+          "text": "askWell",
+          "correct": false
+        }
+      ],
+      "reply": {
+        "prompt": "askWell",
+        "options": [
+          "afternoon",
+          "well",
+          "goodbye"
+        ],
+        "correct": 1
+      }
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "morning"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "informal"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "askWell"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "well"
+    },
+    {
+      "role": "A",
+      "name": "Lucas",
+      "phrase": "goodbye"
+    },
+    {
+      "role": "B",
+      "name": "Li",
+      "phrase": "goodbye"
+    }
+  ]
+}

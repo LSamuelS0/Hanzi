@@ -455,6 +455,11 @@ header .seal{flex:none}.hbtns{flex:none}
 .pilot-rule .pilot-token{display:inline-flex;vertical-align:middle;padding:2px 5px;min-width:44px;margin:2px;font-size:14px}.pilot-rule .pilot-token span{font-size:19px}.pilot-rule .pilot-token small{font-size:11px}.pilot-punct{font-size:24px}.pilot-phrase{padding:12px 0;border-bottom:1px solid var(--line);width:100%}
 .pilot-phrase .row{justify-content:center;margin:8px 0}.pilot-translation{text-align:center;color:var(--ink)}
 .pilot-options{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}.pilot-option{display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:8px;max-width:100%;box-sizing:border-box}
+[data-speed]{min-height:44px;min-width:44px}
+.speech-audit-panel{width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere}
+.speech-audit-panel button{min-height:44px;max-width:100%;white-space:normal}
+#pilotVoiceText:empty{display:none}
+[data-exercise-summary]{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
 .pilot-dialog{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;box-sizing:border-box}.pilot-dialog.mine{border-color:var(--jade)}.pilot-dialog .pilot-phrase{border:0}
 </style>
 
@@ -652,6 +657,7 @@ header .seal{flex:none}.hbtns{flex:none}
     <p class="muted">As frases tocam com gravações de falantes nativos. A voz do celular só é usada quando falta alguma gravação. Escolha a que soar mais natural. No Android, as vozes do Google costumam ser as melhores; no iPhone, procure por Tingting ou Meijia (dá pra baixar a versão “Aprimorada” nos Ajustes de Acessibilidade).</p>
     <label>Voz<select id="voiceSel"></select></label>
     <label>Velocidade: <span id="rateLbl"></span><input type="range" id="rate" min="0.5" max="1.1" step="0.05"></label>
+    <label class="tgl"><input type="checkbox" id="soundMute"> <span><b>Silenciar efeitos sonoros</b><br><span class="small">Não altera o áudio de palavras, frases ou gravações.</span></span></label>
     <button class="btn" id="testVoice">Testar: 你好，很高兴认识你。 (nǐ hǎo, hěn gāoxìng rènshi nǐ = olá, prazer em te conhecer)</button>
     <label>Microfone<select id="micSel"><option value="">Padrão do celular</option></select></label>
     <p class="small" style="margin:-6px 0 0">Se o seu fone for Bluetooth, o microfone dele costuma gravar baixo e cortado. Teste escolher o microfone do celular ou usar fone com fio.</p>
@@ -694,7 +700,7 @@ const FIREBASE=/*FIREBASE_CONFIG*/null;
 const CONV_API=/*CONV_API*/"";
 function inFrame(){try{return window.self!==window.top;}catch(e){return true;}}
 const ACC={mode:(FIREBASE&&!inFrame())?"guest":"local",user:null,dirty:false,timer:null,lastSync:0,status:"",fb:null,ready:false};
-function freshS(){return {custom:[],removed:[],srs:{},log:[],time:{},tones:{1:[0,0],2:[0,0],3:[0,0],4:[0,0]},voice:"",rate:0.85,newPerDay:8,newIntro:{},lessons:{},units:{},xp:0,goal:15,fc:{},fcNew:{},wrote:{},speak:{}};}
+function freshS(){return {custom:[],removed:[],srs:{},log:[],time:{},tones:{1:[0,0],2:[0,0],3:[0,0],4:[0,0]},voice:"",rate:0.85,soundMuted:false,newPerDay:8,newIntro:{},lessons:{},units:{},xp:0,goal:15,fc:{},fcNew:{},wrote:{},speak:{}};}
 function normS(s){const f=freshS();s=Object.assign(f,s||{});for(const k of ["lessons","units","fc","fcNew","wrote","speak","srs","time","newIntro"])if(!s[k]||typeof s[k]!=="object")s[k]={};
   if(!Array.isArray(s.log))s.log=[];if(!s.conv||typeof s.conv!=="object")s.conv={};if(s.xp==null)s.xp=0;if(!s.goal)s.goal=15;return s;}
 function readJSON(store,k){try{return JSON.parse(store.getItem(k)||"null");}catch(e){return null;}}
@@ -722,25 +728,55 @@ const items=()=>{const base=[...VOCAB().map(w=>({id:"w:"+w.h,k:"w",...w})),...SE
 let AUDIO={};let audioReady=fetch("audio.json").then(r=>r.json()).then(j=>{AUDIO=j;}).catch(()=>{});
 let STROKES={};const strokesReady=fetch("strokes.json").then(r=>r.json()).then(j=>{STROKES=j;}).catch(()=>{});
 let curAudio=null,audioEpoch=0,finishAudio=null;
-function stopAll(){audioEpoch++;cancelSpeechRecognition();const done=finishAudio;finishAudio=null;if(done)done(false);try{curAudio&&curAudio.pause();}catch(e){}try{mineSrc?.stop();}catch(e){}try{speechSynthesis.cancel();}catch(e){}}
-function playClip(key,rate){return new Promise(res=>{const b=AUDIO[key];if(!b){res(false);return;}
-  try{const a=new Audio("data:audio/mpeg;base64,"+b);curAudio=a;if(rate){a.playbackRate=rate;try{a.preservesPitch=true;a.webkitPreservesPitch=true;}catch(_){}}const done=ok=>{if(finishAudio===done)finishAudio=null;res(ok);};finishAudio=done;a.onended=()=>done(true);a.onerror=()=>done(false);a.play().catch(()=>done(false));}catch(e){res(false);}});}
-async function playSeq(keys){stopAll();const gen=audioEpoch;for(const k of keys){if(gen!==audioEpoch)return false;const ok=await playClip(k);if(!ok||gen!==audioEpoch)return false;}return true;}
+function audioCaptureBusy(){return (typeof recOn!=="undefined"&&recOn)||(typeof starting!=="undefined"&&starting)||(typeof speechRecognitionActive!=="undefined"&&!!speechRecognitionActive);}
+/* Efeitos curtos locais: não disputam o áudio didático nem o microfone. */
+const SOUND_PREF_KEY="hanzi-sound-muted";
+let fxContext=null,fxEpoch=0,fxNodes=new Set();
+const FX_NOTES={correct:[[660,0,.10],[880,.12,.14]],wrong:[[330,0,.12],[250,.14,.14]],exercise:[[523,0,.09],[659,.11,.09],[784,.22,.17]],module:[[523,0,.10],[659,.12,.10],[784,.24,.10],[1047,.36,.23]]};
+function soundMuted(){try{const v=localStorage.getItem(SOUND_PREF_KEY);if(v==="1"||v==="0")return v==="1";}catch(e){}return S.soundMuted===true;}
+function stopPilotSounds(){fxEpoch++;for(const node of fxNodes){try{node.stop();}catch(e){}try{node.disconnect();}catch(e){}}fxNodes.clear();}
+function setSoundMuted(muted){S.soundMuted=!!muted;try{localStorage.setItem(SOUND_PREF_KEY,muted?"1":"0");}catch(e){}if(muted)stopPilotSounds();save();}
+function didacticAudioBusy(){return !!finishAudio||!!(curAudio&&curAudio.paused===false&&!curAudio.ended)||(typeof mineSrc!=="undefined"&&!!mineSrc);}
+async function pilotSound(kind){
+  const aliases={ok:"correct",error:"wrong",finish:"exercise",endModule:"module"};
+  const notes=FX_NOTES[aliases[kind]||kind];
+  if(!Array.isArray(notes)||soundMuted()||audioCaptureBusy()||didacticAudioBusy())return false;
+  stopPilotSounds();const gen=fxEpoch;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+    if(!fxContext||fxContext.state==="closed")fxContext=new AC();
+    if(fxContext.state==="suspended")await fxContext.resume();
+    if(gen!==fxEpoch||soundMuted()||audioCaptureBusy()||didacticAudioBusy()||fxContext.state!=="running")return false;
+    const now=fxContext.currentTime;
+    for(const [freq,offset,dur] of notes){
+      const o=fxContext.createOscillator(),g=fxContext.createGain(),at=now+offset;
+      o.type="sine";o.frequency.setValueAtTime(freq,at);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.045,at+.012);g.gain.linearRampToValueAtTime(0,at+dur);
+      o.connect(g);g.connect(fxContext.destination);fxNodes.add(o);o.onended=()=>{fxNodes.delete(o);try{o.disconnect();g.disconnect();}catch(e){}};o.start(at);o.stop(at+dur+.015);
+    }
+    return true;
+  }catch(e){if(gen===fxEpoch)stopPilotSounds();return false;}
+}
+function stopAll(){audioEpoch++;stopPilotSounds();cancelSpeechRecognition();const done=finishAudio;finishAudio=null;if(done)done(false);try{curAudio&&curAudio.pause();}catch(e){}curAudio=null;try{mineSrc?.stop();}catch(e){}try{mineSrc=null;}catch(e){}try{speechSynthesis.cancel();}catch(e){}}
+function playClip(key,rate){return new Promise(res=>{const b=AUDIO[key];if(!b||audioCaptureBusy()){res(false);return;}let done;
+  try{const a=new Audio("data:audio/mpeg;base64,"+b);curAudio=a;if(rate){a.playbackRate=rate;try{a.preservesPitch=true;a.webkitPreservesPitch=true;}catch(_){}}done=ok=>{if(finishAudio===done){finishAudio=null;curAudio=null;}res(ok);};finishAudio=done;a.onended=()=>done(true);a.onerror=()=>done(false);a.play().catch(()=>done(false));}catch(e){if(done)done(false);else res(false);}});}
+async function playSeq(keys){if(audioCaptureBusy())return false;stopAll();const gen=audioEpoch;for(const k of keys){if(gen!==audioEpoch||audioCaptureBusy())return false;const ok=await playClip(k);if(!ok||gen!==audioEpoch)return false;}return true;}
 function voices(){try{return speechSynthesis.getVoices().filter(v=>/^zh|cmn/i.test(v.lang)&&!/HK|TW|yue/i.test(v.lang+v.name));}catch(e){return[];}}
 function bestVoice(){const vs=voices();if(S.voice){const v=vs.find(v=>v.name===S.voice);if(v)return v;}
   const rank=v=>(/natural|neural|online|premium|enhanced|aprimorad/i.test(v.name)?4:0)+(/google/i.test(v.name)?3:0)+(/xiaoxiao|tingting|meijia|yaoyao/i.test(v.name)?2:0)+(/zh-CN|zh_CN/i.test(v.lang)?1:0);
   return vs.sort((a,b)=>rank(b)-rank(a))[0];}
-function tts(text,rate,requireMandarin=false){return new Promise(res=>{try{stopAll();const u=new SpeechSynthesisUtterance(text);u.lang="zh-CN";u.rate=rate||S.rate;
+function tts(text,rate,requireMandarin=false){return new Promise(res=>{if(audioCaptureBusy()){res(false);return;}try{stopAll();const u=new SpeechSynthesisUtterance(text);u.lang="zh-CN";u.rate=rate||S.rate;
   const v=bestVoice();if(requireMandarin&&!v){res(false);return;}if(v)u.voice=v;const done=ok=>{if(finishAudio===done)finishAudio=null;res(ok);};finishAudio=done;u.onend=()=>done(true);u.onerror=()=>done(false);speechSynthesis.speak(u);}catch(e){finishAudio=null;res(false);}});}
 /* palavra: gravação humana inteira; senão junta partes gravadas; senão voz do celular */
 function wordKeys(h){if(AUDIO["w:"+h])return["w:"+h];const out=[];let i=0;
   while(i<h.length){let f=false;for(const L of[4,3,2,1]){const w=h.slice(i,i+L);if(w.length===L&&AUDIO["w:"+w]){out.push("w:"+w);i+=L;f=true;break;}}if(!f)return null;}return out;}
-async function sayWord(h){const k=wordKeys(h);if(k){const req=playSeq(k),gen=audioEpoch;if(await req||gen!==audioEpoch)return;}return tts(h);}
+async function sayWord(h){if(audioCaptureBusy())return false;const k=wordKeys(h);if(k){const req=playSeq(k),gen=audioEpoch;if(await req)return true;if(gen!==audioEpoch)return false;}return tts(h);}
 /* frase inteira: gravação nativa montada; voz do celular só se faltar */
-async function saySentence(h,slow,requireMandarin=false){stopAll();const gen=audioEpoch;
+async function saySentence(h,slow,requireMandarin=false,rate){if(audioCaptureBusy())return false;stopAll();const gen=audioEpoch;
+  // Taxa explícita: fator para gravação e para a velocidade de voz configurada; o booleano anterior continua compatível.
+  const speed=typeof rate==="number"&&Number.isFinite(rate)?Math.max(.5,Math.min(1.5,rate)):null;
   const key=AUDIO["f:"+h]?"f:"+h:(AUDIO["w:"+h]?"w:"+h:null);
-  if(key){if(await playClip(key,slow?0.8:1.12))return gen===audioEpoch;if(gen!==audioEpoch)return false;}
-  return tts(h,slow?Math.max(.5,S.rate-.25):S.rate,requireMandarin);
+  if(key){if(await playClip(key,speed??(slow?0.8:1.12)))return gen===audioEpoch;if(gen!==audioEpoch)return false;}
+  return tts(h,speed===null?(slow?Math.max(.5,S.rate-.25):S.rate):Math.max(.5,Math.min(1.5,(Number(S.rate)||1)*speed)),requireMandarin);
 }
 
 /* ---------- tempo de estudo ---------- */
@@ -988,11 +1024,12 @@ $("addForm").addEventListener("submit",e=>{e.preventDefault();
 function fillVoices(){const vs=voices();const cur=bestVoice();
   $("voiceSel").innerHTML=vs.length?vs.map(v=>`<option ${cur&&v.name===cur.name?"selected":""}>${esc(v.name)}</option>`).join(""):`<option>Nenhuma voz chinesa encontrada</option>`;}
 try{speechSynthesis.onvoiceschanged=fillVoices;}catch(e){}
-$("openSettings").onclick=()=>{fillVoices();fillMics();$("noiseOpt").checked=S.noiseFilter===true;$("rate").value=S.rate;$("rateLbl").textContent=S.rate+"×";$("newPerDay").value=S.newPerDay;try{$("settings").showModal();}catch(e){$("settings").setAttribute("open","");}};
+$("openSettings").onclick=()=>{fillVoices();fillMics();$("noiseOpt").checked=S.noiseFilter===true;$("soundMute").checked=soundMuted();$("rate").value=S.rate;$("rateLbl").textContent=S.rate+"×";$("newPerDay").value=S.newPerDay;try{$("settings").showModal();}catch(e){$("settings").setAttribute("open","");}};
 $("closeSettings").onclick=()=>{try{$("settings").close();}catch(e){$("settings").removeAttribute("open");}};
 $("voiceSel").onchange=e=>{S.voice=e.target.value;save();};
 $("rate").oninput=e=>{S.rate=+e.target.value;$("rateLbl").textContent=S.rate+"×";save();};
 $("noiseOpt").onchange=e=>{S.noiseFilter=e.target.checked;save();};
+$("soundMute").onchange=e=>setSoundMuted(e.target.checked);
 async function fillMics(){const sel=$("micSel");try{const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==="audioinput"&&d.deviceId&&d.deviceId!=="default");
   sel.innerHTML=`<option value="">Padrão do celular</option>`+ds.map((d,i)=>`<option value="${esc(d.deviceId)}" ${S.micId===d.deviceId?"selected":""}>${esc(d.label||("Microfone "+(i+1)))}</option>`).join("");
   if(!ds.some(d=>d.label))sel.insertAdjacentHTML("beforeend",`<option disabled>Grave uma vez para ver os nomes dos microfones</option>`);}catch(e){}}
@@ -1106,11 +1143,11 @@ function contourPoints(an,runs,n){ // reamostra cada sílaba em n pontos, normal
 
 let fkMode="word",fkCur=null,fkNative=null,lastRecUrl=null,lastRecSamples=null,mineSrc=null;
 /* toca a sua gravação com o volume aumentado (mesmo ganho usado na análise) */
-function playMine(){stopAll();try{mineSrc&&mineSrc.stop();}catch(e){}
+function playMine(){if(audioCaptureBusy())return;stopAll();try{mineSrc&&mineSrc.stop();}catch(e){}
   if(!lastRecSamples){if(lastRecUrl){const a=new Audio(lastRecUrl);curAudio=a;a.play().catch(()=>{});}return;}
   try{if(!ACtx)ACtx=new (window.AudioContext||window.webkitAudioContext)();if(ACtx.state==="suspended")ACtx.resume();
     const y=boost(lastRecSamples);const buf=ACtx.createBuffer(1,y.length,16000);buf.getChannelData(0).set(y);
-    const s=ACtx.createBufferSource();s.buffer=buf;s.connect(ACtx.destination);s.start();mineSrc=s;}
+    const s=ACtx.createBufferSource();s.buffer=buf;s.connect(ACtx.destination);mineSrc=s;s.onended=()=>{if(mineSrc===s)mineSrc=null;};s.start();}
   catch(e){const a=new Audio(lastRecUrl);curAudio=a;a.play().catch(()=>{});}}
 document.querySelectorAll("#fkMode .chip").forEach(b=>b.onclick=()=>{fkMode=b.dataset.m;PL=null;document.querySelectorAll("#fkMode .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));newTarget();});
 function nativeKeysFor(t){
@@ -1178,7 +1215,8 @@ function bindMic(root){const b=root.querySelector('[data-m="btn"]');
   b.addEventListener("pointerup",()=>{if(recOn&&Date.now()-pressAt>600)stopRec();});
   b.addEventListener("contextmenu",e=>e.preventDefault());
   b.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();recOn?stopRec():startRec();}});
-  const f=root.querySelector('[data-m="file"]');if(f)f.onchange=e=>{const x=e.target.files[0];if(x)handleRecording(x);e.target.value="";};bindSpeechRecognition(root);}
+  const f=root.querySelector('[data-m="file"]');if(f)f.onchange=e=>{const x=e.target.files[0];if(x)handleRecording(x);e.target.value="";};bindSpeechRecognition(root);
+  if(root.id!=="cvMic"&&!root.querySelector("[data-audit-hint]"))root.insertAdjacentHTML("beforeend",'<p class="small" data-audit-hint>Para auditoria voluntária, grave só sua voz, em local silencioso, sem conversas de terceiros nem dados pessoais.</p>');}
 function micHtml(){return `<div class="micwrap"><button data-m="btn" class="mic" aria-label="Gravar minha voz"><svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg></button>
   <div class="level"><i data-m="level"></i></div><div class="rectime" data-m="time">${IDLE_TXT}</div></div>
   <div class="small" data-m="msg" style="text-align:center"></div>
@@ -1187,7 +1225,7 @@ function micHtml(){return `<div class="micwrap"><button data-m="btn" class="mic"
 function inClaude(){try{return window.self!==window.top;}catch(e){return true;}}
 let pcm=[],pcmRate=48000,proc=null,recSrc=null,recOn=false,peak=0,recGeneration=0;
 async function startRec(){
-  if(starting||recOn)return;cancelSpeechRecognition();const gen=++recGeneration;starting=true;stopAll();
+  if(starting||recOn)return;clearSpeechAudit();cancelSpeechRecognition();const gen=++recGeneration;starting=true;listenGen++;stopAll();
   try{
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("unsupported");
     const nf=S.noiseFilter===true;
@@ -1218,45 +1256,105 @@ async function startRec(){
   }finally{starting=false;}
 }
 let lastLvl=0;
-function cancelRec(){recGeneration++;cancelSpeechRecognition();if(recOn){pcm=[];cleanupRec();}}
+function cancelRec(){recGeneration++;cancelSpeechRecognition();if(recOn){pcm=[];cleanupRec();}clearSpeechAudit();}
 function stopRec(){if(!recOn)return;recOn=false;const dur=Date.now()-recStart,rate=pcmRate,chunks=pcm,pk=peak;pcm=[];cleanupRec();
   if(dur<250){M("msg").textContent="Gravação muito curta. Toque e fale a frase inteira.";return;}
   const n=chunks.reduce((a,c)=>a+c.length,0),all=new Float32Array(n);let o=0;for(const c of chunks){all.set(c,o);o+=c.length;}
   const smp=resampleTo16k(all,rate);
-  if(pk<0.0008){M("msg").textContent="O microfone não captou som. Confira se ele não está mudo, aproxime o celular da boca ou escolha outro microfone em Ajustes.";return;}
+  if(!smp.length||(pk<0.0008&&MIC?.onSamples)){M("msg").textContent="O microfone não captou som. Confira se ele não está mudo, aproxime o celular da boca ou escolha outro microfone em Ajustes.";return;}
+  // Uma captura local real, mesmo muito baixa ou silenciosa, pode ser útil para diagnóstico.
+  // Não gere dados fictícios quando a captura está vazia.
   handleSamples(smp);}
 function resampleTo16k(x,sr){if(sr===16000)return x;const r=sr/16000,out=new Float32Array(Math.floor(x.length/r));
   for(let i=0;i<out.length;i++){const a=Math.floor(i*r),b=Math.min(x.length,Math.floor((i+1)*r));let s=0;for(let k=a;k<b;k++)s+=x[k];out[i]=s/Math.max(1,b-a);}return out;}
-function wavBlob(x){const b=new ArrayBuffer(44+x.length*2),v=new DataView(b);const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+function wavBuffer(x){const b=new ArrayBuffer(44+x.length*2),v=new DataView(b);const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
   w(0,"RIFF");v.setUint32(4,36+x.length*2,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
   v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,x.length*2,true);
-  for(let i=0;i<x.length;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,x[i]))*0x7fff,true);return new Blob([b],{type:"audio/wav"});}
+  for(let i=0;i<x.length;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,x[i]))*0x7fff,true);return b;}
+function wavBlob(x){return new Blob([wavBuffer(x)],{type:"audio/wav"});}
 function cleanupRec(update=true){recOn=false;clearInterval(recTimer);recTimer=null;
   try{proc&&proc.disconnect();recSrc&&recSrc.disconnect();}catch(e){}proc=null;recSrc=null;
   try{recStream&&recStream.getTracks().forEach(t=>t.stop());}catch(e){}recStream=null;
   try{recAC&&recAC.close();}catch(e){}recAC=null;if(update&&M("btn")){M("btn").classList.remove("recording");M("level").style.width="0";M("time").innerHTML=IDLE_TXT;}}
 /*SPEECH_ASSESSMENT*/
+/* ---------- auditoria voluntária da amostra oral (somente memória local) ---------- */
+let speechAuditSample=null,speechAuditSequence=0;
+function clearSpeechAudit(){
+  speechAuditSample=null;lastRecSamples=null;
+  if(lastRecUrl){URL.revokeObjectURL(lastRecUrl);lastRecUrl=null;}
+  if(typeof document!=="undefined")document.querySelectorAll("[data-speech-audit],[data-audit-discard]").forEach(b=>b.disabled=true);
+}
+function rememberSpeechAudit(t,you,samples,source="microphone",capturedAt=new Date().toISOString(),noiseFilter=S.noiseFilter===true){
+  speechAuditSample=null;
+  // O arquivo voluntário deve representar uma única tentativa breve, não uma conversa inteira.
+  if(!t||!you||!samples?.length||samples.length>16000*30)return null;
+  speechAuditSample={token:++speechAuditSequence,target:t,analysis:you,samples,source,capturedAt,noiseFilter};
+  return speechAuditSample;
+}
+function speechAuditPanel(t,you){
+  const a=speechAuditSample;
+  if(!a||a.target!==t||a.analysis!==you)return "";
+  return '<div class="notebox speech-audit-panel"><b>Amostra privada para auditoria</b><p class="small">O arquivo inclui sua voz e os resultados desta tentativa. Confira que não contém falas de terceiros nem dados pessoais. O app não envia a amostra a ninguém; compartilhe o arquivo manualmente só se desejar.</p><div class="row"><button class="play" type="button" data-speech-audit="'+a.token+'">Baixar amostra (JSON)</button><button class="play" type="button" data-audit-discard="'+a.token+'">Apagar gravação</button></div><p class="small" data-audit-status role="status" aria-live="polite"></p></div>';
+}
+function wavBase64(samples){
+  const bytes=new Uint8Array(wavBuffer(samples));let binary="";
+  for(let i=0;i<bytes.length;i+=16384)binary+=String.fromCharCode(...bytes.subarray(i,i+16384));
+  return btoa(binary);
+}
+function buildSpeechAudit(a){
+  if(!a?.samples?.length)return null;
+  const {target:t,analysis:you,samples:x}=a,sc=scoreSpeech(t,you);
+  let peak=0,energy=0,clippedSamples=0;
+  for(const v of x){const abs=Math.abs(v);peak=Math.max(peak,abs);energy+=v*v;if(abs>=.99)clippedSamples++;}
+  return {schema:"hanzi-voice-audit/1",
+    target:{kind:t.k,hanzi:t.h,pinyin:t.p,expectedTones:[...t.tones]},
+    capture:{source:a.source,capturedAt:a.capturedAt,durationMs:Math.round(x.length/16),noiseFilter:a.noiseFilter},
+    audio:{encoding:"base64",mimeType:"audio/wav",sampleRateHz:16000,channels:1,bitsPerSample:16,sampleCount:x.length,wavBase64:wavBase64(x)},
+    quality:{peak,rms:Math.sqrt(energy/x.length),clippedSamples,clipped:sc.clipped,silent:sc.silent,voicedFrames:you.voiced,totalFrames:you.st.length,aligned:sc.aligned},
+    analysis:{method:"pitch-contour-heuristic",frameMs:10,pitchSemitonesRelative100Hz:Array.from(you.st,v=>Number.isFinite(v)?v:null),referenceSemitones:Number.isFinite(you.ref)?you.ref:null,
+      tones:sc.res.map(r=>({character:r.c,lexicalTone:r.w,expectedSpokenTone:r.e,status:r.status})),asrIncluded:false},
+    privacy:"Amostra voluntária. Áudio mono PCM16 reamostrado a 16 kHz antes da amplificação para reprodução; o reconhecimento de palavras é uma tentativa separada e não integra este arquivo. Contém voz pessoal; não compartilhe sem conferir."};
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest?.("[data-speech-audit],[data-audit-discard]");if(!b)return;
+  const status=b.closest(".speech-audit-panel")?.querySelector("[data-audit-status]");
+  const token=Number(b.dataset.speechAudit||b.dataset.auditDiscard),a=speechAuditSample;
+  if(!a||token!==a.token){if(status)status.textContent="A amostra não está mais disponível. Grave novamente.";return;}
+  if(b.hasAttribute("data-audit-discard")){stopAll();clearSpeechAudit();if(status)status.textContent="Gravação apagada da memória do app. Arquivos que você já baixou continuam no aparelho.";return;}
+  try{
+    const data=buildSpeechAudit(a);if(!data)return;
+    const blob=new Blob([JSON.stringify(data)],{type:"application/json"});
+    const url=URL.createObjectURL(blob),link=document.createElement("a");
+    link.href=url;link.download="hanzi-amostra-"+Date.now()+".json";document.body.appendChild(link);
+    try{link.click();}finally{link.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}
+    if(status)status.textContent="Arquivo preparado para baixar. Compartilhe-o apenas se desejar.";
+  }catch(err){if(status)status.textContent="Não consegui preparar o arquivo. Você pode tentar novamente.";}
+});
 bindMic(document.getElementById("micDefault"));
 
 async function handleSamples(smp){
   if(MIC&&MIC.onSamples){M("msg").textContent="";MIC.onSamples(smp);return;}
-  const gen=recGeneration,t=MIC?MIC.t:fkCur;if(!t)return;
+  const gen=recGeneration,t=MIC?MIC.t:fkCur;if(!t||!smp?.length)return;
+  const capturedAt=new Date().toISOString(),noiseFilter=S.noiseFilter===true;
   if(lastRecUrl)URL.revokeObjectURL(lastRecUrl);lastRecUrl=URL.createObjectURL(wavBlob(smp));lastRecSamples=smp;
   M("msg").textContent="Analisando sua pronúncia…";
   const you=await analyze(smp);
   if(gen!==recGeneration)return;
+  rememberSpeechAudit(t,you,smp,"microphone",capturedAt,noiseFilter);
   if(MIC){M("msg").textContent="";MIC.onResult(t,you);return;}
   M("msg").textContent="Pronto! Veja o resultado abaixo. Grave de novo quantas vezes quiser.";
   renderResult(t,you);}
 async function handleRecording(blob){
   cancelRec();  if(MIC&&MIC.onFile){MIC.onFile(blob);return;}
   const gen=recGeneration,t=MIC?MIC.t:fkCur;if(!t)return;
+  const capturedAt=new Date().toISOString(),noiseFilter=S.noiseFilter===true;
   M("msg").textContent="Analisando sua pronúncia…";
   if(lastRecUrl)URL.revokeObjectURL(lastRecUrl);lastRecUrl=URL.createObjectURL(blob);lastRecSamples=null;
   let you;
-  try{const smp=await decode16k(await blob.arrayBuffer());if(gen!==recGeneration)return;lastRecSamples=smp;you=await analyze(smp);}
+  try{const smp=await decode16k(await blob.arrayBuffer());if(gen!==recGeneration||!smp.length)return;lastRecSamples=smp;you=await analyze(smp);}
   catch(e){if(gen!==recGeneration)return;M("msg").textContent="Não consegui ler esse arquivo de áudio. Tente gravar de novo (formatos comuns: m4a, mp3, ogg, webm, wav).";return;}
   if(gen!==recGeneration)return;
+  rememberSpeechAudit(t,you,lastRecSamples,"local-file",capturedAt,noiseFilter);
   if(MIC){M("msg").textContent="";MIC.onResult(t,you);return;}
   M("msg").textContent="Pronto! Veja o resultado abaixo. Grave de novo quantas vezes quiser.";
   renderResult(t,you);
@@ -1554,7 +1652,7 @@ function lessonChars(l){const seen=new Set(LESSONS.slice(0,LESSONS.indexOf(l)).f
   const fresh=all.filter(c=>!seen.has(c));return (fresh.length?fresh:all).slice(0,8);}
 const STROKES_OK=c=>/[\u4e00-\u9fff]/.test(c);
 function unitSub(l,u){
-  if(l.pilot)return u.kind==="pg"?u.words.length+" palavras · 2–5 min":u.kind==="w"?u.chars.length+" caracteres · 2–5 min":"Ouça e pratique os dois papéis · 2–5 min";
+  if(l.pilot)return u.kind==="pg"?u.words.length+" palavras · 5–10 min":u.kind==="w"?u.chars.length+" caracteres · 2–5 min":u.kind==="po"?"Escuta e repetição · 3–5 min":"Ouça e pratique os dois papéis · 2–5 min";
   if(u.kind==="w")return `${u.chars.length} caracteres: ${u.chars.map(c=>`${c} (${C.cpy[c]||""})`).join(" · ")}`;
   if(u.words)return u.words.map(w=>`${w} (${GL[w][0]})`).join(" · ");
   if(u.kind==="f")return `${l.ph.length} frases para ouvir, entender e montar`;
@@ -1570,10 +1668,12 @@ function lProgress(l){const us=unitsOf(l);return us.filter(u=>uState(l,u)&&uStat
 const started=l=>lessonDone(l)||!!S.lessons[l.id]||!!S.units[l.id];
 const M1DONE=()=>{const m1=LESSONS.filter(l=>l.mod===1),required=m1.filter(l=>l.pilot);
   if((required.length?required:m1).every(lessonDone))return true;
+  // Prior version had 26 required pilot lessons, before greetings ID80 was added.
+  const prior=required.filter(l=>l.id!==80);if(required.some(l=>l.id===80)&&prior.length&&prior.every(lessonDone))return true;
   return m1.filter(l=>!l.added).every(lessonDone)&&LESSONS.some(l=>l.mod>1&&started(l));};
 function lOpen(i){const l=LESSONS[i];if(i===0)return true;const prev=LESSONS[i-1];
   if(started(l))return true;
-  if(l.mod===1){if(!l.pilot&&M1DONE())return true;return lessonDone(prev);}
+  if(l.mod===1){if(!l.pilot&&M1DONE())return true;return lessonDone(prev)||l.pilot&&LESSONS.slice(i+1).some(x=>x.mod===1&&x.pilot&&started(x));}
   if(!M1DONE())return false;
   return prev.mod!==l.mod||lessonDone(prev);}
 function streakDays(){let st=0;for(let i=0;i<400;i++){const k=dayKey(Date.now()-i*DAY);const a=(S.time[k]||0)>60000||S.log.some(x=>dayKey(x.t)===k);if(a)st++;else if(i>0)break;}return st;}
@@ -1764,7 +1864,7 @@ function gradeUnit(s,ok){
 function renderStep(){
   const s=SS.steps[SS.i],body=$("sesBody");
   const total=SS.steps.length;$("sesProg").style.width=(SS.i/total*100)+"%";$("sesN").textContent=`${Math.min(SS.i+1,total)}/${total}`;
-  if(!s){finishUnit();return;}
+  if(!s){if(SS.l.pilot&&pilotReviewIfNeeded()){renderStep();return;}finishUnit();return;}
   barState("","", "Continuar",null);
   if(s.pilot){renderPilot(s);return;}
   if(s.learn==="w"){const [p,m,n]=GL[s.h];const ex=SS.l.ph.find(ph=>ph[0].includes(s.h));
@@ -1790,7 +1890,7 @@ function renderStep(){
   if(s.learn==="gp"){body.innerHTML=`<div class="stepcard">${gpCard(s.g,true)}<div class="row" style="justify-content:center" id="gpL">${listenBtns()}</div></div>`;
     bindListen($("gpL"),s.g.tk.join(""));body.querySelectorAll(".tok[data-i]").forEach(x=>x.onclick=()=>sayWord(s.g.tk[+x.dataset.i]));
     saySentence(s.g.tk.join(""));barState("","","Continuar",nextStep);return;}
-  if(s.q==="write"){strokesReady.then(()=>{if(SS&&SS.steps[SS.i]===s){if(SS.l.pilot&&!STROKES[s.ch]){$("sesBody").innerHTML="<div class=stepcard><p>Dados de escrita indisponíveis. Tente novamente quando a conexão estiver disponível.</p></div>";barState("","","Seguir sem avaliar escrita",nextStep);}else renderWriteStep(s);}});return;}
+  if(s.q==="write"){strokesReady.then(()=>{if(SS&&SS.steps[SS.i]===s){if(SS.l.pilot&&!STROKES[s.ch]){$("sesBody").innerHTML="<div class=stepcard><p>Dados de escrita indisponíveis. Tente novamente quando a conexão estiver disponível.</p></div>";barState("","","Seguir sem avaliar escrita",()=>{pilotRecord("skip","writing","Dados de traços indisponíveis");nextStep();});}else renderWriteStep(s);}});return;}
   if(s.q==="speak"){renderSpeakStep(s);return;}
   if(s.q==="build"){renderBuild(s);return;}
   let prompt="",opts=[],hz=false;
@@ -1892,11 +1992,11 @@ function renderWriteStep(s){
     <div class="row" style="justify-content:center"><button class="play" id="wAnim">▶ Ver a ordem de novo</button><button class="play" id="wSay">🔊 Ouvir</button></div>
     <div class="small" id="wMsg" aria-live="polite"></div></div>`;
   const f=writeFlow($("wB"),ch,{msg:m=>{const e=$("wMsg");if(e)e.textContent=m;},onDone:mis=>{if(!SS||SS.steps[SS.i]!==s)return;
-    const sc=Math.max(0,100-mis*15);SS.spoke.push(sc);if(mis<=2)SS.xp+=10;
+    const sc=Math.max(0,100-mis*15);if(SS.l.pilot){if(!pilotRecord(mis?"wrong":"correct","writing",mis+" erro(s) de traço"))return;if(typeof pilotSound==="function")pilotSound(mis?"wrong":"correct");}if(!s.retry){SS.spoke.push(sc);if(mis<=2)SS.xp+=10;}
     S.wrote=S.wrote||{};S.wrote[ch]=(S.wrote[ch]||0)+1;save();
     keepAboveBar($("wMsg"));barState(mis<=2?"good":"",`<div class="fbt">${mis===0?"Perfeito!":mis<=2?"Muito bem!":"Concluído."}</div><div class="fbi">${esc(ch)} (${esc(C.cpy[ch]||"")}) · ${mis} ${mis===1?"erro":"erros"}</div>`,"Continuar",nextStep);}});
   $("wAnim").onclick=f.anim;$("wSay").onclick=()=>sayWord(s.w&&[...s.w].length===1?s.w:ch);
-  sayWord(ch);f.anim();barState("","","Pular por agora",nextStep);
+  sayWord(ch);f.anim();barState("","","Pular por agora",()=>{if(SS.l.pilot)pilotRecord("skip","writing","Escrita não avaliada");nextStep();});
 }
 /* prática livre de escrita */
 let WCH=null;
@@ -1977,26 +2077,30 @@ function gradeFc(ch,g){
   showFc();scrollStudyTop();
 }
 function finishUnit(){
-  const {l,u}=SS;cancelRec();MIC=null;
-  const score=SS.scored?Math.round(SS.ok/SS.scored*100):(SS.spoke.length?Math.round(SS.spoke.reduce((a,b)=>a+b,0)/SS.spoke.length):null);
+  const {l,u}=SS;cancelRec();MIC=null;stopAll();
+  const moduleBefore=l.mod===1?M1DONE():LESSONS.filter(x=>x.mod===l.mod).every(lessonDone);
+  const finalUnit=u.kind==="t"||u.kind==="po";
+  const score=SS.scored?Math.round(SS.ok/SS.scored*100):(!l.pilot&&SS.spoke.length?Math.round(SS.spoke.reduce((a,b)=>a+b,0)/SS.spoke.length):null);
   const prev=uState(l,u)||{};const pass=u.kind!=="t"||score>=70;
   S.units[l.id]=S.units[l.id]||{};
   const first=pass&&!prev.done;
-  S.units[l.id][u.k]={done:!!(prev.done||pass),best:score==null?prev.best:Math.max(prev.best||0,score),last:Date.now()};
+  S.units[l.id][u.k]={done:!!(prev.done||pass),best:score==null?prev.best:Math.max(prev.best||0,score),last:Date.now(),...(l.pilot?{summary:pilotReport(SS)}:{})};
   if(first)SS.xp+=20;
   S.xp+=SS.xp;
   let lessonFirst=false;
-  if((u.kind==="t"||u.kind==="pd")&&pass){const st=S.lessons[l.id]||{best:0,tries:0,done:false};lessonFirst=!st.done;st.tries++;st.best=Math.max(st.best,score);st.done=true;st.last=Date.now();S.lessons[l.id]=st;
+  if(finalUnit&&pass){const st=S.lessons[l.id]||{best:0,tries:0,done:false};lessonFirst=!st.done;st.tries++;st.best=score==null?st.best:Math.max(st.best,score);st.done=true;st.last=Date.now();S.lessons[l.id]=st;
     if(lessonFirst)lessonItems(l).forEach(it=>{if(!S.srs[it.id])S.srs[it.id]={lv:1,due:Date.now()+DAY-3600000,n:1,miss:0,last:Date.now()};});}
   save();renderStats();renderRecent();
+  const moduleAfter=l.mod===1?M1DONE():LESSONS.filter(x=>x.mod===l.mod).every(lessonDone);
+  if(typeof pilotSound==="function")pilotSound(!moduleBefore&&moduleAfter?"module":"exercise");
   const us=unitsOf(l),k=us.findIndex(x=>x.k===u.k),nu=us[k+1];const li=SS.li;const nextIndex=l.pilot&&LESSONS[li+1]?.mod===1&&!LESSONS[li+1]?.pilot?LESSONS.findIndex(x=>x.mod>1):li+1;const nextL=LESSONS[nextIndex];
   const mins=Math.max(1,Math.round((Date.now()-SS.start)/60000));
   $("sesProg").style.width="100%";$("sesN").textContent="";
   $("sesBody").innerHTML=`<div class="stepcard finish">
     <div class="bigring" style="--p:${score??100}"><span>${score==null?"✓":score+"%"}</span></div>
-    <h2>${!pass?"Quase lá!":(u.kind==="t"||u.kind==="pd")?(lessonFirst?"Lição concluída!":"Teste concluído!"):"Etapa concluída!"}</h2>
-    <p class="muted">${!pass?"Você precisa de 70% no teste para liberar a próxima lição. Revise as etapas e tente de novo.":(u.kind==="t"||u.kind==="pd")&&lessonFirst?"A próxima lição foi liberada e as palavras desta entraram na sua revisão diária.":u.kind==="s"?"Continue praticando a fala sempre que puder.":u.kind==="w"?"Volte para treinar a escrita em Praticar → Escrever hanzi sempre que quiser.":"Bom trabalho! Siga para a próxima etapa."}</p>
-    <div class="fstats"><span>${SS.scored?`<b>${SS.ok}/${SS.scored}</b>certas de primeira`:u.kind==="w"?`<b>${SS.spoke.length}</b>hanzi escritos`:u.kind==="pd"?`<b>2</b>papéis praticados`:`<b>${SS.speechPracticed||0}</b>gravações`}</span><span><b>+${SS.xp}</b>XP</span><span><b>${mins}</b>min</span></div></div>`;
+    <h2>${!pass?"Quase lá!":finalUnit?(lessonFirst?"Lição concluída!":"Teste concluído!"):"Etapa concluída!"}</h2>
+    <p class="muted">${!pass?"Você precisa de 70% no teste para liberar a próxima lição. Revise as etapas e tente de novo.":finalUnit&&lessonFirst?"A próxima lição foi liberada e as palavras desta entraram na sua revisão diária.":u.kind==="s"?"Continue praticando a fala sempre que puder.":u.kind==="w"?"Volte para treinar a escrita em Praticar → Escrever hanzi sempre que quiser.":"Bom trabalho! Siga para a próxima etapa."}</p>
+    <div class="fstats"><span>${SS.scored?`<b>${SS.ok}/${SS.scored}</b>certas de primeira`:u.kind==="w"?`<b>${SS.spoke.length}</b>hanzi escritos`:u.kind==="pd"?`<b>${(SS.pilotResults||[]).filter(x=>x.kind==="voice"&&!x.retry&&x.status!=="skip").length}</b>falas gravadas`:`<b>${l.pilot?(SS.pilotResults||[]).filter(x=>x.kind==="voice"&&!x.retry&&x.status!=="skip").length:SS.speechPracticed||0}</b>gravações`}</span><span><b>+${SS.xp}</b>XP</span><span><b>${mins}</b>min</span></div>${l.pilot?pilotSummaryHtml(SS):""}</div>`;
   const goNext=()=>{SS=null;document.body.classList.remove("insession");
     if(!pass){startUnit(li,u.k);return;}
     if(nu)startUnit(li,nu.k);else if(nextL){openLessonPage(nextIndex);}else renderMap();};
@@ -2264,7 +2368,7 @@ function cvRender(){
     (CV.done&&!CV.busy?`<div class="cvwarn good">🎉 Você cumpriu o objetivo! Pode continuar conversando ou tocar em <b>Terminar e ver resumo</b>.</div>`:"");
   $("cvLog").querySelectorAll(".cvmsg.t[data-i]").forEach(el=>{const m=CV.msgs[+el.dataset.i];
     el.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==="say")cvSay(m);else if(a==="slow")cvSay(m,true);else if(a==="py"){m.showPy=true;cvRender();}else if(a==="pt"){m.showPt=true;cvRender();}});});
-  $("cvLog").querySelectorAll("[data-rec]").forEach(b=>b.onclick=()=>{stopAll();const a=new Audio(CV.msgs[+b.dataset.rec].rec);curAudio=a;a.play().catch(()=>{});});
+  $("cvLog").querySelectorAll("[data-rec]").forEach(b=>b.onclick=()=>{if(audioCaptureBusy())return;stopAll();const a=new Audio(CV.msgs[+b.dataset.rec].rec);curAudio=a;a.play().catch(()=>{});});
   $("cvLog").querySelectorAll("[data-corr]").forEach(b=>b.onclick=()=>tts(CV.msgs[+b.dataset.corr].corr.zh));
   // ajuda progressiva
   const H=["🐢 Ouvir devagar"+(d==="zh"?" e ver o pinyin":""),"Ver a tradução","Dica: começo da resposta","Ver respostas possíveis"];

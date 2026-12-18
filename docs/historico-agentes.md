@@ -44,3 +44,14 @@ Auditoria dos especialistas de linguística e técnica; integração pelo coorde
 - Usuário relatou barra inferior cobrindo parte do material de consulta e a imagem também indicou pontuação isolada. Critérios permanentes de aceite definidos em [QA de layout](qa-layout.md); testes e correções devem distinguir validação automatizada de uso em aparelho real.
 - Implementada a separação entre área rolável e navegação/ações, adaptação da sessão à altura da viewport, ajuste de foco/scroll e agrupamento de pontuação final com a palavra anterior. Build PWA atualizado; conteúdo curricular e dados de áudio/traços do repositório serão preservados na integração.
 - Testes existentes de áudio, 260 exercícios, navegação, fala simulada e dados passaram. Criado teste geométrico reproduzível de browser; execução local bloqueada pela ausência do binário Chromium. Conferência em aparelho Android e teste real de microfone continuam pendentes.
+
+## 18/12/2026 — Aprofundamento pedagógico e prática oral
+- Usuário aprovou reorganizar M1 começando por cumprimentos, perguntas e apresentações; acrescentar exercícios de voz em cada Gramática e etapa oral final com dois desafios sem legenda, velocidades de áudio, revisão dos erros, relatórios por exercício e quatro sinais sonoros.
+- Currículo: lição 80 inédita (cumprimentos), 27 lições novas no M1, 141 unidades lexicais distintas, 861 questões objetivas e 281 oportunidades de fala (54 sem legenda). Contagens automáticas do fluxo antes de revisões. Ordem pedagógica explícita, IDs legados intactos. Progressão e dados de áudio/traços preservados.
+- Técnica: ritmo de reprodução 0,8/1/1,2×; efeitos locais e mudo persistente; reconhecimento lexical e indícios acústicos separados, sem pontuação artificial. Coordenação: cinco etapas, itens por palavra, lacunas, montagem por áudio, retentativas limitadas e resumos de desempenho. Escolha de resposta natural curada na lição 80; ampliar este formato e variantes de retentativa após validação.
+- Novo perfil pesquisador_historico_hanzi: consultas paralelas somente leitura, evidência/versão e incertezas explícitas. QA de layout: novos testes de fluxo e geometria para sete dimensões.
+- Testes de conteúdo e lógica de perguntas, áudio simulado, retentativas, relatório e reconhecimento simulado aprovados. Execução visual local bloqueada por binário Chromium ausente. Validação oral, duração e layout real no Android ainda necessárias. Sem publicação até autorização aplicável.
+
+## 18/12/2026 — Publicação aprovada e diagnóstico voluntário de fala
+- Usuário autorizou publicar na main oficial e solicitou amostras para os agentes investigarem reconhecimento de voz.
+- Diretriz: exportação explícita de tentativa de voz local, sem envio automático nem gravações pessoais no repositório; procedimento de auditoria em [amostras de voz](amostras-voz.md). A equipe somente poderá analisar amostras efetivamente compartilhadas pelo aluno.

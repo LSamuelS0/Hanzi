@@ -7,7 +7,7 @@ from integrate_module1 import load_lessons,integrate_module1
 class Module1(unittest.TestCase):
     def test_content(self):
         data=load_lessons()
-        self.assertEqual([d["id"] for d in data],list(range(54,80)))
+        self.assertEqual([d["id"] for d in data],[80,62,55,57,58,54,56,59,60,61,*range(63,80)])
         all_words=set()
         def sound_key(p):return re.sub(r"[\s\W_]","",p.lower())
         for d in data:
@@ -66,8 +66,8 @@ class Module1(unittest.TestCase):
     def test_integrated(self):
         raw=json.loads((ROOT/"src/ctest.json").read_text());old=[l["id"] for l in raw["lessons"]]
         c=integrate_module1(raw)
-        self.assertEqual([l["id"] for l in c["lessons"]],list(range(54,80))+old)
-        self.assertEqual(c["modules"][0]["ids"][:26],list(range(54,80)))
+        self.assertEqual([l["id"] for l in c["lessons"]],[80,62,55,57,58,54,56,59,60,61,*range(63,80)]+old)
+        self.assertEqual(c["modules"][0]["ids"][:27],[80,62,55,57,58,54,56,59,60,61,*range(63,80)])
         self.assertEqual(len(set(l["id"] for l in c["lessons"])),len(c["lessons"]))
         for d in load_lessons():
             self.assertTrue(set(d["words"])<=c["pilotLexicon"].keys())

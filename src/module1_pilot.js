@@ -39,18 +39,18 @@ function pilotOption(l,op){
   return tokens&&tokens.length===words.length&&tokens.every(([w],i)=>w===words[i])?tokens.map(([w,py])=>pilotToken(w,py)).join(""):words.map(pilotWord).join("");
 }
 function pilotPhraseCard(p,key){
-  return '<div class="pilot-phrase">'+pilotLine(p)+'<div class="row"><button class="play sm" data-pa="'+esc(key)+'">▶ Ouvir</button><button class="play sm" data-pt>Tradução</button></div><div class="pilot-translation" hidden>'+esc(p.pt)+'</div></div>';
+  return '<div class="pilot-phrase">'+pilotLine(p)+'<div class="row"><button class="play sm" data-pa="'+esc(key)+'">▶ Ouvir</button><button class="play sm" data-pa="'+esc(key)+'" data-rate="0.8">Lenta</button><button class="play sm" data-pa="'+esc(key)+'" data-rate="1.2">Rápida</button><button class="play sm" data-pt>Tradução</button></div><div class="pilot-translation" hidden>'+esc(p.pt)+'</div></div>';
 }
 function pilotBind(root,l){
   root.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{const p=b.closest(".pilot-phrase"),v=p.querySelector(".pilot-translation");v.hidden=!v.hidden;b.textContent=v.hidden?"Tradução":"Ocultar tradução";});
-  root.querySelectorAll("[data-pa]").forEach(b=>b.onclick=()=>pilotAudio(pilotText(pilotPhrase(l,b.dataset.pa)),b));
+  root.querySelectorAll("[data-pa]").forEach(b=>b.onclick=()=>pilotAudio(pilotText(pilotPhrase(l,b.dataset.pa)),b,Number(b.dataset.rate)||1));
 }
-async function pilotAudio(text,button){
+async function pilotAudio(text,button,rate=1){
   if(button.disabled)return false;
-  if(recOn||starting){const status=button.closest(".stepcard")?.querySelector("[data-audio-state]");if(status)status.textContent="Encerre a gravação antes de ouvir o modelo.";return false;}
+  if(recOn||starting||typeof speechRecognitionActive!=="undefined"&&speechRecognitionActive){const status=button.closest(".stepcard")?.querySelector("[data-audio-state]");if(status)status.textContent="Encerre a gravação antes de ouvir o modelo.";return false;}
   button.disabled=true;const old=button.textContent;button.textContent="Reproduzindo…";
   let ok=false, timer;
-  try{const promise=saySentence(text,false,true),gen=audioEpoch;ok=await Promise.race([promise,new Promise(r=>timer=setTimeout(()=>{if(gen===audioEpoch)stopAll();r(false);},15000))]);}
+  try{const promise=saySentence(text,false,true,rate),gen=audioEpoch;ok=await Promise.race([promise,new Promise(r=>timer=setTimeout(()=>{if(gen===audioEpoch)stopAll();r(false);},15000))]);}
   catch(e){ok=false;}
   finally{clearTimeout(timer);button.disabled=false;button.textContent=old;}
   const st=button.closest(".stepcard")?.querySelector("[data-audio-state]");
@@ -62,21 +62,97 @@ function pilotUnits(l){
     {k:"p1",t:"Gramática 1",ic:"法",cls:"u-v",kind:"pg",words:l.pilot.blocks[0].words,block:0},
     {k:"p2",t:"Gramática 2",ic:"语",cls:"u-g",kind:"pg",words:l.pilot.blocks[1].words,block:1},
     {k:"pw",t:"Escrita",ic:"写",cls:"u-w",kind:"w",chars:l.pilot.characters},
-    {k:"pd",t:"Prática com diálogo",ic:"说",cls:"u-s",kind:"pd"}
+    {k:"pd",t:"Prática com diálogo",ic:"说",cls:"u-s",kind:"pd"},
+    {k:"po",t:"Escute e fale",ic:"听",cls:"u-s",kind:"po"}
   ];
 }
 function pilotSteps(l,u){
+  const d=l.pilot, steps=[];
   if(u.kind==="pg"){
-    const b=l.pilot.blocks[u.block];
-    return [{pilot:"learn",block:u.block},{pilot:"identify",q:"pilot",data:b.identify},{pilot:"listen",q:"pilot",data:b.listen},{pilot:"build",q:"pilot",data:b.build},...b.compare.map(data=>({pilot:"compare",q:"pilot",data}))];
+    const b=d.blocks[u.block], words=b.words;
+    steps.push({pilot:"learn",block:u.block});
+    // Every target receives a scored recall task, not just an example.
+    for(const w of words){
+      const correct=d.words[w][1],other=[...new Set(words.filter(x=>x!==w).map(x=>d.words[x][1]))].filter(x=>x!==correct);
+      steps.push({pilot:"identify",q:"pilot",data:{word:w,options:[correct,...other.slice(0,3)],correct:0},focus:w},
+        {pilot:"listenMeaning",q:"pilot",data:{word:w,options:[correct,...other.slice(0,3)],correct:0},focus:w});
+    }
+    steps.push({pilot:"listen",q:"pilot",data:b.listen,focus:b.listen.audioWord||b.listen.audioPhrase},
+      {pilot:"fill",q:"pilot",data:b.build,focus:b.build},
+      {pilot:"build",q:"pilot",data:b.build,focus:b.build},
+      {pilot:"build",q:"pilot",data:b.examples.find(k=>k!==b.build)||b.build,audio:true,focus:b.examples.find(k=>k!==b.build)||b.build},
+      ...b.compare.map(data=>({pilot:"compare",q:"pilot",data,focus:data.audio})),
+      ...(b.reply?[{pilot:"reply",q:"pilot",data:b.reply,focus:b.reply.options[b.reply.correct]}]:[]),
+      {pilot:"voice",key:b.build,focus:b.build});
+  }else if(u.kind==="w")steps.push(...u.chars.map(ch=>({q:"write",ch,w:ch,focus:ch})));
+  else if(u.kind==="pd"){
+    steps.push({pilot:"dialogue",mode:"listen"},...d.dialogue.map(line=>({pilot:"voice",key:line.phrase,role:line.name,focus:line.phrase})));
+  }else{
+    const keys=[...new Set([...d.blocks.map(b=>b.build),...d.dialogue.map(x=>x.phrase),...Object.keys(d.phrases)])];
+    const guided=keys.slice(0,2),remaining=keys.slice(2).sort((a,b)=>pilotText(d.phrases[b]).length-pilotText(d.phrases[a]).length);
+    steps.push(...guided.map(key=>({pilot:"voice",key,focus:key})),...remaining.slice(0,2).map(key=>({pilot:"voice",key,blind:true,focus:key})));
   }
-  if(u.kind==="w")return u.chars.map(ch=>({q:"write",ch,w:ch}));
-  return ["listen","A","B","both"].map(mode=>({pilot:"dialogue",mode}));
+  return steps.map((s,i)=>({...s,pid:i}));
+}
+function pilotFocus(s,l=SS.l){
+  const k=s?.focus,p=l.pilot.phrases[k];
+  const part=Object.values(l.pilot.parts||{}).flat().find(x=>x[0]===k),info=l.pilot.words[k]||[part?.[1]||C.cpy?.[k]||"",part?.[2]||""];
+  return p?{h:pilotText(p),p:p.p,pt:p.pt}:{h:k||"",p:info[0],pt:info[1]};
+}
+function pilotRecord(status,kind,detail=""){
+  const s=SS.steps[SS.i];if(!s)return false;
+  const list=SS.pilotResults||(SS.pilotResults=[]),retry=!!s.retry;
+  const old=list.find(x=>x.pid===s.pid&&x.kind===kind&&x.retry===retry);
+  if(old)return false; // first submitted result, not repeated clicks
+  const focus=pilotFocus(s);list.push({pid:s.pid,kind,status,retry,detail,focus});
+  // Existing spaced repetition items: bring persistent difficulties forward.
+  if(retry&&(status==="wrong"||status==="review")&&typeof S!=="undefined"&&S.srs){
+    const id=(SS.l.pilot.words[focus.h]?"w:":"s:")+focus.h;
+    if(kind!=="writing"&&focus.h)S.srs[id]={...(S.srs[id]||{lv:0,n:0,miss:0}),due:Date.now(),last:Date.now()};
+  }
+  return true;
+}
+function pilotReviewQueue(session){
+  const ids=new Set((session.pilotResults||[]).filter(x=>!x.retry&&(x.status==="wrong"||x.status==="review")).map(x=>x.pid));
+  return session.steps.filter(s=>!s.retry&&ids.has(s.pid)).map(s=>({...s,retry:true}));
+}
+function pilotReviewIfNeeded(){
+  if(!SS.l.pilot||SS.pilotReviewAdded)return false;
+  SS.pilotReviewAdded=true;const retry=pilotReviewQueue(SS);
+  if(!retry.length)return false;
+  SS.steps.push({pilot:"review",count:retry.length},...retry);return true;
+}
+function pilotReport(session){
+  const rows=session.pilotResults||[],first=rows.filter(x=>!x.retry&&x.kind==="question"),reviews=rows.filter(x=>x.retry);
+  const wrong=first.filter(x=>x.status==="wrong"),hit=first.filter(x=>x.status==="correct");
+  const fixed=reviews.filter(x=>x.kind==="question"&&x.status==="correct").length;
+  const voiceFixed=reviews.filter(x=>x.kind==="words"&&x.status==="correct"&&rows.some(y=>!y.retry&&y.pid===x.pid&&y.kind==="words"&&y.status==="review")).length;
+  const writingFixed=reviews.filter(x=>x.kind==="writing"&&x.status==="correct").length;
+  const focus=new Map();
+  for(const r of rows.filter(x=>x.status==="wrong"||x.status==="review")){
+    const k=r.focus.h+"|"+r.kind,prev=focus.get(k)||{...r,n:0};prev.n++;focus.set(k,prev);
+  }
+  const issues=[...focus.values()].sort((a,b)=>b.n-a.n).slice(0,3);
+  const voice=rows.filter(x=>!x.retry&&x.kind==="voice"),asr=rows.filter(x=>!x.retry&&x.kind==="words"),writing=rows.filter(x=>!x.retry&&x.kind==="writing");
+  return {correct:hit.length,wrong:wrong.length,skipped:rows.filter(x=>!x.retry&&x.status==="skip").length,fixed,voiceFixed,writingFixed,issues,voice:voice.filter(x=>x.status!=="skip").length,confirmed:asr.filter(x=>x.status==="correct").length,unconfirmed:asr.filter(x=>x.status==="review").length,voiceReview:voice.filter(x=>x.status==="review").length,voiceInconclusive:voice.filter(x=>x.status==="inconclusive").length,writes:writing.filter(x=>x.status!=="skip").length,writeErrors:writing.filter(x=>x.status==="wrong").length};
+}
+function pilotSummaryHtml(session){
+  const r=pilotReport(session),e=esc;
+  return '<div class="panel" data-exercise-summary style="width:100%;min-width:0;overflow-wrap:anywhere"><h3>Resultado deste exercício</h3>'+
+    '<div data-summary-result>'+(session.u.kind==='pg'?'Acertos de primeira: <b>'+r.correct+'</b> · Erros: <b>'+r.wrong+'</b> · ':'')+'Sem avaliação: '+r.skipped+'</div>'+
+    (r.wrong?'<p>Corrigidas na revisão: '+r.fixed+'/'+r.wrong+'</p>':'')+
+    (r.voice||r.confirmed||r.unconfirmed?'<p>Gravações locais: '+r.voice+' · Textos confirmados: '+r.confirmed+' · Textos não confirmados: '+r.unconfirmed+' · Curvas tonais para comparar: '+r.voiceReview+' · Análises inconclusivas: '+r.voiceInconclusive+'. A confirmação de texto não certifica os tons.</p>'+(r.voiceFixed?'<p>Textos confirmados após revisão: '+r.voiceFixed+'</p>':''):'')+
+    (r.writes?'<p>Caracteres escritos: '+r.writes+' · Sem erros de traço: '+(r.writes-r.writeErrors)+' · Com erros de traço: '+r.writeErrors+'</p>'+(r.writingFixed?'<p>Corrigidos na revisão: '+r.writingFixed+'</p>':''):'')+
+    '<h3>O que reforçar</h3>'+ (r.issues.length?r.issues.map(x=>'<div class="notebox">'+(Object.values(session.l.pilot.phrases).find(p=>pilotText(p)===x.focus.h)?pilotLine(Object.values(session.l.pilot.phrases).find(p=>pilotText(p)===x.focus.h)):pilotToken(x.focus.h,x.focus.p))+'<div>'+e(x.focus.pt)+'</div><div>'+e(x.detail||"Reforce esta questão.")+' · '+x.n+' tentativa(s) com dificuldade</div></div>').join(""):'<p>Nenhuma dificuldade identificada nas respostas avaliadas.</p>')+
+    '</div>';
 }
 function pilotGrade(ok,feedback){
-  SS.ok+=ok?1:0;if(ok)SS.xp+=10;
-  S.log.unshift({id:"l"+SS.l.id,h:SS.l.t,m:SS.u.t,ok,t:Date.now()});S.log=S.log.slice(0,200);save();
-  barState(ok?"good":"bad",'<div class="fbt">'+(ok?"Resposta correta!":"Resposta incorreta — vamos revisar.")+'</div><div class="fbi">'+esc(feedback)+'</div>',"Continuar",nextStep);
+  const s=SS.steps[SS.i];if(!pilotRecord(ok?"correct":"wrong","question",s.pilot==="build"?"Ordem da frase":s.pilot==="compare"?"Comparação entre áudio e texto":s.pilot==="fill"?"Palavra na frase":s.pilot==="reply"?"Resposta apropriada":(s.pilot==="listen"||s.pilot==="listenMeaning")?"Compreensão auditiva":"Significado da palavra"))return;
+  if(!s.retry&&ok){SS.ok++;SS.xp+=10;}
+  if(typeof pilotSound==="function")pilotSound(ok?"correct":"wrong");
+  S.log.unshift({id:"l"+SS.l.id,h:pilotFocus(s).h,m:SS.u.t,ok,t:Date.now()});S.log=S.log.slice(0,200);save();
+  const f=pilotFocus(s),p=SS.l.pilot.phrases[s.focus],answer=p?pilotLine(p):pilotToken(f.h,f.p);
+  barState(ok?"good":"bad",'<div class="fbt">'+(ok?"Resposta correta!":s.retry?"Ainda precisa de reforço.":"Resposta incorreta — vamos revisar.")+'</div>'+answer+'<div class="fbi">'+esc(feedback)+'</div>',"Continuar",nextStep);
 }
 function pilotOptions(root,options,correct,feedback){
   const buttons=[...root.querySelectorAll("[data-pchoice]")];root.dataset.pilotAnswered="0";
@@ -86,47 +162,104 @@ function pilotOptions(root,options,correct,feedback){
     buttons.forEach((x,j)=>{x.disabled=true;if(j===correct)x.classList.add("right");});if(i!==correct)b.classList.add("wrong");pilotGrade(i===correct,feedback);
   });
 }
+function pilotShuffleQ(q){const order=shuffle(q.options.map((_,i)=>i));return {...q,options:order.map(i=>q.options[i]),correct:order.indexOf(q.correct)};}
+function pilotSpeeds(){return '<div class="row" style="justify-content:center;flex-wrap:wrap"><button class="play" data-play data-speed="1">▶ Normal</button><button class="play" data-speed="0.8">Lenta</button><button class="play" data-speed="1.2">Rápida</button></div>';}
+function pilotBindSpeeds(root,text,after){
+  root.querySelectorAll("[data-speed]").forEach(button=>button.onclick=async()=>{
+    const session=SS,step=SS.steps[SS.i],buttons=[...root.querySelectorAll("[data-speed]")];buttons.filter(b=>b!==button).forEach(b=>b.disabled=true);const ok=await pilotAudio(text,button,Number(button.dataset.speed));buttons.forEach(b=>b.disabled=false);
+    if(SS===session&&SS.steps[SS.i]===step)after(ok);
+  });
+}
 function pilotStatus(){return '<div class="small" role="status" data-audio-state></div><div class="small">Áudio do acervo ou voz do dispositivo; não é avaliação automática de pronúncia.</div>';}
 function pilotBlockAudio(root,text){
   const play=root.querySelector("[data-play]"),skip=root.querySelector("[data-skip]"),choices=root.querySelectorAll("[data-pchoice]");
   choices.forEach(b=>b.disabled=true);
-  play.onclick=async()=>{const ss=SS,step=SS.steps[SS.i];const ok=await pilotAudio(text,play);if(!SS||SS!==ss||SS.steps[SS.i]!==step||root.dataset.pilotAnswered==="1")return;if(ok){choices.forEach(b=>b.disabled=false);skip.hidden=true;}else skip.hidden=false;};
-  skip.onclick=()=>{if(skip.hidden||root.dataset.pilotAnswered==="1")return;root.dataset.pilotAnswered="1";SS.scored=Math.max(0,SS.scored-1);nextStep();};
+  const onPlayed=ok=>{if(root.dataset.pilotAnswered==="1")return;if(ok){choices.forEach(b=>b.disabled=false);skip.hidden=true;}else skip.hidden=false;};
+  if(play.dataset?.speed)pilotBindSpeeds(root,text,onPlayed);
+  else play.onclick=async()=>{const ss=SS,step=SS.steps[SS.i];const ok=await pilotAudio(text,play);if(SS===ss&&SS.steps[SS.i]===step)onPlayed(ok);};
+  skip.onclick=()=>{if(skip.hidden||root.dataset.pilotAnswered==="1")return;root.dataset.pilotAnswered="1";if(!SS.steps[SS.i]?.retry)SS.scored=Math.max(0,SS.scored-1);if(SS.l?.pilot)pilotRecord("skip","question","Áudio indisponível");nextStep();};
 }
 function pilotBuildMatches(p,answer){
   return answer===p.tokens.filter(([w,py])=>py).map(t=>t[0]).join("")||(p.alternatives||[]).some(a=>a.join("")===answer);
 }
+function renderPilotVoice(s,root,l){
+  const p=pilotPhrase(l,s.key),t=makeTarget({k:"sent",h:pilotText(p),p:p.p,m:p.pt});
+  root.innerHTML='<div class="stepcard" '+(s.blind?'data-listening-hidden':'')+'><div class="kicker">'+(s.role?esc(s.role)+' · ':'')+(s.blind?"Escute e repita sem legenda":"Escute e repita a frase")+'</div><div id="pilotVoiceText">'+(s.blind?"":pilotLine(p)+'<div class="small">'+esc(p.pt)+'</div>')+'</div>'+pilotSpeeds()+pilotStatus()+'<div id="pilotMic" hidden>'+micHtml()+'</div><div id="pilotSpeechResult"></div></div>';
+  const mic=$("pilotMic"),result=$("pilotSpeechResult");
+  const reveal=()=>{if(s.blind){$("pilotVoiceText").innerHTML=pilotLine(p)+'<div class="small">'+esc(p.pt)+'</div>';root.querySelector("[data-listening-hidden]")?.removeAttribute("data-listening-hidden");}};
+  const recorded=()=>{reveal();barState("","","Continuar",nextStep);};
+  const ctx={root:mic,t,onResult:(tt,you)=>{
+    if(SS?.steps[SS.i]!==s)return;
+    const sc=scoreSpeech(tt,you);
+    if(s.blind&&(sc.silent||sc.clipped)){result.innerHTML="<p>Gravação sem voz suficiente ou saturada. Tente novamente.</p>"+(typeof speechAuditPanel==="function"?speechAuditPanel(tt,you):"");keepAboveBar(result);return;}
+    if(!sc.silent&&!sc.clipped){
+      const trouble=sc.res.filter(x=>x.status==="review");pilotRecord(trouble.length?"review":!sc.aligned||sc.res.some(x=>x.status==="inconclusive")?"inconclusive":"practiced","voice",trouble.length?"Compare a melodia de "+trouble.map(x=>x.c).join("、"):"Gravação local; tom não certificado");
+      recorded();
+    }
+    result.innerHTML=speechAssessmentHtml(tt,you)+'<button class="play" id="pilotMine">▶ Minha voz</button>';
+    $("pilotMine").onclick=playMine;keepAboveBar(result);
+  },onTranscript:(matched)=>{
+    if(SS?.steps[SS.i]!==s)return;
+    pilotRecord(matched?"correct":"review","words",matched?"Texto confirmado":"Palavras não confirmadas pelo reconhecimento; tente novamente");
+    recorded();
+  }};
+  MIC=ctx;bindMic(mic);
+  barState("","","Pular sem avaliar",()=>{pilotRecord("skip","voice","Não houve avaliação");nextStep();});
+  pilotBindSpeeds(root,t.h,ok=>{if(ok){mic.hidden=false;keepAboveBar(mic);}});
+}
 function renderPilot(s){
   const l=SS.l,root=$("sesBody"),d=l.pilot;
+  if(s.pilot==="review"){
+    root.innerHTML='<div class="stepcard" data-review-exercise><h2>Vamos reforçar o que você errou</h2><p>Você vai tentar novamente '+s.count+' questão(ões). As respostas da primeira tentativa continuam no relatório.</p></div>';
+    barState("","","Revisar",nextStep);return;
+  }
+  if(s.pilot==="voice"){renderPilotVoice(s,root,l);return;}
   if(s.pilot==="learn"){
     const b=d.blocks[s.block];
     root.innerHTML='<div class="stepcard"><div class="kicker">Aprenda as palavras e experimente as frases</div><div class="pilot-line">'+b.words.map(pilotWord).join("")+'</div><div class="notebox pilot-rule">'+pilotRule(l,b.rule)+'</div>'+b.examples.map(k=>pilotPhraseCard(pilotPhrase(l,k),k)).join("")+pilotStatus()+'</div>';
     pilotBind(root,l);barState("","","Praticar",nextStep);return;
   }
   if(s.pilot==="identify"){
-    const q=s.data;
+    const q=pilotShuffleQ(s.data);
     root.innerHTML='<div class="stepcard"><div class="kicker">Identifique a palavra</div>'+pilotWord(q.word)+'<div class="opts one">'+q.options.map(x=>'<button class="opt" data-pchoice>'+esc(x)+'</button>').join("")+'</div></div>';
     pilotOptions(root,q.options,q.correct,pilotInfo(q.word)[1]);return;
   }
+  if(s.pilot==="listenMeaning"){
+    const q=pilotShuffleQ(s.data);
+    root.innerHTML='<div class="stepcard"><div class="kicker">Qual é o significado da palavra ouvida?</div>'+pilotSpeeds()+pilotStatus()+'<div class="opts one">'+q.options.map(x=>'<button class="opt" data-pchoice>'+esc(x)+'</button>').join("")+'</div><button class="btn" data-skip hidden>Áudio indisponível — seguir sem avaliar</button></div>';
+    pilotOptions(root,q.options,q.correct,pilotInfo(q.word)[1]);pilotBlockAudio(root,q.word);return;
+  }
   if(s.pilot==="listen"){
-    const q=s.data,sound=q.audioWord||pilotText(pilotPhrase(l,q.audioPhrase));
-    root.innerHTML='<div class="stepcard"><div class="kicker">Ouça e selecione o que foi falado</div><button class="play" data-play>▶ Ouvir</button>'+pilotStatus()+'<div class="pilot-options">'+q.options.map((op,i)=>'<div class="pilot-option"><div class="pilot-line">'+pilotOption(l,op)+'</div><button class="opt" data-pchoice>Selecionar '+(i+1)+'</button></div>').join("")+'</div><button class="btn" data-skip hidden>Áudio indisponível — seguir sem avaliar</button></div>';
+    const q=pilotShuffleQ(s.data),sound=q.audioWord||pilotText(pilotPhrase(l,q.audioPhrase));
+    root.innerHTML='<div class="stepcard"><div class="kicker">Ouça e selecione o que foi falado</div>'+pilotSpeeds()+pilotStatus()+'<div class="pilot-options">'+q.options.map((op,i)=>'<div class="pilot-option"><div class="pilot-line">'+pilotOption(l,op)+'</div><button class="opt" data-pchoice>Selecionar '+(i+1)+'</button></div>').join("")+'</div><button class="btn" data-skip hidden>Áudio indisponível — seguir sem avaliar</button></div>';
     pilotOptions(root,q.options,q.correct,q.audioWord?pilotInfo(q.audioWord)[1]:pilotPhrase(l,q.audioPhrase).pt);pilotBlockAudio(root,sound);return;
+  }
+  if(s.pilot==="reply"){
+    const q=pilotShuffleQ(s.data),prompt=pilotPhrase(l,q.prompt);
+    root.innerHTML='<div class="stepcard"><div class="kicker">Escolha a resposta mais adequada</div>'+pilotLine(prompt)+'<div class="pilot-options">'+q.options.map((key,i)=>'<div class="pilot-option">'+pilotLine(pilotPhrase(l,key))+'<button class="opt" data-pchoice>Selecionar '+(i+1)+'</button></div>').join("")+'</div></div>';
+    const p=pilotPhrase(l,q.options[q.correct]);pilotOptions(root,q.options,q.correct,p.p+" — "+p.pt);return;
+  }
+  if(s.pilot==="fill"){
+    const p=pilotPhrase(l,s.data),tokens=p.tokens,indices=tokens.map(([w,py],i)=>py?i:-1).filter(i=>i>=0),idx=indices[Math.floor(indices.length/2)],w=tokens[idx][0];
+    const options=shuffle([w,...l.pilot.blocks[SS.u.block].words.filter(x=>x!==w).slice(0,3)]),correct=options.indexOf(w);
+    root.innerHTML='<div class="stepcard"><div class="kicker">Ouça e complete a frase</div>'+pilotSpeeds()+pilotStatus()+'<div class="pilot-line">'+tokens.map((t,i)=>i===idx?'<span class="notebox">____</span>':pilotToken(...t)).join("")+'</div><div class="pilot-options">'+options.map((op,i)=>'<div class="pilot-option">'+pilotWord(op)+'<button class="opt" data-pchoice>Selecionar '+(i+1)+'</button></div>').join("")+'</div><button class="btn" data-skip hidden>Áudio indisponível — seguir sem avaliar</button></div>';
+    pilotOptions(root,options,correct,p.p+" — "+p.pt);pilotBlockAudio(root,pilotText(p));return;
   }
   if(s.pilot==="build"){
     const p=pilotPhrase(l,s.data),tokens=p.tokens.filter(([w,py])=>py),order=shuffle(tokens.map((_,i)=>i)),chosen=[];
-    root.innerHTML='<div class="stepcard"><div class="kicker">Monte a frase</div><div class="ptbig">'+esc(p.pt)+'</div><div class="build pilot-line" id="pbChosen"></div><div class="pilot-options" id="pbPool">'+order.map(i=>'<div class="pilot-option">'+pilotToken(...tokens[i])+'<button class="opt" data-padd="'+i+'">Adicionar</button></div>').join("")+'</div></div>';
-    let done=false;
+    root.innerHTML='<div class="stepcard"><div class="kicker">'+(s.audio?"Ouça e monte a frase":"Monte a frase")+'</div>'+(s.audio?pilotSpeeds()+pilotStatus()+'<button class="btn" data-skip hidden>Áudio indisponível — seguir sem avaliar</button>':'<div class="ptbig">'+esc(p.pt)+'</div>')+'<div class="build pilot-line" id="pbChosen"></div><div class="pilot-options" id="pbPool">'+order.map(i=>'<div class="pilot-option">'+pilotToken(...tokens[i])+'<button class="opt" data-padd="'+i+'">Adicionar</button></div>').join("")+'</div></div>';
+    let done=false,ready=!s.audio;
     function sync(){ $("pbChosen").innerHTML=chosen.map((i,j)=>'<div>'+pilotToken(...tokens[i])+'<button class="play sm" data-prm="'+j+'">Remover</button></div>').join("");
       root.querySelectorAll("[data-prm]").forEach(b=>b.onclick=()=>{if(done)return;chosen.splice(+b.dataset.prm,1);sync();});
-      root.querySelectorAll("[data-padd]").forEach(b=>b.disabled=done||chosen.includes(+b.dataset.padd));
-      barState("","","Conferir",chosen.length===tokens.length?()=>{if(done)return;done=true;root.querySelectorAll("[data-prm],[data-padd]").forEach(b=>b.disabled=true);const answer=chosen.map(i=>tokens[i][0]).join("");pilotGrade(pilotBuildMatches(p,answer),p.p+" — "+p.pt);}:null);
+      root.querySelectorAll("[data-padd]").forEach(b=>b.disabled=!ready||done||chosen.includes(+b.dataset.padd));
+      barState("","","Conferir",ready&&chosen.length===tokens.length?()=>{if(done)return;done=true;root.querySelectorAll("[data-prm],[data-padd]").forEach(b=>b.disabled=true);const answer=chosen.map(i=>tokens[i][0]).join("");pilotGrade(pilotBuildMatches(p,answer),p.p+" — "+p.pt);}:null);
     }
-    root.querySelectorAll("[data-padd]").forEach(b=>b.onclick=()=>{if(!done){chosen.push(+b.dataset.padd);sync();}});sync();return;
+    root.querySelectorAll("[data-padd]").forEach(b=>b.onclick=()=>{if(ready&&!done){chosen.push(+b.dataset.padd);sync();}});sync();
+    if(s.audio){const skip=root.querySelector("[data-skip]");pilotBindSpeeds(root,pilotText(p),ok=>{if(done)return;if(ok){ready=true;skip.hidden=true;sync();}else skip.hidden=false;});skip.onclick=()=>{if(done)return;done=true;pilotRecord("skip","question","Áudio indisponível");if(!s.retry)SS.scored--;nextStep();};}return;
   }
   if(s.pilot==="compare"){
     const q=s.data,a=pilotPhrase(l,q.audio),p=pilotPhrase(l,q.text);
-    root.innerHTML='<div class="stepcard"><div class="kicker">Verdadeiro ou falso?</div><p>O áudio corresponde exatamente à frase escrita?</p>'+pilotLine(p)+'<button class="play" data-play>▶ Ouvir</button>'+pilotStatus()+'<div class="opts"><button class="opt" data-pchoice>Verdadeiro</button><button class="opt" data-pchoice>Falso</button></div><button class="btn" data-skip hidden>Áudio indisponível — seguir sem avaliar</button></div>';
+    root.innerHTML='<div class="stepcard"><div class="kicker">Verdadeiro ou falso?</div><p>O áudio corresponde exatamente à frase escrita?</p>'+pilotLine(p)+''+pilotSpeeds()+pilotStatus()+'<div class="opts"><button class="opt" data-pchoice>Verdadeiro</button><button class="opt" data-pchoice>Falso</button></div><button class="btn" data-skip hidden>Áudio indisponível — seguir sem avaliar</button></div>';
     pilotOptions(root,[true,false],q.correct?0:1,"Gabarito: "+(q.correct?"Verdadeiro":"Falso")+". Áudio: "+a.p+" — "+a.pt+" | Texto: "+p.p+" — "+p.pt);pilotBlockAudio(root,pilotText(a));return;
   }
   if(s.pilot==="dialogue"){
@@ -143,7 +276,7 @@ function renderPilot(s){
       }};
       bindMic($("pilotMic"));if($("pilotModel"))$("pilotModel").onclick=()=>pilotAudio(pilotText(p),$("pilotModel"));panel.scrollIntoView({block:"center",behavior:"smooth"});
     });
-    const all=root.querySelector("[data-dialog-all]");if(all)all.onclick=async()=>{const session=SS;for(const line of d.dialogue){if(SS!==session||SS.steps[SS.i]!==s)break;const ok=await pilotAudio(pilotText(pilotPhrase(l,line.phrase)),all);if(!ok)break;}};barState("","",s.mode==="listen"?"Praticar papel A":s.mode==="A"?"Pratiquei A":s.mode==="B"?"Pratiquei B":"Pratiquei os dois papéis",nextStep);return;
+    const all=root.querySelector("[data-dialog-all]");if(all)all.onclick=async()=>{const session=SS;for(const line of d.dialogue){if(SS!==session||SS.steps[SS.i]!==s)break;const ok=await pilotAudio(pilotText(pilotPhrase(l,line.phrase)),all);if(!ok)break;}};barState("","",s.mode==="listen"?"Praticar as falas":s.mode==="A"?"Pratiquei A":s.mode==="B"?"Pratiquei B":"Pratiquei os dois papéis",nextStep);return;
   }
 }
 function pilotConsult(i){

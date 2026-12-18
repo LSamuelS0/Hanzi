@@ -14,8 +14,8 @@ class Pilot(unittest.TestCase):
         self.d = self.l["pilot"]
     def test_ids(self):
         self.assertEqual([l["id"] for l in self.c["lessons"]][len(load_lessons()):], self.oldids)
-        self.assertEqual(self.l["id"],54)
-        self.assertEqual(self.c["modules"][0]["ids"][0],54)
+        self.assertEqual(self.l["id"],80)
+        self.assertEqual(self.c["modules"][0]["ids"][0],80)
     def test_blocks(self):
         seen=set()
         for b in self.d["blocks"]:

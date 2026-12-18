@@ -33,7 +33,7 @@ for(const file of fs.readdirSync("src").filter(f=>/^module1_(?:pilot|lesson\d+)\
     total++;
   }
 }
-assert.equal(total,260);
+assert.equal(total,270);
 (async()=>{
   // Audio gates: no answer before playback; replay after grading never reopens answers.
   let {r,buttons,play,skip}=root(2);results=[];ctx.pilotOptions(r,[true,false],0,"VF");
@@ -50,5 +50,5 @@ assert.equal(total,260);
   ({r,buttons,play,skip}=root(2));ctx.pilotOptions(r,[true,false],1,"VF");let resolve;
   ctx.playMock=()=>new Promise(r=>resolve=r);vm.runInContext("pilotAudio=playMock",ctx);ctx.pilotBlockAudio(r,"你是谁");
   const promise=play.onclick();ctx.SS={steps:[{}],i:0,scored:5};resolve(true);await promise;assert(buttons.every(x=>x.disabled));
-  console.log("260 exercícios: gabaritos, corretas/incorretas, montagem, replay bloqueado, falha e resposta atrasada OK");
+  console.log("270 exercícios originais: gabaritos, corretas/incorretas, montagem, replay bloqueado, falha e resposta atrasada OK");
 })().catch(e=>{console.error(e);process.exitCode=1});
