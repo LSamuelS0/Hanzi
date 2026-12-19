@@ -8,21 +8,19 @@
 </style></head>
 <body><main>
 <header><a href="./">← Voltar ao Caderno</a><span class="muted">Módulo 1</span></header>
-<h1>Validação de vozes</h1><p>Compare cinco cumprimentos completos em mandarim. A página não registra notas nem altera seu progresso de estudo.</p>
-<section class="panel" aria-labelledby="source-title"><h2 id="source-title">Vozes disponíveis</h2>
-<p class="muted">Alvos: Xiaoxiao (feminina) e Yunxi (masculina), da Microsoft. Este piloto usa síntese do navegador; não contém gravações humanas nem MP3 neurais pré-gerados. Se elas não estiverem disponíveis, escolha uma voz alternativa explicitamente.</p>
+<h1>Validação de vozes</h1><p>Ouça cinco cumprimentos completos em mandarim. A voz é sorteada a cada reprodução.</p>
+<section class="panel" aria-labelledby="source-title"><h2 id="source-title">Narração automática</h2>
+<p class="muted">Quando as duas vozes-alvo estiverem disponíveis, cada reprodução tem 50% de chance de usar a voz feminina Xiaoxiao e 50% de usar a masculina Yunxi, mesmo ao repetir a frase. Elas são vozes sintetizadas; este piloto não contém MP3 pré-gerados.</p>
 <p id="availability" role="status" class="status muted">Buscando vozes em mandarim…</p>
-<label class="label" for="alternative">Voz alternativa do dispositivo (opcional)</label><select id="alternative"><option value="">Selecione uma voz</option></select>
-<p class="muted" id="alternative-info"></p>
-<a href="https://aka.ms/speechstudio/voicegallery" target="_blank" rel="noopener noreferrer">Abrir galeria oficial de vozes Microsoft</a>
+<a href="https://aka.ms/speechstudio/voicegallery" target="_blank" rel="noopener noreferrer">Galeria oficial de vozes Microsoft</a>
 </section>
 <section class="panel" aria-label="Frase de comparação">
 <div class="between"><strong id="counter">Frase 1/5</strong><span id="remaining" class="muted">4 restantes</span></div><div class="progress" role="progressbar" id="progress" aria-label="Posição na lista de frases" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><span id="bar" style="width:20%"></span></div>
 <div class="tokens" id="tokens"></div><div id="detail" class="detail" hidden></div>
 <button id="translate" type="button" aria-expanded="false">Mostrar tradução</button><p id="translation" hidden></p>
 <label class="label">Velocidade de reprodução</label><div class="row" id="speeds" role="group" aria-label="Velocidade"><button type="button" data-rate="0.8" aria-pressed="false">0,8× Lenta</button><button type="button" data-rate="1" aria-pressed="true">1× Normal</button><button type="button" data-rate="1.2" aria-pressed="false">1,2× Rápida</button></div>
-<label class="label">Ouvir a frase inteira</label><div class="row"><button id="female" type="button" class="primary" disabled>▶ Xiaoxiao</button><button id="male" type="button" class="primary" disabled>▶ Yunxi</button></div><div class="row" style="margin-top:8px"><button id="device" type="button" disabled>▶ Voz alternativa</button><button id="stop" type="button" disabled>Parar</button></div>
-<p id="status" class="status muted" role="status" aria-live="polite">Selecione uma voz para ouvir.</p>
+<div class="row" style="margin-top:12px"><button id="play" type="button" class="primary" disabled>▶ Ouvir</button><button id="stop" type="button" disabled>Parar</button></div>
+<p id="status" class="status muted" role="status" aria-live="polite">Toque em Ouvir.</p>
 <div class="row"><button id="prev" type="button" disabled>← Anterior</button><button id="next" type="button" class="primary">Próxima →</button></div>
 </section><footer class="muted">Teste de comparação · A qualidade das vozes alternativas depende do dispositivo. A confirmação de naturalidade é feita por escuta, não por pontuação automática.</footer>
 </main><script>
@@ -39,24 +37,24 @@ const synth=window.speechSynthesis; let voices=[],index=0,rate=1,epoch=0,activeU
 const target={female:"xiaoxiao",male:"yunxi"};
 function isMandarin(v){return /^(zh[-_]?(CN|Hans)|cmn)([-_]|$)/i.test(v.lang||"")||((v.lang||"").toLowerCase()==="zh"&&!/cantonese|粤|廣東|hong kong|taiwan/i.test(v.name));}
 function exact(role){return voices.find(v=>v.name.toLowerCase().includes(target[role])&&/natural|neural|online/i.test(v.name)&&(/microsoft/i.test(v.name)||/^zh-CN-(Xiaoxiao|Yunxi)Neural$/i.test(v.name)));}
+function chooseVoice(random=Math.random){
+ const female=exact("female"),male=exact("male");
+ if(female&&male){const useFemale=random()<0.5;return {voice:useFemale?female:male,label:useFemale?"voz feminina":"voz masculina"};}
+ if(female||male)return {voice:female||male,label:female?"voz feminina disponível":"voz masculina disponível"};
+ const alternatives=voices.slice().sort((a,b)=>Number(/natural|neural|online|premium|enhanced/i.test(b.name))-Number(/natural|neural|online|premium|enhanced/i.test(a.name)));
+ return {voice:alternatives[0]||null,label:"voz alternativa do dispositivo"};
+}
 function refresh(){
  voices=synth?synth.getVoices().filter(isMandarin):[];
  const f=exact("female"),m=exact("male");
- $("female").disabled=!f;$("male").disabled=!m;
- $("alternative").replaceChildren(new Option("Selecione uma voz",""));
- voices.forEach((v,i)=>$("alternative").add(new Option(v.name+" · "+v.lang,String(i))));
- const previous=voices.findIndex(v=>v.voiceURI===selectedURI);
- if(previous>=0)$("alternative").value=String(previous);else {selectedURI="";$("alternative-info").textContent="";}
- $("device").disabled=$("alternative").value==="";
- $("availability").textContent=!synth?"Este navegador não oferece síntese de voz.":voices.length===0?"Nenhuma voz em mandarim encontrada. Verifique o idioma de síntese do aparelho e tente novamente.":("Xiaoxiao: "+(f?"disponível":"não encontrada")+" · Yunxi: "+(m?"disponível":"não encontrada")+".");
+ $("play").disabled=!voices.length;
+ $("availability").textContent=!synth?"Este navegador não oferece síntese de voz.":voices.length===0?"Nenhuma voz em mandarim encontrada. Verifique o idioma de síntese do aparelho.":f&&m?"Sorteio 50/50 ativo.":f||m?"Somente uma voz-alvo disponível. O sorteio 50/50 ainda não pode funcionar neste aparelho.":"Voz alternativa do dispositivo ativada automaticamente. Gênero e naturalidade não confirmados.";
 }
-let selectedURI="";
-$("alternative").addEventListener("change",()=>{const val=$("alternative").value;selectedURI=val===""?"":voices[Number(val)]?.voiceURI||"";$("device").disabled=val==="";$("alternative-info").textContent=val===""?"":"Origem: voz do navegador. Gênero e qualidade não confirmados.";});
 function stop(announce=true){epoch++;clearTimeout(timer);if(synth)synth.cancel();activeUtterance=null;$("stop").disabled=true;if(announce)$("status").textContent="Reprodução interrompida.";}
-function speak(v){if(!v||!synth){$("status").textContent="Voz indisponível.";return;}stop(false);const current=epoch;const u=new SpeechSynthesisUtterance(phrases[index].text);u.voice=v;u.lang=v.lang;u.rate=rate;activeUtterance=u;$("stop").disabled=false;$("status").textContent="Reproduzindo com "+v.name+"…";u.onend=()=>{if(current!==epoch)return;clearTimeout(timer);activeUtterance=null;$("stop").disabled=true;$("status").textContent="Áudio concluído: "+v.name;};u.onerror=()=>{if(current!==epoch)return;clearTimeout(timer);activeUtterance=null;$("stop").disabled=true;$("status").textContent="Não foi possível reproduzir essa voz. Verifique a síntese e tente novamente.";};timer=setTimeout(()=>{if(current!==epoch)return;stop(false);$("status").textContent="Tempo limite de reprodução atingido. Tente novamente.";},15000);try{synth.speak(u);}catch{u.onerror();}}
-function render(){stop(false);const p=phrases[index];$("counter").textContent="Frase "+(index+1)+"/"+phrases.length;$("remaining").textContent=(phrases.length-index-1)+" restantes";$("progress").setAttribute("aria-valuenow",String(index+1));$("bar").style.width=((index+1)/phrases.length*100)+"%";$("tokens").replaceChildren();$("detail").hidden=true;$("translation").hidden=true;$("translation").textContent=p.pt;$("translate").textContent="Mostrar tradução";$("translate").setAttribute("aria-expanded","false");for(const [h,py,meaning] of p.tokens){if(!py){const span=document.createElement("span");span.className="punct";span.textContent=h;($("tokens").lastElementChild||$("tokens")).append(span);continue;}const btn=document.createElement("button");btn.type="button";btn.className="token";const hh=document.createElement("span");hh.className="hanzi";hh.lang="zh-CN";hh.textContent=h;const pp=document.createElement("span");pp.className="py";pp.textContent=py;btn.append(hh,pp);btn.onclick=()=>{const detail=$("detail");const value=h+" · "+py+" — "+meaning;detail.hidden=!detail.hidden&&detail.textContent===value;detail.textContent=value;};const chunk=document.createElement("span");chunk.className="token-chunk";chunk.append(btn);$("tokens").append(chunk);}$("prev").disabled=index===0;$("next").disabled=index===phrases.length-1;$("status").textContent="Selecione uma voz para ouvir.";}
+function speak(v,label){if(!v||!synth){$("status").textContent="Voz indisponível.";return;}stop(false);const current=epoch;const u=new SpeechSynthesisUtterance(phrases[index].text);u.voice=v;u.lang=v.lang;u.rate=rate;activeUtterance=u;$("stop").disabled=false;$("status").textContent="Reproduzindo: "+label+"…";u.onend=()=>{if(current!==epoch)return;clearTimeout(timer);activeUtterance=null;$("stop").disabled=true;$("status").textContent="Áudio concluído: "+label+".";};u.onerror=()=>{if(current!==epoch)return;clearTimeout(timer);activeUtterance=null;$("stop").disabled=true;$("status").textContent="Não foi possível reproduzir essa voz. Verifique a síntese e tente novamente.";};timer=setTimeout(()=>{if(current!==epoch)return;stop(false);$("status").textContent="Tempo limite de reprodução atingido. Tente novamente.";},15000);try{synth.speak(u);}catch{u.onerror();}}
+function render(){stop(false);const p=phrases[index];$("counter").textContent="Frase "+(index+1)+"/"+phrases.length;$("remaining").textContent=(phrases.length-index-1)+" restantes";$("progress").setAttribute("aria-valuenow",String(index+1));$("bar").style.width=((index+1)/phrases.length*100)+"%";$("tokens").replaceChildren();$("detail").hidden=true;$("translation").hidden=true;$("translation").textContent=p.pt;$("translate").textContent="Mostrar tradução";$("translate").setAttribute("aria-expanded","false");for(const [h,py,meaning] of p.tokens){if(!py){const span=document.createElement("span");span.className="punct";span.textContent=h;($("tokens").lastElementChild||$("tokens")).append(span);continue;}const btn=document.createElement("button");btn.type="button";btn.className="token";const hh=document.createElement("span");hh.className="hanzi";hh.lang="zh-CN";hh.textContent=h;const pp=document.createElement("span");pp.className="py";pp.textContent=py;btn.append(hh,pp);btn.onclick=()=>{const detail=$("detail");const value=h+" · "+py+" — "+meaning;detail.hidden=!detail.hidden&&detail.textContent===value;detail.textContent=value;};const chunk=document.createElement("span");chunk.className="token-chunk";chunk.append(btn);$("tokens").append(chunk);}$("prev").disabled=index===0;$("next").disabled=index===phrases.length-1;$("status").textContent="Toque em Ouvir.";}
 $("translate").onclick=()=>{const t=$("translation");t.hidden=!t.hidden;$("translate").textContent=t.hidden?"Mostrar tradução":"Ocultar tradução";$("translate").setAttribute("aria-expanded",String(!t.hidden));};
 $("speeds").querySelectorAll("button").forEach(b=>b.onclick=()=>{rate=Number(b.dataset.rate);$("speeds").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));});
-$("female").onclick=()=>speak(exact("female"));$("male").onclick=()=>speak(exact("male"));$("device").onclick=()=>{const val=$("alternative").value;if(val!=="")speak(voices[Number(val)]);};$("stop").onclick=()=>stop();$("prev").onclick=()=>{if(index>0){index--;render();}};$("next").onclick=()=>{if(index<phrases.length-1){index++;render();}};
+$("play").onclick=()=>{const result=chooseVoice();speak(result.voice,result.label);};$("stop").onclick=()=>stop();$("prev").onclick=()=>{if(index>0){index--;render();}};$("next").onclick=()=>{if(index<phrases.length-1){index++;render();}};
 if(synth){synth.addEventListener?.("voiceschanged",refresh);setTimeout(refresh,600);setTimeout(refresh,1800);}refresh();render();window.addEventListener("pagehide",()=>stop(false));
 </script></body></html>
