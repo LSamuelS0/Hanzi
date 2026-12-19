@@ -89,7 +89,7 @@ async function grammarReviewSummary(page){
   // build and compare. One deliberate bad answer causes review before summary.
   await page.evaluate(()=>{saySentence=async()=>true;Math.random=()=>0.999999;});
   let intentionallyWrong=false,sawReview=false,sawSpeeds=false;
-  for(let attempts=0;attempts<40;attempts++){
+  for(let attempts=0;attempts<70;attempts++){
     const summary=page.locator("#sesBody [data-exercise-summary]:visible");
     if(await summary.count()){
       assert(intentionallyWrong&&sawReview&&sawSpeeds,"review and speed controls exercised");
@@ -115,7 +115,7 @@ async function grammarReviewSummary(page){
     }
     const step=await page.evaluate(()=>{const s=SS.steps[SS.i];return s?{pilot:s.pilot,data:s.data,audio:s.audio}:null;});
     assert(step,"grammar must reach individual summary");
-    if(step.pilot==="learn"){await waitNext(page);continue;}
+    if(["learn","learnWord"].includes(step.pilot)){await waitNext(page);continue;}
     if(step.pilot==="voice"){await verifySpeeds(page);await waitNext(page);continue;}
     if(step.pilot==="build"){
       if(step.audio){await verifySpeeds(page);sawSpeeds=true;}
