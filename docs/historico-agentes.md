@@ -55,3 +55,10 @@ Auditoria dos especialistas de linguística e técnica; integração pelo coorde
 ## 18/12/2026 — Publicação aprovada e diagnóstico voluntário de fala
 - Usuário autorizou publicar na main oficial e solicitou amostras para os agentes investigarem reconhecimento de voz.
 - Diretriz: exportação explícita de tentativa de voz local, sem envio automático nem gravações pessoais no repositório; procedimento de auditoria em [amostras de voz](amostras-voz.md). A equipe somente poderá analisar amostras efetivamente compartilhadas pelo aluno.
+
+
+## 19/12/2026 — Piloto separado de vozes e refinamento pedagógico
+- Usuário aprovou a média de cinco palavras novas bem aprendidas por Gramática, introdução individual com explicação e exemplos antes de fixação, fala em cada ciclo de fixação e barra de progresso superior. Essas alterações no fluxo didático principal permanecem pendentes de implementação.
+- Agente de pronúncia identificou concatenação de palavras/sílabas (com pausas fixas e possível mistura de locutores), fallback variável do navegador e ausência de atribuição consistente de vozes aos personagens. Priorizar frases inteiras e corrigir fallback do tom neutro.
+- Usuário autorizou publicação do piloto de comparação. `voice-pilot.html` apresenta cinco cumprimentos, pinyin, traduções sob toque, controles de velocidade e deteção explícita das vozes Xiaoxiao/Yunxi quando expostas pelo navegador. Vozes alternativas ficam identificadas e não são apresentadas como neurais aprovadas. Não há MP3 pré-gerados: a API Azure exige autenticação. Galeria oficial disponível para comparação.
+- QA de layout revisou estaticamente; corrigidos agrupamento de pontuação, alvos de toque, timeout e estados. Sintaxe e lógica com DOM/síntese simulados aprovados; navegador Chromium local ausente, portanto geometria no celular e escuta real pendentes. Sem alteração de `index.html` gerado, PWA, progresso ou áudios didáticos atuais.
