@@ -14,6 +14,10 @@ A primeira grande versão deverá ensinar 1.800 palavras/unidades lexicais disti
 4. **Prática com diálogo**: minihistória coerente entre exatamente dois personagens, com falas naturais e vocabulário aprendido/revisado. Ouvir a conversa; interpretar A, depois B; praticar todas as falas de A e B. Estimativa de 2–5 min. Se o tempo for curto, reduzir falas, não eliminar papéis. Planejar áudio e alternativa manual quando microfone/reconhecimento indisponível. Não prometer julgamento de pronúncia sem avaliação demonstrada.
 5. **Escute e fale**: áudio e repetição exclusivamente; duas frases guiadas e duas sem legenda antes da resposta, sempre que houver material. Velocidades 0,8×, 1× e 1,2×. Estimativa de 3–5 min. A transcrição lexical e a análise de melodia são separadas; falha técnica não conta como erro.
 
+## Aprendizado sequencial por palavra
+- Em cada Gramática, trabalhar em média cinco palavras-alvo, apresentando uma por vez com Hanzi, pinyin, significado, explicação e exemplo. Antes da palavra seguinte, realizar identificação, escuta de significado e fala individual guiada. Um exemplo com vocabulário ainda não introduzido deve ser identificado como modelo, sem exigir domínio antecipado.
+- Apresentar a conexão gramatical e exercícios cumulativos só após os ciclos individuais; preservar revisão adaptativa ao final. A barra superior exibe posição e total de atividades. Falhas técnicas de áudio/microfone não contam como erro.
+
 ## Narração dos exercícios
 - Não oferecer seleção manual de narrador nos exercícios. Quando houver uma voz feminina e uma masculina aprovadas em mandarim padrão, sortear independentemente a cada reprodução (50% para cada), inclusive repetições da mesma frase. Não forçar alternância rígida.
 - Em diálogo, manter a voz coerente com o papel de cada personagem durante a conversa; a atribuição pode variar entre conversas quando pertinente. Se as duas vozes aprovadas não estiverem disponíveis, usar a alternativa disponível de forma explícita, sem apresentar a distribuição como 50/50 nem atribuir gênero desconhecido.
