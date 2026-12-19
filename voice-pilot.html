@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de vozes · Caderno de Hanzi</title>
+<style>
+:root{color-scheme:light dark;--green:#207859;--bg:#eff4f1;--panel:#fff;--text:#182d27;--muted:#52665e;--border:#cbd9d1;--soft:#e7f2eb}
+@media(prefers-color-scheme:dark){:root{--bg:#102019;--panel:#192b22;--text:#edf7f0;--muted:#bfd2c6;--border:#3a5446;--soft:#213b2c}}
+*{box-sizing:border-box;min-width:0}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--text)}main{max-width:660px;margin:auto;padding:16px}header a{display:inline-flex;align-items:center;min-height:44px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:inherit}h1{font-size:1.65rem;line-height:1.2;margin:20px 0 8px}h2{font-size:1.1rem;margin:0 0 10px}p{margin:8px 0}.muted{color:var(--muted);font-size:.9rem}.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin:12px 0}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row>*{flex:1 1 125px}button,select{font:inherit;min-height:44px;border:1px solid var(--border);border-radius:12px;padding:9px 12px;background:var(--panel);color:var(--text);overflow-wrap:anywhere}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}button.primary,button[aria-pressed="true"]{background:var(--green);color:white;border-color:var(--green)}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #79b69a;outline-offset:3px}.label{display:block;font-size:.88rem;color:var(--muted);margin:10px 0 4px}select{width:100%;max-width:100%}.tokens{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0}.token-chunk{display:inline-flex;align-items:center;gap:2px;max-width:100%}.token{display:flex;flex-direction:column;align-items:center;line-height:1.25;padding:8px 12px;min-width:56px}.hanzi{font-size:2rem}.py{font-size:1rem;color:var(--muted)}.punct{font-size:1.8rem;align-self:center}.detail{background:var(--soft);padding:9px;border-radius:10px;overflow-wrap:anywhere}.status{overflow-wrap:anywhere;min-height:2.5em}.progress{height:8px;background:var(--border);border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green)}.between{display:flex;justify-content:space-between;gap:12px;align-items:center}.between>*{flex:0 1 auto}footer{margin:16px 0 24px}button[hidden],[hidden]{display:none!important}
+</style></head>
+<body><main>
+<header><a href="./">← Voltar ao Caderno</a><span class="muted">Módulo 1</span></header>
+<h1>Validação de vozes</h1><p>Compare cinco cumprimentos completos em mandarim. A página não registra notas nem altera seu progresso de estudo.</p>
+<section class="panel" aria-labelledby="source-title"><h2 id="source-title">Vozes disponíveis</h2>
+<p class="muted">Alvos: Xiaoxiao (feminina) e Yunxi (masculina), da Microsoft. Este piloto usa síntese do navegador; não contém gravações humanas nem MP3 neurais pré-gerados. Se elas não estiverem disponíveis, escolha uma voz alternativa explicitamente.</p>
+<p id="availability" role="status" class="status muted">Buscando vozes em mandarim…</p>
+<label class="label" for="alternative">Voz alternativa do dispositivo (opcional)</label><select id="alternative"><option value="">Selecione uma voz</option></select>
+<p class="muted" id="alternative-info"></p>
+<a href="https://aka.ms/speechstudio/voicegallery" target="_blank" rel="noopener noreferrer">Abrir galeria oficial de vozes Microsoft</a>
+</section>
+<section class="panel" aria-label="Frase de comparação">
+<div class="between"><strong id="counter">Frase 1/5</strong><span id="remaining" class="muted">4 restantes</span></div><div class="progress" role="progressbar" id="progress" aria-label="Posição na lista de frases" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><span id="bar" style="width:20%"></span></div>
+<div class="tokens" id="tokens"></div><div id="detail" class="detail" hidden></div>
+<button id="translate" type="button" aria-expanded="false">Mostrar tradução</button><p id="translation" hidden></p>
+<label class="label">Velocidade de reprodução</label><div class="row" id="speeds" role="group" aria-label="Velocidade"><button type="button" data-rate="0.8" aria-pressed="false">0,8× Lenta</button><button type="button" data-rate="1" aria-pressed="true">1× Normal</button><button type="button" data-rate="1.2" aria-pressed="false">1,2× Rápida</button></div>
+<label class="label">Ouvir a frase inteira</label><div class="row"><button id="female" type="button" class="primary" disabled>▶ Xiaoxiao</button><button id="male" type="button" class="primary" disabled>▶ Yunxi</button></div><div class="row" style="margin-top:8px"><button id="device" type="button" disabled>▶ Voz alternativa</button><button id="stop" type="button" disabled>Parar</button></div>
+<p id="status" class="status muted" role="status" aria-live="polite">Selecione uma voz para ouvir.</p>
+<div class="row"><button id="prev" type="button" disabled>← Anterior</button><button id="next" type="button" class="primary">Próxima →</button></div>
+</section><footer class="muted">Teste de comparação · A qualidade das vozes alternativas depende do dispositivo. A confirmação de naturalidade é feita por escuta, não por pontuação automática.</footer>
+</main><script>
+"use strict";
+const phrases=[
+{text:"你好！",pt:"Olá!",tokens:[["你","nǐ","Você (informal)."],["好","hǎo","Bom; aqui, parte do cumprimento."],["！","",""]]},
+{text:"您好！",pt:"Olá! (respeitoso)",tokens:[["您","nín","Você (tratamento respeitoso)."],["好","hǎo","Bom; aqui, parte do cumprimento."],["！","",""]]},
+{text:"早上好！",pt:"Bom dia!",tokens:[["早上","zǎoshang","Manhã. 早 (zǎo): cedo; 上 (shàng, aqui shang): elemento da expressão de período."],["好","hǎo","Bom; aqui, parte do cumprimento."],["！","",""]]},
+{text:"晚上好！",pt:"Boa noite! (ao cumprimentar)",tokens:[["晚上","wǎnshang","Noite. 晚 (wǎn): tarde/noite; 上 (shàng, aqui shang): elemento da expressão de período."],["好","hǎo","Bom; aqui, parte do cumprimento."],["！","",""]]},
+{text:"再见！",pt:"Até logo!",tokens:[["再见","zàijiàn","Até logo. 再 (zài): novamente; 见 (jiàn): ver/encontrar."],["！","",""]]}
+];
+const $=id=>document.getElementById(id);
+const synth=window.speechSynthesis; let voices=[],index=0,rate=1,epoch=0,activeUtterance=null,timer=null;
+const target={female:"xiaoxiao",male:"yunxi"};
+function isMandarin(v){return /^(zh[-_]?(CN|Hans)|cmn)([-_]|$)/i.test(v.lang||"")||((v.lang||"").toLowerCase()==="zh"&&!/cantonese|粤|廣東|hong kong|taiwan/i.test(v.name));}
+function exact(role){return voices.find(v=>v.name.toLowerCase().includes(target[role])&&/natural|neural|online/i.test(v.name)&&(/microsoft/i.test(v.name)||/^zh-CN-(Xiaoxiao|Yunxi)Neural$/i.test(v.name)));}
+function refresh(){
+ voices=synth?synth.getVoices().filter(isMandarin):[];
+ const f=exact("female"),m=exact("male");
+ $("female").disabled=!f;$("male").disabled=!m;
+ $("alternative").replaceChildren(new Option("Selecione uma voz",""));
+ voices.forEach((v,i)=>$("alternative").add(new Option(v.name+" · "+v.lang,String(i))));
+ const previous=voices.findIndex(v=>v.voiceURI===selectedURI);
+ if(previous>=0)$("alternative").value=String(previous);else {selectedURI="";$("alternative-info").textContent="";}
+ $("device").disabled=$("alternative").value==="";
+ $("availability").textContent=!synth?"Este navegador não oferece síntese de voz.":voices.length===0?"Nenhuma voz em mandarim encontrada. Verifique o idioma de síntese do aparelho e tente novamente.":("Xiaoxiao: "+(f?"disponível":"não encontrada")+" · Yunxi: "+(m?"disponível":"não encontrada")+".");
+}
+let selectedURI="";
+$("alternative").addEventListener("change",()=>{const val=$("alternative").value;selectedURI=val===""?"":voices[Number(val)]?.voiceURI||"";$("device").disabled=val==="";$("alternative-info").textContent=val===""?"":"Origem: voz do navegador. Gênero e qualidade não confirmados.";});
+function stop(announce=true){epoch++;clearTimeout(timer);if(synth)synth.cancel();activeUtterance=null;$("stop").disabled=true;if(announce)$("status").textContent="Reprodução interrompida.";}
+function speak(v){if(!v||!synth){$("status").textContent="Voz indisponível.";return;}stop(false);const current=epoch;const u=new SpeechSynthesisUtterance(phrases[index].text);u.voice=v;u.lang=v.lang;u.rate=rate;activeUtterance=u;$("stop").disabled=false;$("status").textContent="Reproduzindo com "+v.name+"…";u.onend=()=>{if(current!==epoch)return;clearTimeout(timer);activeUtterance=null;$("stop").disabled=true;$("status").textContent="Áudio concluído: "+v.name;};u.onerror=()=>{if(current!==epoch)return;clearTimeout(timer);activeUtterance=null;$("stop").disabled=true;$("status").textContent="Não foi possível reproduzir essa voz. Verifique a síntese e tente novamente.";};timer=setTimeout(()=>{if(current!==epoch)return;stop(false);$("status").textContent="Tempo limite de reprodução atingido. Tente novamente.";},15000);try{synth.speak(u);}catch{u.onerror();}}
+function render(){stop(false);const p=phrases[index];$("counter").textContent="Frase "+(index+1)+"/"+phrases.length;$("remaining").textContent=(phrases.length-index-1)+" restantes";$("progress").setAttribute("aria-valuenow",String(index+1));$("bar").style.width=((index+1)/phrases.length*100)+"%";$("tokens").replaceChildren();$("detail").hidden=true;$("translation").hidden=true;$("translation").textContent=p.pt;$("translate").textContent="Mostrar tradução";$("translate").setAttribute("aria-expanded","false");for(const [h,py,meaning] of p.tokens){if(!py){const span=document.createElement("span");span.className="punct";span.textContent=h;($("tokens").lastElementChild||$("tokens")).append(span);continue;}const btn=document.createElement("button");btn.type="button";btn.className="token";const hh=document.createElement("span");hh.className="hanzi";hh.lang="zh-CN";hh.textContent=h;const pp=document.createElement("span");pp.className="py";pp.textContent=py;btn.append(hh,pp);btn.onclick=()=>{const detail=$("detail");const value=h+" · "+py+" — "+meaning;detail.hidden=!detail.hidden&&detail.textContent===value;detail.textContent=value;};const chunk=document.createElement("span");chunk.className="token-chunk";chunk.append(btn);$("tokens").append(chunk);}$("prev").disabled=index===0;$("next").disabled=index===phrases.length-1;$("status").textContent="Selecione uma voz para ouvir.";}
+$("translate").onclick=()=>{const t=$("translation");t.hidden=!t.hidden;$("translate").textContent=t.hidden?"Mostrar tradução":"Ocultar tradução";$("translate").setAttribute("aria-expanded",String(!t.hidden));};
+$("speeds").querySelectorAll("button").forEach(b=>b.onclick=()=>{rate=Number(b.dataset.rate);$("speeds").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));});
+$("female").onclick=()=>speak(exact("female"));$("male").onclick=()=>speak(exact("male"));$("device").onclick=()=>{const val=$("alternative").value;if(val!=="")speak(voices[Number(val)]);};$("stop").onclick=()=>stop();$("prev").onclick=()=>{if(index>0){index--;render();}};$("next").onclick=()=>{if(index<phrases.length-1){index++;render();}};
+if(synth){synth.addEventListener?.("voiceschanged",refresh);setTimeout(refresh,600);setTimeout(refresh,1800);}refresh();render();window.addEventListener("pagehide",()=>stop(false));
+</script></body></html>
