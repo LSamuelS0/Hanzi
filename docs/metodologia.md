@@ -14,6 +14,11 @@ A primeira grande versão deverá ensinar 1.800 palavras/unidades lexicais disti
 4. **Prática com diálogo**: minihistória coerente entre exatamente dois personagens, com falas naturais e vocabulário aprendido/revisado. Ouvir a conversa; interpretar A, depois B; praticar todas as falas de A e B. Estimativa de 2–5 min. Se o tempo for curto, reduzir falas, não eliminar papéis. Planejar áudio e alternativa manual quando microfone/reconhecimento indisponível. Não prometer julgamento de pronúncia sem avaliação demonstrada.
 5. **Escute e fale**: áudio e repetição exclusivamente; duas frases guiadas e duas sem legenda antes da resposta, sempre que houver material. Velocidades 0,8×, 1× e 1,2×. Estimativa de 3–5 min. A transcrição lexical e a análise de melodia são separadas; falha técnica não conta como erro.
 
+## Narração dos exercícios
+- Não oferecer seleção manual de narrador nos exercícios. Quando houver uma voz feminina e uma masculina aprovadas em mandarim padrão, sortear independentemente a cada reprodução (50% para cada), inclusive repetições da mesma frase. Não forçar alternância rígida.
+- Em diálogo, manter a voz coerente com o papel de cada personagem durante a conversa; a atribuição pode variar entre conversas quando pertinente. Se as duas vozes aprovadas não estiverem disponíveis, usar a alternativa disponível de forma explícita, sem apresentar a distribuição como 50/50 nem atribuir gênero desconhecido.
+- Priorizar frases inteiras naturais, gravadas por nativos com autorização ou síntese neural validada; não confundir síntese com gravação humana.
+
 ## Partículas e construção de frases — eixo transversal e módulo próprio
 - Criar um módulo de referência e prática intitulado **Partículas e construção de frases**, disponível desde o início. Não substituir nem renumerar os módulos existentes sem plano de migração.
 - Introduzir uma ou duas unidades gramaticais por aula, quando pertinentes ao objetivo comunicativo, contabilizando-as entre as 3–5 palavras-alvo de cada Gramática. Reutilizá-las depois em novas situações, sem sobrecarregar o aluno com listas ou repetir mecanicamente a mesma saudação.
